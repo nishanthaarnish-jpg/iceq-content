@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resus Bay 2 · Organophosphorus poisoning</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F9,#08151F);--ink:light-dark(#0C1F2C,#E6F1F4);--soft:light-dark(#557080,#93AEB9);--card:light-dark(#FFFFFF,#0F2230);--line:light-dark(#DCE7EA,#1E3646);--red:#e8251a;--ok:light-dark(#12805C,#3FD39A);--teal:light-dark(#0B6F7A,#2FB3BD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);max-width:68ch;font-size:15px}
+.game{display:grid;gap:16px;margin-top:16px}
+@media(min-width:920px){.game{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"mon panel" "notes panel";align-items:start}.monwrap{grid-area:mon}.panel{grid-area:panel}.notes{grid-area:notes}}
+.mon{background:linear-gradient(#3a4146,#24292d);border-radius:20px;padding:10px;box-shadow:0 18px 30px -16px #0008,inset 0 1px 0 #ffffff22}
+.scr{background:#040807;border-radius:12px;padding:10px 12px;color:#e8f2ee;border:2px solid #111}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:12.5px;color:#9db3ad}
+.alarm{background:var(--red);color:#fff;font-weight:700;padding:3px 10px;border-radius:4px;font-size:12.5px;animation:fl 1s steps(2) infinite}
+.alarm.off{background:#1b3b2c;color:#7fe0ac;animation:none}
+@keyframes fl{50%{background:#5a0d08}}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+@media(min-width:520px){.body{grid-template-columns:minmax(0,1fr) 128px}}
+canvas{width:100%;height:190px;display:block}
+.nums{display:grid;gap:3px;align-content:start}
+.n{display:grid;line-height:1}
+.n small{font-size:12px;opacity:.8}
+.n b{font:700 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.n.bp b{font-size:20px}
+@media(min-width:520px){.n b{font-size:34px}.n.bp b{font-size:24px}}
+.n.warn b{animation:fl2 .8s steps(2) infinite}
+@keyframes fl2{50%{opacity:.35}}
+.mode{margin-top:8px;font-size:12.5px;color:#9db3ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mode b{color:#ffd84a}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.steps span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.clock{float:right;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt:active:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,transparent);border-left:4px solid var(--red)}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok)}
+.fb:empty{display:none}
+.go{margin-top:14px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;width:100%}
+.go.alt{background:transparent;color:var(--teal);border:1.5px solid var(--line);margin-top:10px}
+:root[data-theme=dark] .go:not(.alt){color:#04161D}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px}
+.big div{display:grid}
+.big b{font:800 30px/1 "Inter Tight",sans-serif}
+.big small{color:var(--soft);font-size:13px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ladder span{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.ladder span b{font:800 18px "Inter Tight",sans-serif;color:var(--teal)}
+.ladder i{color:var(--soft);font-style:normal}
+.keys{margin:10px 0 0;padding-left:20px}
+.keys li{margin:6px 0}
+.fine{font-size:12.5px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.alarm,.n.warn b{animation:none}}
+.pt{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);font-size:14.5px;line-height:1.5}
+.pt p{margin:4px 0 0}.pt-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pt-new{padding-top:8px;margin-top:8px!important;border-top:1px dashed color-mix(in srgb,var(--teal) 35%,transparent)}
+.pt-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--teal);font-weight:600;font-size:13.5px}
+.topr{display:flex;align-items:center;gap:8px}.snd{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid #ffffff33;border-radius:6px;background:#ffffff10;color:#cfe3dc}.snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w{display:none}.snd.muted{color:#ff8a80}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Pesticide poisoning, resus bay 2</h1>
+<p>A farmer has been rushed in from a primary health centre after drinking a pesticide. Choose each next step in order. Every wrong move costs time, and the monitor shows what it does to the patient.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap game">
+<section class="monwrap">
+<div class="mon" aria-label="Patient monitor">
+<div class="scr">
+<div class="top"><span>Resus 2 · about 60 kg · O<sub>2</sub>: <span id="o2">room air</span></span><span class="topr"><button class="snd" id="snd" type="button" aria-label="Mute monitor sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="alarm" id="alarm">BRADY · SpO₂ LOW</span></span></div>
+<div class="body">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="nums">
+<div class="n" id="nHr" style="color:#3cf07a"><small>HR</small><b id="hr">46</b></div>
+<div class="n" id="nSp" style="color:#38d8ff"><small>SpO₂ %</small><b id="sp">84</b></div>
+<div class="n bp" id="nBp" style="color:#ff6b62"><small>NIBP</small><b id="bp">84/50</b></div>
+<div class="n" id="nRr" style="color:#ffd84a"><small>RR</small><b id="rr">34</b></div>
+<div class="n" style="color:#f2f2f2"><small>GCS</small><b id="gcs">10</b></div>
+</div>
+</div>
+<div class="mode"><span>Airway: <b id="mode">Own</b></span><span>Secretions: <b id="sec">Copious</b></span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<div class="notes">
+<h3>Case notes</h3>
+<ol id="log"></ol>
+</div>
+</div>
+<p class="wrap fine">A teaching simulation with a made-up patient. Doses follow commonly used regimens; check them against your local protocol. It is not a substitute for senior help or a poisons service.</p>
+</main>
+
+<script>
+{
+const STEPS=[
+{tag:"First move",q:"He is drooling and gurgling, with crackles over both lungs and SpO₂ 84%. What do you do first?",
+ opts:[
+ {t:"Suction the airway, give high-flow oxygen, turn him on his left side and get IV access, with staff in gloves and his soiled clothes removed",ok:1,fb:"Right. Secretions are what kill early in these patients. Clear them, oxygenate and get a line, so the antidote can go in within minutes. Gloves and an apron are enough protection for staff."},
+ {t:"Gastric lavage now, since he drank it only an hour ago",fb:"With a GCS of 10 and a chest full of secretions he will aspirate. Lavage has no proven benefit and never comes before the airway and the antidote."},
+ {t:"Fully wash and decontaminate him before anyone touches him",fb:"Remove the clothes and wipe the skin, but resuscitation can't wait for a full wash. With ingestion, the risk to staff in gloves is low."},
+ {t:"Send serum cholinesterase and wait for the result",fb:"The diagnosis is clinical: pinpoint pupils, bradycardia, secretions and fasciculations. The level takes hours and doesn't change what you do now."}],
+ find:"Copious frothy secretions suctioned. On a non-rebreather mask at 15 L. IV line in. Pinpoint pupils, sweating and fasciculations over the chest. Kerosene-like smell on the breath.",
+ v:{sp:87,o2:"NRBM 15 L"}},
+{tag:"Antidote",q:"The line is in. Which antidote, at what dose?",
+ opts:[
+ {t:"Atropine 1.8–3 mg IV bolus now",ok:1,fb:"Right. Atropine reverses the muscarinic effects that drown the patient: secretions, bronchospasm and bradycardia. Start big and fast."},
+ {t:"Atropine 0.6 mg IV and review in 30 minutes",fb:"Far too little, far too slowly. Severe poisoning often needs tens of milligrams in the first half hour."},
+ {t:"Pralidoxime first; atropine only if bradycardia persists",fb:"Pralidoxime does not dry the chest. Atropine always comes first, and its benefit in this setting is uncertain anyway."},
+ {t:"Atropine 2 mg intramuscularly",fb:"Absorption is slow and unreliable in a shocked patient. Give it IV so you can titrate every 5 minutes."}],
+ find:"Atropine 3 mg IV given. Five minutes later: HR 58, still crackles in both lungs, axillae wet, pupils pinpoint.",
+ v:{hr:58,sp:88}},
+{tag:"Atropinise",q:"After 3 mg, there are still crackles and HR is 58. What now?",
+ opts:[
+ {t:"Double the dose every 5 minutes (6 mg, then 12 mg) until the chest is clear, HR above 80, systolic BP above 80, axillae dry and pupils no longer pinpoint",ok:1,fb:"Right. That is the doubling regimen, judged by the five 'dry' targets. A clear chest is the one that matters most."},
+ {t:"Keep giving until the pupils are fully dilated and HR is above 120",fb:"Those aren't targets. Dilated pupils and a racing heart mean atropine toxicity, and they come well after the chest is dry."},
+ {t:"Repeat 3 mg every 30 minutes",fb:"Too slow. The chest keeps filling between doses. Reassess and double every 5 minutes."},
+ {t:"Give IV furosemide for the pulmonary oedema",fb:"This is bronchorrhoea from cholinergic excess, not cardiac failure. Furosemide only drops the blood pressure."}],
+ find:"6 mg, then 12 mg given: a total of 21 mg in 15 minutes. Chest clear, HR 96, BP 104/66, axillae dry, pupils 3 mm. Atropinised. But he is drowsier and vomits once.",
+ v:{hr:96,sys:104,dia:66,sp:92,rr:26,gcs:8,sec:"Controlled",alarm:0}},
+{tag:"Airway",q:"He is atropinised, but GCS is now 8, his cough is weak and he has vomited. Next?",
+ opts:[
+ {t:"Intubate: rapid sequence with ketamine and rocuronium, avoiding suxamethonium",ok:1,fb:"Right. He can't protect his airway. Suxamethonium is broken down by plasma cholinesterase, which this poison has blocked, so its paralysis can last for hours."},
+ {t:"Rapid sequence with suxamethonium, as usual",fb:"Plasma cholinesterase is inhibited, so suxamethonium can paralyse him for hours. Use rocuronium."},
+ {t:"Start BiPAP and watch",fb:"Non-invasive ventilation is unsafe with a GCS of 8 and vomiting. He will aspirate."},
+ {t:"Observe: his GCS will improve now that he is atropinised",fb:"Atropine doesn't fix the drowsiness or the muscle weakness of this poisoning. An unprotected airway after vomiting needs a tube now."}],
+ find:"Intubated first pass with ketamine and rocuronium. Tube at 22 cm, CO₂ trace present. Ventilator set to lung-protective settings.",
+ v:{sp:97,rr:16,gcs:"8T",mode:"Ventilator",o2:"FiO₂ 0.4"}},
+{tag:"Maintain",q:"He is intubated and atropinised. How do you keep him there?",
+ opts:[
+ {t:"Atropine infusion at 10–20% of the loading dose per hour (about 2–4 mg/h), reviewed every 15 minutes; pralidoxime as per local protocol",ok:1,fb:"Right. Titrate the infusion down if you see atropine toxicity: confusion, fever, no bowel sounds or a full bladder. Evidence for pralidoxime is mixed, so practice varies between units."},
+ {t:"Stop atropine now that he is atropinised",fb:"The poison is still binding. Secretions and bradycardia will come back within the hour without an infusion."},
+ {t:"Run atropine at 20 mg/h to be safe",fb:"That leads to atropine toxicity: agitation, fever and paralytic ileus. Infuse 10–20% of the loading dose per hour and titrate."},
+ {t:"Repeated gastric lavage through the NG tube",fb:"No proven benefit, and it takes attention from what matters: titrating the antidote."}],
+ find:"Infusion at 3 mg/h, then weaned over 36 hours. Extubated on day 2. Then, on day 3…",
+ v:{}},
+{tag:"Day 3",pre:{hr:104,sys:128,dia:78,sp:93,rr:30,gcs:15,mode:"Own",o2:"Mask 4 L",sec:"Minimal",alarm:"RR HIGH"},
+ q:"Day 3, a day after extubation. He can't lift his head off the pillow, has weak shoulders and drooping eyelids, and his single-breath count has fallen to 12. What is this, and what do you do?",
+ opts:[
+ {t:"Intermediate syndrome: monitor breathing closely (single-breath count, neck flexion, blood gas) and re-intubate early",ok:1,fb:"Right. It appears 24–96 hours after poisoning, affects the neck, the proximal limbs, the cranial nerves and the breathing muscles, and doesn't respond to atropine. Supportive ventilation, and it recovers over days to weeks."},
+ {t:"Restart high-dose atropine boluses",fb:"Intermediate syndrome is a problem at the nerve–muscle junction. Atropine won't help, and it risks toxicity."},
+ {t:"Guillain–Barré syndrome: start IVIG",fb:"Wrong diagnosis. Neck-flexion weakness and ptosis 1–4 days after poisoning is the typical picture of intermediate syndrome."},
+ {t:"Tiredness after extubation: chest physiotherapy and review tomorrow",fb:"A falling single-breath count means respiratory failure is coming. Waiting until tomorrow risks a crash intubation."}],
+ find:"Re-intubated electively before tiring out. Ventilated for 6 days, then weaned. Before discharge: psychiatric review and family counselling, and pesticide stored safely at home.",
+ v:{hr:92,sys:118,dia:72,sp:97,rr:16,gcs:"T",mode:"Ventilator",o2:"FiO₂ 0.35",alarm:0}}];
+
+const KEY=2;
+const BASE={hr:46,sp:84,sys:84,dia:50,rr:34,gcs:10,mode:"Own",o2:"room air",sec:"Copious",alarm:"BRADY · SpO₂ LOW"};
+const INTRO="34-year-old farmer, brought from a primary health centre about an hour after drinking from an unlabelled pesticide bottle in his field. Vomiting, sweating, drowsy.";
+const $=i=>document.getElementById(i);
+const inApp=window.parent!==window;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({step:0,orders:STEPS.map(s=>shuffle(s.opts.length)),tried:STEPS.map(()=>[]),solved:false,w:0,t:0,tKey:null,over:false,done:false,fb:null,reported:false});
+let S;
+
+const vit=()=>{const v={...BASE};
+ STEPS.forEach((s,i)=>{if(i<S.step)Object.assign(v,s.pre||{},s.v);else if(i===S.step){Object.assign(v,s.pre||{});if(S.solved)Object.assign(v,s.v)}});
+ const k=S.tKey===null?1:.3;
+ return{...v,sp:Math.round(v.sp-2.5*S.w*k),hr:Math.round(v.hr-4*S.w*k),sys:Math.round(v.sys-5*S.w*k),dia:Math.round(v.dia-3*S.w*k)}};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+// Monitor sound: a pulse beep on every beat (pitch falls as SpO₂ falls), medium alarm when a value is abnormal,
+// fast high-priority alarm when the patient is in danger, silence once things are put right.
+const Snd=(()=>{let ac=null,on=true,lvl=0,timer=null,sp=97,last=0,dead=false;
+ try{on=localStorage.getItem("iceq.sound")!=="0"}catch(e){}
+ const tone=(f,t,d,gn)=>{const o=ac.createOscillator(),a=ac.createGain();o.type="sine";o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(gn,t+.01);a.gain.setValueAtTime(gn,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+d+.03)};
+ const ready=()=>ac&&on&&!document.hidden&&ac.state==="running";
+ function start(){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume()}catch(e){ac=null}}
+ function alarm(){timer=null;if(!lvl)return;
+  if(ready()){const t=ac.currentTime+.02;
+   if(lvl>=2)[0,.14,.28,.56,.7].forEach(x=>tone(988,t+x,.1,.09));else[0,.24,.48].forEach(x=>tone(698,t+x,.15,.06))}
+  timer=setTimeout(alarm,lvl>=2?2200:4500)}
+ function paint(){const b=document.getElementById("snd");if(!b)return;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"Mute monitor sound":"Turn monitor sound on")}
+ document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+ return{start,paint,
+  toggle(){on=!on;try{localStorage.setItem("iceq.sound",on?"1":"0")}catch(e){}if(on)start();else if(ac)ac.suspend();paint()},
+  beat(){if(dead||!ready())return;const t=ac.currentTime;if(t-last<.2)return;last=t;
+   const f=Math.max(330,Math.min(980,350+(sp-50)*12.6));tone(f,t+.01,.07,lvl?.05:.035)},
+  update(v,over){sp=v.sp;dead=!!over;
+   const n=over||v.sp<85||v.sys<80?2:(v.alarm||v.sp<90||v.sys<90||v.hr<50||v.hr>130)?1:0;
+   if(n!==lvl){lvl=n;clearTimeout(timer);timer=null;if(n)timer=setTimeout(alarm,60)}}}})();
+document.addEventListener("pointerdown",Snd.start,true);
+
+function renderMon(){const v=vit();
+ $("hr").textContent=v.hr;$("sp").textContent=v.sp;$("bp").textContent=v.sys+"/"+v.dia;$("rr").textContent=v.rr;$("gcs").textContent=v.gcs;
+ $("mode").textContent=v.mode;$("o2").textContent=v.o2;$("sec").textContent=v.sec;
+ $("alarm").textContent=S.over?"ARREST":v.alarm||"Alarms clear";$("alarm").classList.toggle("off",!v.alarm&&!S.over);
+ $("nSp").classList.toggle("warn",v.sp<90);$("nBp").classList.toggle("warn",v.sys<90);$("nHr").classList.toggle("warn",v.hr<50);$("nRr").classList.toggle("warn",v.rr>28);
+ W.v=v;Snd.update(v,S.over);}
+
+function renderLog(){let h=`<li>${INTRO}</li>`;
+ STEPS.forEach((s,i)=>{if(i<S.step||(i===S.step&&S.solved))h+=`<li><b>${s.tag}:</b> ${s.find}</li>`});
+ $("log").innerHTML=h;}
+
+// The patient's details sit above every question, so nobody has to scroll to the notes first.
+function patientCard(){const prev=S.step>0?STEPS[S.step-1]:null;
+ return`<div class="pt"><span class="pt-h">The patient</span><p>${INTRO}</p>${prev?`<p class="pt-new"><b>Latest · ${prev.tag}:</b> ${prev.find}</p>`:""}${S.step>0?`<button class="pt-more" type="button" onclick="document.querySelector('.notes').scrollIntoView({behavior:'smooth'})">All case notes ↓</button>`:""}</div>`}
+function renderPanel(){const p=$("panel");
+ if(S.over||S.done)return debrief(p);
+ const s=STEPS[S.step],o=S.orders[S.step],tr=S.tried[S.step];
+ p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ ${patientCard()}<h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
+ p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+ if(S.solved)$("next").onclick=next;}
+
+function report(){if(S.reported||!inApp)return;S.reported=true;
+ const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ window.parent.postMessage({type:"iceq-result",firstTry:S.over?Math.min(first,S.step):first,total:STEPS.length,wrong:S.w,survived:!S.over},"*");}
+
+function debrief(p){const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ const grade=S.over?"Patient arrested":S.w===0?"Expert sequence":S.w<=3?"Safe, with detours":"Review the sequence";
+ p.innerHTML=`<h2>${grade}</h2>
+ <p>${S.over?"Oxygenation and blood pressure fell too far before he was atropinised. Try again: airway, then atropine fast and doubling.":"He survived. Here's how your sequence went."}</p>
+ <div class="big"><div><b>${first}/${STEPS.length}</b><small>right first time</small></div><div><b>${S.w}</b><small>wrong moves</small></div><div><b>${S.tKey===null?"—":mmss(S.tKey)}</b><small>to atropinisation</small></div></div>
+ <div class="rows">${STEPS.map((s,i)=>`<div class="row"><span>${s.tag}</span><b style="color:${S.tried[i].length===1?"var(--ok)":S.tried[i].length?"var(--red)":"var(--soft)"}">${S.tried[i].length===0?"not reached":S.tried[i].length===1?"first try":S.tried[i].length+" tries"}</b></div>`).join("")}</div>
+ <h3>The atropine ladder</h3>
+ <div class="ladder"><span><b>1.8–3 mg</b> IV</span><i>→ 5 min →</i><span>double</span><i>→ 5 min →</i><span>double again</span><i>→</i><span>infusion <b>10–20%</b> of total per hour</span></div>
+ <p><b>Atropinised means:</b> clear chest, HR above 80, systolic BP above 80, dry axillae, pupils no longer pinpoint.</p>
+ <ul class="keys">
+ <li>Avoid suxamethonium; use rocuronium.</li>
+ <li>Watch for atropine toxicity: confusion, fever, absent bowel sounds, urinary retention.</li>
+ <li>Expect intermediate syndrome at 24–96 hours: neck-flexion weakness, ptosis, falling single-breath count. It needs ventilation, not atropine.</li>
+ <li>Delayed neuropathy can appear 2–3 weeks later. Arrange a psychiatric review before discharge.</li>
+ </ul>
+ <button class="go" id="again">Play again</button>${inApp?`<button class="go alt" id="exit">Back to set</button>`:""}`;
+ $("again").onclick=()=>{S=fresh();all();window.scrollTo({top:0,behavior:"smooth"})};
+ if(inApp)$("exit").onclick=()=>window.parent.postMessage({type:"iceq-close"},"*");
+ report();}
+
+function pick(j){const s=STEPS[S.step],x=s.opts[j];S.tried[S.step].push(j);
+ if(x.ok){S.solved=true;S.t+=30;S.fb={c:"good",t:x.fb};if(S.step===KEY)S.tKey=S.t}
+ else{S.w++;S.t+=45;S.fb={c:"bad",t:x.fb+" (+45 s)"};const v=vit();if(S.tKey===null&&(v.sp<=70||v.sys<=60))S.over=true}
+ all();
+ if(S.over)window.scrollTo({top:0,behavior:"smooth"});
+ else{const f=document.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
+function all(){renderMon();renderLog();renderPanel();}
+
+const cv=$("cv"),ctx=cv.getContext("2d"),W={v:BASE,x:0,ph:0,rp:0,last:null,py:null};
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;ctx.setTransform(r,0,0,r,0,0);ctx.fillStyle="#040807";ctx.fillRect(0,0,cv.clientWidth,cv.clientHeight);W.x=0;W.py=null}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const ecg=p=>.12*g(p,.12,.025)-.1*g(p,.22,.008)+1*g(p,.24,.01)-.25*g(p,.265,.01)+.25*g(p,.45,.05);
+const pleth=p=>{const q=(p+.7)%1;return g(q,.12,.06)+.35*g(q,.3,.05)};
+const capno=r=>r<.08?r/.08:r<.45?1:r<.5?(.5-r)/.05:0;
+const resp=r=>.5-.5*Math.cos(2*Math.PI*r);
+function step(dt){const v=W.v,h=cv.clientHeight,w=cv.clientWidth,lane=h/3;
+ const p0=W.ph;W.ph=(W.ph+dt*v.hr/60)%1;if(!W.quiet&&(p0<.24?(W.ph>=.24||W.ph<p0):(W.ph<p0&&W.ph>=.24)))Snd.beat();W.rp=(W.rp+dt*v.rr/60)%1;
+ const amp=Math.max(.25,(v.sp-60)/40),br=v.mode==="Ventilator"?capno(W.rp):resp(W.rp);
+ const ys=[lane*.72-ecg(W.ph)*lane*.55,lane*1.85-pleth(W.ph)*lane*.6*amp,lane*2.85-br*lane*.6];
+ const nx=W.x+dt*90;ctx.fillStyle="#040807";ctx.fillRect(nx,0,14,h);
+ if(W.py){["#3cf07a","#38d8ff","#ffd84a"].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(W.x,W.py[i]);ctx.lineTo(nx,ys[i]);ctx.stroke()})}
+ W.py=ys;W.x=nx;if(W.x>w){W.x=0;W.py=null}}
+function loop(t){if(W.last!==null){const dt=Math.min(.05,(t-W.last)/1000);step(dt)}W.last=t;requestAnimationFrame(loop)}
+function staticDraw(){size();W.quiet=1;for(let i=0;i<cv.clientWidth/90*60;i++)step(1/60);W.quiet=0}
+if(still.matches){new ResizeObserver(staticDraw).observe(cv)}else requestAnimationFrame(loop);
+if(still.matches){(function tick(){Snd.beat();setTimeout(tick,60000/Math.max(30,W.v.hr||60))})()}
+$("snd").onclick=Snd.toggle;Snd.paint();
+
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
+S=fresh();all();if(still.matches)staticDraw();
+}
+</script>
+</body>
+</html>

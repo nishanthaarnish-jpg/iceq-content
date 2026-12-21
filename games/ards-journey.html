@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bed 4: from face mask to ECMO · ARDS</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F9,#08151F);--ink:light-dark(#0C1F2C,#E6F1F4);--soft:light-dark(#557080,#93AEB9);--card:light-dark(#FFFFFF,#0F2230);--line:light-dark(#DCE7EA,#1E3646);--red:#e8251a;--ok:light-dark(#12805C,#3FD39A);--teal:light-dark(#0B6F7A,#2FB3BD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);max-width:68ch;font-size:15px}
+.game{display:grid;gap:16px;margin-top:16px}
+@media(min-width:920px){.game{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"mon panel" "notes panel";align-items:start}.monwrap{grid-area:mon}.panel{grid-area:panel}.notes{grid-area:notes}}
+.mon{background:linear-gradient(#3a4146,#24292d);border-radius:20px;padding:10px;box-shadow:0 18px 30px -16px #0008,inset 0 1px 0 #ffffff22}
+.scr{background:#040807;border-radius:12px;padding:10px 12px;color:#e8f2ee;border:2px solid #111}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:12.5px;color:#9db3ad}
+.alarm{background:var(--red);color:#fff;font-weight:700;padding:3px 10px;border-radius:4px;font-size:12.5px;animation:fl 1s steps(2) infinite}
+.alarm.off{background:#1b3b2c;color:#7fe0ac;animation:none}
+@keyframes fl{50%{background:#5a0d08}}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+@media(min-width:520px){.body{grid-template-columns:minmax(0,1fr) 128px}}
+canvas{width:100%;height:190px;display:block}
+.nums{display:grid;gap:3px;align-content:start}
+.n{display:grid;line-height:1}
+.n small{font-size:12px;opacity:.8}
+.n b{font:700 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.n.bp b{font-size:20px}
+@media(min-width:520px){.n b{font-size:34px}.n.bp b{font-size:24px}}
+.n.warn b{animation:fl2 .8s steps(2) infinite}
+@keyframes fl2{50%{opacity:.35}}
+.mode{margin-top:8px;font-size:12.5px;color:#9db3ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mode b{color:#ffd84a}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.steps span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.clock{float:right;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt:active:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,transparent);border-left:4px solid var(--red)}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok)}
+.fb:empty{display:none}
+.go{margin-top:14px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;width:100%}
+.go.alt{background:transparent;color:var(--teal);border:1.5px solid var(--line);margin-top:10px}
+:root[data-theme=dark] .go:not(.alt){color:#04161D}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px}
+.big div{display:grid}
+.big b{font:800 30px/1 "Inter Tight",sans-serif}
+.big small{color:var(--soft);font-size:13px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ladder span{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.ladder span b{font:800 18px "Inter Tight",sans-serif;color:var(--teal)}
+.ladder i{color:var(--soft);font-style:normal}
+.keys{margin:10px 0 0;padding-left:20px}
+.keys li{margin:6px 0}
+.fine{font-size:12.5px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.alarm,.n.warn b{animation:none}}
+.ladder span{font-size:13.5px}
+.pt{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);font-size:14.5px;line-height:1.5}
+.pt p{margin:4px 0 0}.pt-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pt-new{padding-top:8px;margin-top:8px!important;border-top:1px dashed color-mix(in srgb,var(--teal) 35%,transparent)}
+.pt-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--teal);font-weight:600;font-size:13.5px}
+.topr{display:flex;align-items:center;gap:8px}.snd{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid #ffffff33;border-radius:6px;background:#ffffff10;color:#cfe3dc}.snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w{display:none}.snd.muted{color:#ff8a80}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Bed 4: from face mask to ECMO</h1>
+<p>One patient with severe influenza pneumonia, followed over five days. Choose each next step. Every wrong move costs time, and the monitor shows what it does to the patient.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap game">
+<section class="monwrap">
+<div class="mon" aria-label="Patient monitor">
+<div class="scr">
+<div class="top"><span><span id="loc">Emergency</span> · PBW 66 kg</span><span class="topr"><button class="snd" id="snd" type="button" aria-label="Mute monitor sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="alarm" id="alarm">SpO₂ LOW</span></span></div>
+<div class="body">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="nums">
+<div class="n" id="nHr" style="color:#3cf07a"><small>HR</small><b id="hr">124</b></div>
+<div class="n" id="nSp" style="color:#38d8ff"><small>SpO₂ %</small><b id="sp">84</b></div>
+<div class="n bp" id="nBp" style="color:#ff6b62"><small>NIBP</small><b id="bp">118/72</b></div>
+<div class="n" id="nRr" style="color:#ffd84a"><small>RR</small><b id="rr">36</b></div>
+<div class="n" id="nPp" style="color:#f2f2f2"><small>P plat</small><b id="pp">—</b></div>
+</div>
+</div>
+<div class="mode"><span>Support: <b id="mode">Face mask</b></span><span id="set">NRBM 15 L/min</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<div class="notes">
+<h3>Case notes</h3>
+<ol id="log"></ol>
+</div>
+</div>
+<p class="wrap fine">A teaching simulation with a made-up patient. Numbers follow commonly used guidelines and trials; check them against your local protocol. It is not a substitute for senior help or an ECMO centre's advice.</p>
+</main>
+
+<script>
+{
+const STEPS=[
+{tag:"Face mask",q:"He is on a 15 L non-rebreather mask: SpO₂ 84%, RR 36, speaking in short phrases, using his neck muscles. He is alert and his blood pressure is fine. What next?",
+ opts:[
+ {t:"Sit him up and start high-flow nasal oxygen at 60 L/min, FiO₂ 1.0, in the ICU or HDU, with a plan to reassess within 1–2 hours",ok:1,fb:"Right. High flow gives a reliable high FiO₂, washes out dead space and adds a little PEEP. In FLORALI it reduced intubation in the sickest group and lowered 90-day mortality. The 2023 global definition now counts him as non-intubated ARDS."},
+ {t:"Keep the non-rebreather mask and recheck the blood gas in 4 hours",fb:"A non-rebreather delivers an unreliable FiO₂ once he breathes this fast. Four hours is too long to wait."},
+ {t:"Change to a 60% Venturi mask so you know the exact FiO₂",fb:"That lowers his oxygen supply. He needs more support, not less."},
+ {t:"Start face-mask NIV and send him to the general ward",fb:"NIV in severe hypoxaemia needs ICU-level monitoring and a clear plan for failure. Never on a general ward."}],
+ find:"Bilateral infiltrates on the chest X-ray. Influenza A PCR positive. On HFNC 60 L/min, FiO₂ 1.0, sitting up in the HDU.",
+ v:{mode:"HFNC",set:"60 L/min · FiO₂ 1.0",sp:90,rr:32,hr:118,alarm:"RR HIGH"}},
+{tag:"High flow",pre:{loc:"HDU · 1 h",set:"60 L/min · FiO₂ 0.8",sp:90,rr:30,hr:118},
+ q:"One hour on HFNC: SpO₂ 90% on FiO₂ 0.8, RR 30. How do you judge whether high flow is working?",
+ opts:[
+ {t:"Calculate the ROX index, (SpO₂/FiO₂) ÷ RR = (90/0.8) ÷ 30 ≈ 3.75, and reassess it with work of breathing at 2, 6 and 12 hours",ok:1,fb:"Right. A ROX of 4.88 or more at 2, 6 or 12 hours is reassuring. Values below 2.85 at 2 h, 3.47 at 6 h or 3.85 at 12 h predict failure. At 3.75, and with this work of breathing, he is at high risk: set a clear limit now."},
+ {t:"SpO₂ is 90%, so it is working. Review in the morning",fb:"SpO₂ alone hides the cost. He is still breathing at 30 a minute on FiO₂ 0.8. Late intubation after HFNC failure is linked to higher mortality."},
+ {t:"Only a PaO₂ can tell you; send a gas and decide on the result",fb:"A gas helps, but bedside indices such as ROX and his breathing pattern are quicker and validated for HFNC."},
+ {t:"Switch back to a non-rebreather to deliver more oxygen",fb:"A non-rebreather delivers less reliable oxygen than HFNC, not more."}],
+ find:"ROX 3.75 at 1 hour: high risk. The ICU team is informed. A trial of NIV is started while the airway team is called.",
+ v:{}},
+{tag:"NIV",pre:{loc:"ICU · 3 h",mode:"NIV, face mask",set:"PS 8 · PEEP 8 · FiO₂ 0.8",sp:88,rr:34,hr:126,alarm:"Vte 780 mL"},
+ q:"On face-mask NIV (pressure support 8, PEEP 8, FiO₂ 0.8): expired tidal volume 780 mL (about 12 mL/kg PBW), RR 34, SpO₂ 88%, still using his neck muscles. What do you do?",
+ opts:[
+ {t:"This is NIV failure with injurious tidal volumes. Intubate now, in a planned way",ok:1,fb:"Right. Tidal volumes above about 9.5 mL/kg PBW on NIV predict failure, and huge efforts stretch the injured lung (patient self-inflicted lung injury). Delaying intubation in this state makes outcomes worse. Intubate early and calmly, not as a crash."},
+ {t:"Increase pressure support to 14 to reduce his work of breathing",fb:"Higher support raises the tidal volume further. The problem is his drive and his lung, not too little support."},
+ {t:"Continue NIV for another 12 hours and recheck the gas",fb:"Every hour of these breaths adds lung injury. Prolonged NIV failure leads to crash intubations and more deaths."},
+ {t:"Start a dexmedetomidine infusion to slow his breathing on NIV",fb:"Sedating a failing patient on NIV risks sudden apnoea, aspiration and arrest, without fixing the lung."}],
+ find:"Decision made: intubate. Airway team, drugs, vasopressor and video laryngoscope prepared.",
+ v:{}},
+{tag:"Intubate",pre:{loc:"ICU · 3 h",mode:"NIV, face mask",set:"PS 8 · PEEP 8 · FiO₂ 1.0",sp:88,rr:34,hr:126,alarm:"SpO₂ LOW"},
+ q:"How do you intubate him?",
+ opts:[
+ {t:"Most experienced operator; preoxygenate with NIV at FiO₂ 1.0; video laryngoscope; ketamine and rocuronium; noradrenaline ready; PEEP straight after intubation",ok:1,fb:"Right. NIV preoxygenation halved hypoxaemia in PREOXI, and a video laryngoscope raised first-pass success in DEVICE. Hypoxaemic ARDS patients desaturate within seconds and often become hypotensive after induction, so have a pressor ready."},
+ {t:"Preoxygenate with nasal prongs at 4 L/min and intubate with a direct laryngoscope",fb:"Far too little preoxygenation for a shunting lung. He will desaturate on induction."},
+ {t:"Full-dose propofol 2 mg/kg for smooth conditions",fb:"In a hypoxic, tachycardic patient, full-dose propofol causes deep hypotension. Use a haemodynamically stable induction with a reduced dose."},
+ {t:"Hand-ventilate with a bag at 30 breaths a minute until the SpO₂ is 100% before induction",fb:"Aggressive bagging inflates the stomach and causes vomiting and aspiration. Use NIV or high-flow preoxygenation."}],
+ find:"First-pass intubation. Brief dip to SpO₂ 82%, recovered on PEEP. BP 96/58 after induction, small noradrenaline dose started.",
+ v:{mode:"Ventilator",set:"VC · FiO₂ 1.0",sp:92,rr:20,hr:112,sys:100,dia:60,pp:"—",alarm:0}},
+{tag:"Settings",pre:{loc:"ICU · 4 h",mode:"Ventilator",set:"VC · FiO₂ 1.0"},
+ q:"He is 170 cm tall and weighs 92 kg. Which initial ventilator settings do you choose?",
+ opts:[
+ {t:"Volume control, tidal volume 400 mL (6 mL/kg of predicted weight 66 kg), PEEP 14 from the PEEP/FiO₂ table, rate 26–30, targets plateau ≤ 30, SpO₂ 88–95%, pH ≥ 7.20",ok:1,fb:"Right. Male PBW = 50 + 0.91 × (170 − 152.4) = 66 kg; 6 × 66 ≈ 400 mL. At FiO₂ 0.8 the lower PEEP table gives PEEP 14. Accept a raised PaCO₂ (permissive hypercapnia) if the pH stays above about 7.20."},
+ {t:"Tidal volume 550 mL (6 mL/kg of actual weight), PEEP 5",fb:"Actual weight is the commonest error: 550 mL is over 8 mL/kg of predicted weight. Lungs are sized by height. PEEP 5 is too low for this oxygen requirement."},
+ {t:"Tidal volume 8 mL/kg PBW, PEEP 5, rate 14: standard settings",fb:"8 mL/kg was the 'traditional' arm of ARDSNet, which had more deaths."},
+ {t:"Rate 40 to bring the PaCO₂ back to normal",fb:"Chasing a normal PaCO₂ with very high rates causes air trapping and more lung stress. Accept moderate hypercapnia."}],
+ find:"VC, Vt 400 mL, PEEP 14, rate 28, FiO₂ 0.8. One hour later: peak 36, plateau 31 cmH₂O.",
+ v:{set:"Vt 400 · PEEP 14 · FiO₂ 0.8",rr:28,pp:31,sp:90,alarm:"P plat 31"}},
+{tag:"Monitor",pre:{loc:"ICU · 5 h"},
+ q:"Tidal volume 400 mL, PEEP 14, peak 36, plateau 31 cmH₂O. pH 7.31, PaCO₂ 52. What do you make of the mechanics, and what do you do?",
+ opts:[
+ {t:"Plateau is above 30 and driving pressure is 31 − 14 = 17 (target ≤ 15). Reduce tidal volume towards 5 mL/kg (about 340 mL), raise the rate to about 32, and accept a higher PaCO₂",ok:1,fb:"Right. Plateau pressure and driving pressure are the two numbers to check every shift, with an inspiratory hold in a passive patient. Static compliance here is 400 ÷ 17 ≈ 24 mL/cmH₂O: a small 'baby lung'. Tidal volume can go down to 4 mL/kg if needed."},
+ {t:"The plateau is about 30, so the settings are fine",fb:"31 is above the limit, and a driving pressure of 17 is linked to higher mortality even when the plateau is acceptable."},
+ {t:"Increase the tidal volume to 500 mL to improve the PaCO₂",fb:"That raises the plateau and driving pressure further: more lung injury for a better gas."},
+ {t:"Do a staircase recruitment manoeuvre to PEEP 45",fb:"In ART this approach increased mortality and barotrauma. ATS 2024 strongly recommends against prolonged high-pressure recruitment."}],
+ find:"Vt 340 mL, rate 32: plateau 27, driving pressure 13. pH 7.24, PaCO₂ 62: accepted. Conservative fluids; dexamethasone started as in DEXA-ARDS.",
+ v:{set:"Vt 340 · PEEP 14 · RR 32",rr:32,pp:27,sp:89,alarm:0}},
+{tag:"Prone?",pre:{loc:"ICU · 16 h",set:"Vt 340 · PEEP 14 · FiO₂ 0.8",sp:87,alarm:"P/F 95"},
+ q:"Sixteen hours after intubation, on lung-protective settings: PaO₂/FiO₂ 95 on FiO₂ 0.8 and PEEP 14. What next?",
+ opts:[
+ {t:"Prone him now, for sessions of at least 16 hours, with a short course of neuromuscular blockade if he is fighting the ventilator",ok:1,fb:"Right. He meets PROSEVA criteria: P/F below 150 on FiO₂ ≥ 0.6 and PEEP ≥ 5, after 12–24 hours of stabilisation. Early, long proning cut 28-day mortality by half. ATS 2024 suggests paralysis may be considered in early severe ARDS, for up to 48 hours."},
+ {t:"Wait 72 hours to see whether he improves supine first",fb:"Proning works best early. PROSEVA proned within the first 36 hours."},
+ {t:"Switch to high-frequency oscillatory ventilation",fb:"HFOV increased mortality in OSCILLATE and showed no benefit in OSCAR."},
+ {t:"Start inhaled nitric oxide as the main rescue therapy",fb:"Nitric oxide improves oxygenation briefly but has never improved survival. At most it is a bridge."}],
+ find:"Turned prone by a team of five, with a checklist. Cisatracurium for 48 hours.",
+ v:{loc:"ICU · prone",mode:"Ventilator, prone",set:"Vt 340 · PEEP 14 · FiO₂ 0.6",sp:93,alarm:0}},
+{tag:"Proned",pre:{loc:"ICU · prone 2 h"},
+ q:"He has been prone for 2 hours. What do you check and look out for during the session?",
+ opts:[
+ {t:"Tube position and the CO₂ trace, line and drain security, eyes and face free of pressure, padded chest, pelvis and knees, arms in the 'swimmer' position, feed tolerance, blood pressure, and gas response; continue for ≥ 16 hours",ok:1,fb:"Right. The main risks are a displaced tube, lost lines, pressure sores on the face, chest and knees, eye injury, brachial plexus stretch and vomiting. Enteral feeds can usually continue, with the bed slightly head-up. Keep proning even if the SpO₂ does not rise: the benefit is less lung injury, not only oxygenation."},
+ {t:"If SpO₂ has not improved in the first hour, turn him back: he is a non-responder",fb:"Response in oxygenation does not predict survival benefit. PROSEVA did not stop for 'non-response'."},
+ {t:"Turn him supine every 4 hours for pressure-area care",fb:"Short sessions lose the benefit. Sessions of at least 16 hours, with careful padding and position changes of the head and arms, are what worked."},
+ {t:"Stop all enteral feeds while he is prone",fb:"Not needed in most patients. Feeding can continue with care and a slight head-up tilt."}],
+ find:"Prone 17 hours: tube secure, eyes taped and lubricated, head turned every 2 hours. P/F rose to 180 while prone.",
+ v:{}},
+{tag:"Supine",pre:{loc:"Day 2 · supine 4 h",mode:"Ventilator",set:"Vt 360 · PEEP 12 · FiO₂ 0.6",sp:91,alarm:"P/F 130"},
+ q:"After the first session he was turned supine. Four hours later: PaO₂/FiO₂ 130 on FiO₂ 0.6 and PEEP 12. What now?",
+ opts:[
+ {t:"Prone him again, and repeat daily sessions until P/F stays ≥ 150 with PEEP ≤ 10 and FiO₂ ≤ 0.6, measured 4 hours after turning supine",ok:1,fb:"Right. This is the PROSEVA stopping rule. Most patients need several sessions. The improvement while prone often fades after turning supine, and that is expected."},
+ {t:"Stop proning: he improved to 180 while prone",fb:"What counts is the value 4 hours after turning supine, with PEEP and FiO₂ low enough."},
+ {t:"Stop proning and start nitric oxide instead",fb:"Proning has the survival benefit. Don't swap it for a drug that only improves numbers."},
+ {t:"Give furosemide and wait for the X-ray to clear",fb:"Fluid balance matters, but it is not a reason to stop proning when he still meets the criteria."}],
+ find:"Prone sessions on days 2 and 3. Paralysis stopped at 48 hours.",
+ v:{mode:"Ventilator, prone",sp:93,alarm:0}},
+{tag:"Day 4",pre:{loc:"Day 4 · supine",mode:"Ventilator",set:"Vt 360 · PEEP 12 · FiO₂ 0.7",sp:78,hr:142,sys:74,dia:40,pp:42,rr:30,alarm:"HIGH PRESSURE"},
+ q:"Day 4, supine. Suddenly: SpO₂ 78%, BP 74/40, HR 142, peak pressure 50 and plateau 42 cmH₂O. The left chest barely moves and is hyper-resonant. What is happening, and what do you do?",
+ opts:[
+ {t:"Barotrauma with a tension pneumothorax: bag with 100% O₂, decompress the left chest now (finger thoracostomy), then insert a chest drain",ok:1,fb:"Right. Barotrauma is common in severe ARDS, especially with high pressures, and in the ventilated patient it quickly becomes tension. A rise in both peak and plateau, with shock, means the problem is in the lung or pleura. Decompress first, image later."},
+ {t:"Increase FiO₂ to 1.0 and PEEP to 16",fb:"More PEEP raises the pressure in the chest and worsens the shock."},
+ {t:"Arrange an urgent CT chest",fb:"An unstable patient must not go to the scanner. This is a clinical diagnosis."},
+ {t:"Give a bolus of muscle relaxant for ventilator dyssynchrony",fb:"Paralysis does not treat a tension pneumothorax, and it will drop the BP further."}],
+ find:"Rush of air from the left chest. Left drain inserted, bubbling. BP and SpO₂ recover. X-ray: lung up, drain in position.",
+ v:{sp:88,hr:118,sys:100,dia:60,pp:30,mode:"Ventilator, L drain",alarm:0}},
+{tag:"ECMO?",pre:{loc:"Day 5",mode:"Ventilator, prone",set:"Vt 300 · PEEP 14 · RR 35 · FiO₂ 1.0",sp:84,hr:120,sys:102,dia:60,pp:32,rr:35,alarm:"P/F 60 · pH 7.18"},
+ q:"Day 5, despite proning, paralysis and optimal settings: PaO₂/FiO₂ 60 for 7 hours; pH 7.18, PaCO₂ 78 with rate 35 and plateau 32. He is 38, with no major comorbidity. What now?",
+ opts:[
+ {t:"Call the ECMO centre now: he meets EOLIA criteria for VV-ECMO and has no contraindication",ok:1,fb:"Right. EOLIA criteria: P/F < 50 for > 3 h, or < 80 for > 6 h, or pH < 7.25 with PaCO₂ ≥ 60 for > 6 h despite optimal ventilation. He meets two. Refer early: outcomes are worse after more than about 7 days of injurious ventilation. Check contraindications: irreversible disease, bleeding risk with anticoagulation, severe brain injury."},
+ {t:"Wait until P/F is below 50 for 24 hours",fb:"That is too late. Ongoing injurious ventilation and hypoxia reduce the benefit of ECMO."},
+ {t:"Ask for VA-ECMO, because he is the sickest kind of patient",fb:"VA-ECMO supports the heart and lungs. His problem is the lung, with a working heart, so VV-ECMO is the right mode."},
+ {t:"Switch to HFOV first and refer only if that fails",fb:"HFOV caused harm in adults and only delays effective rescue."}],
+ find:"ECMO retrieval team arrives. Echo: good LV and RV function.",
+ v:{loc:"Day 5 · ECMO team"}},
+{tag:"Cannulate",pre:{},
+ q:"Which ECMO set-up does he need?",
+ opts:[
+ {t:"Veno-venous ECMO: drain blood from the femoral vein, return it oxygenated to the right internal jugular vein (or a dual-lumen jugular cannula)",ok:1,fb:"Right. VV-ECMO takes over gas exchange while his own heart pumps the oxygenated blood. The oxygenator adds oxygen (controlled mainly by blood flow) and removes CO₂ (controlled mainly by the sweep gas flow)."},
+ {t:"Veno-arterial ECMO via the femoral vessels",fb:"VA-ECMO is for cardiogenic shock or arrest. It adds arterial complications and can leave the upper body hypoxic."},
+ {t:"Extracorporeal CO₂ removal (ECCO₂R) alone",fb:"Low-flow CO₂ removal does not fix severe hypoxaemia. In REST, it did not help and caused more bleeding."},
+ {t:"No ECMO: a tracheostomy and longer proning will do",fb:"He meets ECMO criteria now. A tracheostomy does not treat refractory hypoxaemia."}],
+ find:"VV-ECMO via femoral drainage and right jugular return. Flow 4.5 L/min, sweep 6 L/min, FdO₂ 1.0.",
+ v:{mode:"VV-ECMO",set:"Flow 4.5 L/min · sweep 6 L/min",sp:91,hr:108,sys:108,dia:64,alarm:0}},
+{tag:"Lung rest",pre:{loc:"Day 5 · on ECMO"},
+ q:"He is on VV-ECMO with SpO₂ 91%. How do you now set the ventilator?",
+ opts:[
+ {t:"Lung rest: plateau ≤ 24 cmH₂O, PEEP ≥ 10, low rate (10–30), FiO₂ 0.3–0.5, keeping the driving pressure low",ok:1,fb:"Right. These are the EOLIA settings. ECMO does the gas exchange, so the lung can rest and heal. Proning on ECMO is possible in experienced centres."},
+ {t:"Keep the previous settings: Vt 300, rate 35, FiO₂ 1.0",fb:"That wastes ECMO's main benefit. Keep stressing the lung and it keeps getting injured."},
+ {t:"Extubate now that ECMO oxygenates him",fb:"Awake ECMO is used in selected patients, but not on day one in severe ARDS with high drive."},
+ {t:"Increase the tidal volume to 8 mL/kg to recruit the lung",fb:"Large tidal volumes injure the lung, ECMO or not."}],
+ find:"Lung rest: plateau 22, PEEP 12, rate 10, FiO₂ 0.4. Heparin infusion started.",
+ v:{set:"Rest: P plat 22 · PEEP 12 · RR 10 · FiO₂ 0.4",pp:22,rr:10,sp:89}},
+{tag:"Low SpO₂",pre:{loc:"Day 6 · on ECMO",sp:82,hr:116,alarm:"SpO₂ LOW"},
+ q:"Day 6: SpO₂ 82% on ECMO flow 4.5 L/min, sweep 6, FdO₂ 1.0. The blood in the drainage line looks bright red, and its saturation is 88%. Hb is 9.2. What is the problem?",
+ opts:[
+ {t:"Recirculation: oxygenated blood is going straight back into the drainage cannula. Check the cannula positions on echo or X-ray and move them further apart",ok:1,fb:"Right. A high saturation in the drainage line means the circuit is re-oxygenating its own blood. Other causes of low SpO₂ on VV-ECMO: flow too low for his cardiac output (aim for ECMO flow at least about 60% of cardiac output), low Hb, or oxygenator failure. SpO₂ of 85–88% is often acceptable if oxygen delivery is adequate."},
+ {t:"Increase the sweep gas to 12 L/min",fb:"Sweep gas mainly removes CO₂. It does not fix oxygenation."},
+ {t:"Raise the ventilator FiO₂ to 1.0 and PEEP to 18",fb:"That brings back the injurious ventilation ECMO was meant to stop, and treats the number, not the cause."},
+ {t:"Give a sodium bicarbonate bolus",fb:"Bicarbonate does not affect oxygenation."}],
+ find:"Echo: return and drainage tips too close. The femoral cannula was pulled back 5 cm: drainage saturation 68%, SpO₂ 92%. On day 14 he was weaned from ECMO; on day 19 he was extubated.",
+ v:{sp:92,hr:100,alarm:0}}];
+
+const KEY=6;
+const BASE={hr:124,sp:84,sys:118,dia:72,rr:36,pp:"—",mode:"Face mask",set:"NRBM 15 L/min",loc:"Emergency",alarm:"SpO₂ LOW"};
+const INTRO="38-year-old man, 170 cm, 92 kg, day 5 of a flu-like illness. Brought to the emergency department breathless and hypoxic.";
+const $=i=>document.getElementById(i);
+const inApp=window.parent!==window;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({step:0,orders:STEPS.map(s=>shuffle(s.opts.length)),tried:STEPS.map(()=>[]),solved:false,w:0,t:0,tKey:null,over:false,done:false,fb:null,reported:false});
+let S;
+
+// Wrong moves at the current step hit the vital signs hard; earlier ones leave a small lasting mark.
+const vit=()=>{const v={...BASE};
+ STEPS.forEach((s,i)=>{if(i<S.step)Object.assign(v,s.pre||{},s.v);else if(i===S.step){Object.assign(v,s.pre||{});if(S.solved)Object.assign(v,s.v)}});
+ const here=S.solved?0:S.tried[S.step].length,old=Math.min(4,S.w-S.tried[S.step].filter(j=>!STEPS[S.step].opts[j].ok).length);
+ return{...v,sp:Math.round(v.sp-3*here-.5*old),hr:Math.round(v.hr+5*here+old),sys:Math.round(v.sys-6*here-old),dia:Math.round(v.dia-3*here)}};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+// Monitor sound: a pulse beep on every beat (pitch falls as SpO₂ falls), medium alarm when a value is abnormal,
+// fast high-priority alarm when the patient is in danger, silence once things are put right.
+const Snd=(()=>{let ac=null,on=true,lvl=0,timer=null,sp=97,last=0,dead=false;
+ try{on=localStorage.getItem("iceq.sound")!=="0"}catch(e){}
+ const tone=(f,t,d,gn)=>{const o=ac.createOscillator(),a=ac.createGain();o.type="sine";o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(gn,t+.01);a.gain.setValueAtTime(gn,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+d+.03)};
+ const ready=()=>ac&&on&&!document.hidden&&ac.state==="running";
+ function start(){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume()}catch(e){ac=null}}
+ function alarm(){timer=null;if(!lvl)return;
+  if(ready()){const t=ac.currentTime+.02;
+   if(lvl>=2)[0,.14,.28,.56,.7].forEach(x=>tone(988,t+x,.1,.09));else[0,.24,.48].forEach(x=>tone(698,t+x,.15,.06))}
+  timer=setTimeout(alarm,lvl>=2?2200:4500)}
+ function paint(){const b=document.getElementById("snd");if(!b)return;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"Mute monitor sound":"Turn monitor sound on")}
+ document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+ return{start,paint,
+  toggle(){on=!on;try{localStorage.setItem("iceq.sound",on?"1":"0")}catch(e){}if(on)start();else if(ac)ac.suspend();paint()},
+  beat(){if(dead||!ready())return;const t=ac.currentTime;if(t-last<.2)return;last=t;
+   const f=Math.max(330,Math.min(980,350+(sp-50)*12.6));tone(f,t+.01,.07,lvl?.05:.035)},
+  update(v,over){sp=v.sp;dead=!!over;
+   const n=over||v.sp<85||v.sys<80?2:(v.alarm||v.sp<90||v.sys<90||v.hr<50||v.hr>130)?1:0;
+   if(n!==lvl){lvl=n;clearTimeout(timer);timer=null;if(n)timer=setTimeout(alarm,60)}}}})();
+document.addEventListener("pointerdown",Snd.start,true);
+
+function renderMon(){const v=vit();
+ $("hr").textContent=v.hr;$("sp").textContent=v.sp;$("bp").textContent=v.sys+"/"+v.dia;$("rr").textContent=v.rr;$("pp").textContent=v.pp;
+ $("mode").textContent=v.mode;$("set").textContent=v.set;$("loc").textContent=v.loc;
+ $("alarm").textContent=S.over?"ARREST":v.alarm||"Alarms clear";$("alarm").classList.toggle("off",!v.alarm&&!S.over);
+ $("nSp").classList.toggle("warn",v.sp<90);$("nBp").classList.toggle("warn",v.sys<90);$("nHr").classList.toggle("warn",v.hr>130);$("nRr").classList.toggle("warn",v.rr>30);$("nPp").classList.toggle("warn",typeof v.pp==="number"&&v.pp>30);
+ W.v=v;Snd.update(v,S.over);}
+
+function renderLog(){let h=`<li>${INTRO}</li>`;
+ STEPS.forEach((s,i)=>{if(i<S.step||(i===S.step&&S.solved))h+=`<li><b>${s.tag}:</b> ${s.find}</li>`});
+ $("log").innerHTML=h;}
+
+// The patient's details sit above every question, so nobody has to scroll to the notes first.
+function patientCard(){const prev=S.step>0?STEPS[S.step-1]:null;
+ return`<div class="pt"><span class="pt-h">The patient</span><p>${INTRO}</p>${prev?`<p class="pt-new"><b>Latest · ${prev.tag}:</b> ${prev.find}</p>`:""}${S.step>0?`<button class="pt-more" type="button" onclick="document.querySelector('.notes').scrollIntoView({behavior:'smooth'})">All case notes ↓</button>`:""}</div>`}
+function renderPanel(){const p=$("panel");
+ if(S.over||S.done)return debrief(p);
+ const s=STEPS[S.step],o=S.orders[S.step],tr=S.tried[S.step];
+ p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ ${patientCard()}<h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
+ p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+ if(S.solved)$("next").onclick=next;}
+
+function report(){if(S.reported||!inApp)return;S.reported=true;
+ const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ window.parent.postMessage({type:"iceq-result",firstTry:S.over?Math.min(first,S.step):first,total:STEPS.length,wrong:S.w,survived:!S.over},"*");}
+
+function debrief(p){const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ const grade=S.over?"Patient arrested":S.w===0?"Expert sequence":S.w<=4?"Safe, with detours":"Review the sequence";
+ p.innerHTML=`<h2>${grade}</h2>
+ <p>${S.over?"Oxygenation or blood pressure fell too far while the right step was delayed. Try again.":"He survived to leave the ICU. Here's how your decisions went."}</p>
+ <div class="big"><div><b>${first}/${STEPS.length}</b><small>right first time</small></div><div><b>${S.w}</b><small>wrong moves</small></div><div><b>${S.tKey===null?"—":mmss(S.tKey)}</b><small>decision time to proning</small></div></div>
+ <div class="rows">${STEPS.map((s,i)=>`<div class="row"><span>${s.tag}</span><b style="color:${S.tried[i].length===1?"var(--ok)":S.tried[i].length?"var(--red)":"var(--soft)"}">${S.tried[i].length===0?"not reached":S.tried[i].length===1?"first try":S.tried[i].length+" tries"}</b></div>`).join("")}</div>
+ <h3>The escalation ladder</h3>
+ <div class="ladder"><span>Face mask</span><i>→</i><span>HFNC · <b>ROX</b></span><i>→</i><span>NIV · Vt &lt; <b>9.5</b> mL/kg</span><i>→</i><span>Intubate early</span><i>→</i><span>Vt <b>6</b> mL/kg PBW</span><i>→</i><span>Prone <b>≥16 h</b></span><i>→</i><span>VV-ECMO</span></div>
+ <ul class="keys">
+ <li>Every shift: plateau ≤ 30 and driving pressure (plateau − PEEP) ≤ 15 cmH₂O, with an inspiratory hold.</li>
+ <li>Prone when P/F &lt; 150 on FiO₂ ≥ 0.6: early, long, and with a checklist for tube, lines, eyes and pressure areas.</li>
+ <li>Sudden high peak and plateau with shock on the ventilator: tension pneumothorax until proven otherwise.</li>
+ <li>EOLIA criteria for ECMO: P/F &lt; 50 for 3 h, &lt; 80 for 6 h, or pH &lt; 7.25 with PaCO₂ ≥ 60 for 6 h. Refer early.</li>
+ <li>On VV-ECMO: blood flow drives oxygenation, sweep gas drives CO₂ removal. Rest the lung.</li>
+ </ul>
+ <button class="go" id="again">Play again</button>${inApp?`<button class="go alt" id="exit">Back to set</button>`:""}`;
+ $("again").onclick=()=>{S=fresh();all();window.scrollTo({top:0,behavior:"smooth"})};
+ if(inApp)$("exit").onclick=()=>window.parent.postMessage({type:"iceq-close"},"*");
+ report();}
+
+function pick(j){const s=STEPS[S.step],x=s.opts[j];S.tried[S.step].push(j);
+ if(x.ok){S.solved=true;S.t+=30;S.fb={c:"good",t:x.fb};if(S.step===KEY)S.tKey=S.t}
+ else{S.w++;S.t+=45;S.fb={c:"bad",t:x.fb+" (+45 s)"};const v=vit();if(v.sp<=70||v.sys<=60)S.over=true}
+ all();
+ if(S.over)window.scrollTo({top:0,behavior:"smooth"});
+ else{const f=document.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
+function all(){renderMon();renderLog();renderPanel();}
+
+const cv=$("cv"),ctx=cv.getContext("2d"),W={v:BASE,x:0,ph:0,rp:0,last:null,py:null};
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;ctx.setTransform(r,0,0,r,0,0);ctx.fillStyle="#040807";ctx.fillRect(0,0,cv.clientWidth,cv.clientHeight);W.x=0;W.py=null}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const ecg=p=>.12*g(p,.12,.025)-.1*g(p,.22,.008)+1*g(p,.24,.01)-.25*g(p,.265,.01)+.25*g(p,.45,.05);
+const pleth=p=>{const q=(p+.7)%1;return g(q,.12,.06)+.35*g(q,.3,.05)};
+const capno=r=>r<.08?r/.08:r<.45?1:r<.5?(.5-r)/.05:0;
+const resp=r=>.5-.5*Math.cos(2*Math.PI*r);
+function step(dt){const v=W.v,h=cv.clientHeight,w=cv.clientWidth,lane=h/3;
+ const p0=W.ph;W.ph=(W.ph+dt*v.hr/60)%1;if(!W.quiet&&(p0<.24?(W.ph>=.24||W.ph<p0):(W.ph<p0&&W.ph>=.24)))Snd.beat();W.rp=(W.rp+dt*v.rr/60)%1;
+ const vent=/Ventilator|ECMO/.test(v.mode);
+ const amp=Math.max(.25,(v.sp-60)/40),br=vent?capno(W.rp):resp(W.rp);
+ const ys=[lane*.72-ecg(W.ph)*lane*.55,lane*1.85-pleth(W.ph)*lane*.6*amp,lane*2.85-br*lane*.6];
+ const nx=W.x+dt*90;ctx.fillStyle="#040807";ctx.fillRect(nx,0,14,h);
+ if(W.py){["#3cf07a","#38d8ff","#ffd84a"].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(W.x,W.py[i]);ctx.lineTo(nx,ys[i]);ctx.stroke()})}
+ W.py=ys;W.x=nx;if(W.x>w){W.x=0;W.py=null}}
+function loop(t){if(W.last!==null){const dt=Math.min(.05,(t-W.last)/1000);step(dt)}W.last=t;requestAnimationFrame(loop)}
+function staticDraw(){size();W.quiet=1;for(let i=0;i<cv.clientWidth/90*60;i++)step(1/60);W.quiet=0}
+if(still.matches){new ResizeObserver(staticDraw).observe(cv)}else requestAnimationFrame(loop);
+if(still.matches){(function tick(){Snd.beat();setTimeout(tick,60000/Math.max(30,W.v.hr||60))})()}
+$("snd").onclick=Snd.toggle;Snd.paint();
+
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
+S=fresh();all();if(still.matches)staticDraw();
+}
+</script>
+</body>
+</html>

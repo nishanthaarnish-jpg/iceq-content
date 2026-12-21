@@ -1,0 +1,437 @@
+{
+  "id": "puo",
+  "short": "PUO",
+  "number": "04",
+  "title": "PUO workup",
+  "subtitle": "From two weeks of fever to a diagnosis",
+  "tag": "Internal medicine",
+  "minutes": 40,
+  "accent": "#6B46C1",
+  "summary": "How to work up a pyrexia of unknown origin step by step, the way it happens in a medicine OPD in India: confirm the fever, take the history that finds the clues, send the right first tests, rule out the common infections, and know when to look for TB, lymphoma, HLH or autoimmune disease. The case then follows a young woman with three weeks of fever over two OPD days to a diagnosis of lupus.",
+  "objectives": [
+    "Define classic PUO and confirm that the fever is real",
+    "Take a clue-finding history and examination, and send the first-line tests",
+    "Use and interpret the tests for common tropical infections: cultures, Widal, scrub typhus, TB, kala-azar",
+    "Avoid empirical steroids, quinolones and blind ATT; know when PET-CT and biopsy help",
+    "Recognise the non-infectious causes: drug fever, GCA, adult-onset Still's, HLH and SLE"
+  ],
+  "modules": [
+    {
+      "id": "puo-mcq",
+      "kind": "mcq",
+      "title": "Workup MCQs",
+      "blurb": "20 single-best-answer questions on working up a fever of unknown origin: definitions, first tests, tropical infections, TB, imaging and biopsy, and the inflammatory causes.",
+      "minutes": 25,
+      "questions": [
+        {
+          "q": "A 35-year-old man has had fever for 4 weeks. He has been seen three times in your OPD with the basic tests done, and no cause has been found. His temperatures, measured at the clinic, were 38.6 °C, 38.9 °C and 38.4 °C. Does he meet the revised (Durack and Street) definition of classic PUO?",
+          "options": [
+            "No: he must be admitted for one week of inpatient investigation first",
+            "Yes: fever above 38.3 °C on several occasions, for more than 3 weeks, with no diagnosis after 3 outpatient visits or 3 days in hospital",
+            "No: the fever must last more than 6 weeks",
+            "Yes, but only if the temperature was measured rectally"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "Petersdorf and Beeson (1961) defined FUO as temperatures above 38.3 °C on several occasions, lasting more than 3 weeks, with no diagnosis after one week of study in hospital. Durack and Street (1991) kept the temperature and duration but replaced the week in hospital with 3 outpatient visits, 3 days in hospital, or one week of intelligent and invasive outpatient investigation, since most workup is now done as an outpatient. They also described three other groups with their own rules: nosocomial, neutropenic and HIV-associated fever.",
+          "wrong": [
+            "The one-week hospital stay was the 1961 definition. Outpatient workup now counts.",
+            null,
+            "The duration is more than 3 weeks, not 6.",
+            "No route of measurement is specified. What matters is documented fever."
+          ],
+          "pearl": "Classic PUO: > 38.3 °C on several occasions, > 3 weeks, no diagnosis after 3 OPD visits or 3 days in hospital.",
+          "ref": "Durack DT, Street AC. Fever of unknown origin: reexamined and redefined. Curr Clin Top Infect Dis 1991;11:35–51."
+        },
+        {
+          "q": "A 26-year-old nursing student has 'fever' up to 40 °C for 5 weeks. She looks well, the pulse stays at 76 during recorded fevers, there is no diurnal pattern, and the fever falls without sweating. All basic tests are normal. What is the most useful next step?",
+          "options": [
+            "PET-CT to look for an occult focus",
+            "Empirical doxycycline for possible rickettsial infection",
+            "A supervised temperature measurement, checked against the temperature of a freshly voided urine sample",
+            "Bone marrow aspiration and culture"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "The first step in any PUO is to confirm that the fever is real. Pointers to factitious (self-induced or fabricated) fever: a healthcare background, a well-looking patient, no rise in pulse with the fever, no diurnal variation, very high readings, and rapid falls without sweating. A temperature taken under direct observation, or the temperature of freshly passed urine compared with the thermometer reading, settles it. Habitual hyperthermia (healthy people with a normal daily temperature up to about 37.7 °C) is another 'fever' that needs no tests.",
+          "wrong": [
+            "Expensive imaging before confirming the fever exposes her to radiation and may find incidental lesions.",
+            "There are no rickettsial clues (eschar, rash, exposure), and the fever itself is not yet confirmed.",
+            null,
+            "An invasive test is not justified until the fever is documented."
+          ],
+          "pearl": "Before any PUO workup, confirm the fever: a supervised reading. Fever without a rise in pulse in a well person is a warning sign.",
+          "ref": "Mackowiak PA, Durack DT. Fever of unknown origin. In: Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases, 9th ed. 2020."
+        },
+        {
+          "q": "In Indian case series of classic PUO in adults, which group of causes is most common, and which single disease leads it?",
+          "options": [
+            "Infections, led by tuberculosis (mostly extrapulmonary)",
+            "Malignancies, led by lymphoma",
+            "Non-infectious inflammatory diseases, led by adult-onset Still's disease",
+            "Undiagnosed fever, which makes up more than half of cases"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "In India and other low- and middle-income countries, infections cause about 40 to 55% of PUO, and tuberculosis, often extrapulmonary or disseminated, is the most common single cause. Enteric fever, scrub typhus, brucellosis, kala-azar, melioidosis, infective endocarditis and abscesses follow. Malignancy (mainly lymphoma) and inflammatory diseases (SLE, Still's disease, vasculitis) make up most of the rest. In high-income countries, infections are less common, and up to half of patients remain undiagnosed.",
+          "wrong": [
+            null,
+            "Lymphoma is the leading malignant cause, but malignancy is second to infection in Indian series.",
+            "Still's disease is an important cause, but the inflammatory group is smaller than infections in India.",
+            "High undiagnosed rates are reported mainly from Europe, where the infectious burden is lower."
+          ],
+          "pearl": "In India, PUO is infection first, and TB is the commonest single cause. Think extrapulmonary.",
+          "ref": "Kejariwal D et al. Pyrexia of unknown origin: a prospective study of 100 cases. J Postgrad Med 2001;47:104–7."
+        },
+        {
+          "q": "A 42-year-old dairy farmer from Rajasthan has 6 weeks of evening fever with drenching sweats, back pain and a tender right sacroiliac joint. He drinks unpasteurised milk from his own goats. Which approach confirms the most likely diagnosis?",
+          "options": [
+            "Widal test, and treat if the O titre is 1:160 or more",
+            "Blood cultures, telling the laboratory that brucellosis is suspected (for longer incubation and biosafety), with a standard agglutination test for Brucella",
+            "Mantoux test, and treat for spinal TB if it is positive",
+            "MRI of the spine alone, as the appearance is diagnostic"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Undulant fever with sweats, sacroiliitis or spondylitis, and contact with livestock or raw milk point to brucellosis. Blood cultures are positive in about 40 to 70%. The laboratory must be told, because Brucella grows slowly and is a common cause of laboratory-acquired infection. Serology supports the diagnosis: a standard agglutination test titre of 1:160 or more in an endemic area, or a rising titre. Treatment is doxycycline for 6 weeks with rifampicin, or with an aminoglycoside for the first 2 to 3 weeks; spondylitis needs longer.",
+          "wrong": [
+            "The Widal test is for enteric fever and does not detect Brucella.",
+            null,
+            "A positive tuberculin test is common in Indian adults and does not separate TB from brucellosis, which can also cause spondylitis.",
+            "MRI shows spondylitis or sacroiliitis but cannot tell Brucella from TB. You need microbiology."
+          ],
+          "pearl": "Fever, sweats, back pain and raw milk: think brucellosis, and warn the laboratory before sending cultures.",
+          "ref": "Pappas G et al. Brucellosis. N Engl J Med 2005;352:2325–36."
+        },
+        {
+          "q": "Which of these is the recommended first-line workup for an adult with classic PUO, before any advanced imaging or biopsy?",
+          "options": [
+            "Widal, Weil-Felix, Mantoux and a rheumatoid factor",
+            "Empirical ceftriaxone for 5 days, and investigate only if the fever persists",
+            "PET-CT straight away, as it has the highest yield",
+            "CBC with differential and smear, ESR and CRP, liver and kidney tests, LDH, urine microscopy, 3 sets of blood cultures before antibiotics, chest X-ray, abdominal ultrasound, HIV test, and ANA and RF"
+          ],
+          "answer": 3,
+          "level": "easy",
+          "explain": "A minimum set of tests, guided by a repeated history and examination, finds the 'potentially diagnostic clues' (PDCs) that steer the next step. These usually include CBC with differential and a smear, ESR and CRP, liver and kidney function, LDH, creatine kinase, urine microscopy and culture, 3 sets of blood cultures taken before antibiotics, a chest X-ray, abdominal ultrasound, an HIV test, and ANA and RF. In India, malaria tests and scrub typhus IgM are often added. Advanced imaging and biopsy come next, aimed at the clues.",
+          "wrong": [
+            "Widal and Weil-Felix have poor accuracy, and a Mantoux test cannot separate latent from active TB.",
+            "Blind antibiotics hide the diagnosis and make cultures negative.",
+            "PET-CT is a second-line test, after the basic workup is unrevealing.",
+            null
+          ],
+          "pearl": "History, examination and a minimum test set come first. Their clues decide what comes next.",
+          "ref": "Bleeker-Rovers CP et al. A prospective multicenter study on fever of unknown origin. Medicine (Baltimore) 2007;86:26–38."
+        },
+        {
+          "q": "A 30-year-old man with rheumatic heart disease has had fever for 3 weeks. He is stable, with a new murmur of mitral regurgitation. He took oral amoxicillin last week. How should blood cultures be taken?",
+          "options": [
+            "One set now, then start antibiotics straight away",
+            "Wait 2 weeks after the amoxicillin, then take one large-volume set",
+            "Three sets from the same cannula at the same time",
+            "Three sets from separate venepunctures (about 10 mL per bottle), spaced over time, before antibiotics; with antibiotics held for a day or two because he is stable"
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "In suspected endocarditis, take at least three sets from separate venepunctures before antibiotics, with about 10 mL in each bottle. Volume matters more than anything else for yield. Bacteraemia in endocarditis is continuous, so spacing confirms persistence and helps separate true growth from a contaminant. Recent antibiotics are the main cause of 'culture-negative' endocarditis. In a stable patient, holding antibiotics for a short time to obtain cultures is reasonable. If cultures stay negative, test for Coxiella and Bartonella serology, and consider PCR on valve tissue.",
+          "wrong": [
+            "One set misses many cases and cannot tell a contaminant from a true bacteraemia.",
+            "Waiting 2 weeks wastes time in a likely endocarditis. Hold antibiotics only briefly, and only if he is stable.",
+            "Samples from one line at one time are counted as one set and raise contamination.",
+            null
+          ],
+          "pearl": "Endocarditis: three sets, separate stabs, full bottles, before antibiotics.",
+          "ref": "Delgado V et al. 2023 ESC Guidelines for the management of endocarditis. Eur Heart J 2023;44:3948–4042."
+        },
+        {
+          "q": "A 22-year-old student has had fever for 10 days. A Widal test shows O 1:160 and H 1:320. He had taken azithromycin for 5 days before the test. Which statement is correct?",
+          "options": [
+            "The titres confirm enteric fever: complete a course of ceftriaxone",
+            "The H titre is the most specific part of the Widal test",
+            "A negative Widal test would rule out enteric fever",
+            "A single Widal result in an endemic area is unreliable; blood culture is the test of choice, and bone marrow culture has the best yield after antibiotics"
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "In endemic areas, many healthy people have baseline Widal titres from past infection or vaccination, and cross-reactions with other infections are common. A single titre is neither sensitive nor specific; a fourfold rise in paired sera is more meaningful but comes too late to help. Blood culture is positive in about 40 to 80% in the first week. Bone marrow culture is positive in up to 80 to 95%, even after several days of antibiotics, because the organisms persist in the marrow. Prior azithromycin lowers blood culture yield.",
+          "wrong": [
+            "The titres can be explained by past exposure or cross-reaction. Don't treat on a single Widal.",
+            "H antibodies persist longest after vaccination or past infection, so they are the least specific.",
+            "Antibodies may not have risen yet, and early antibiotics blunt them.",
+            null
+          ],
+          "pearl": "Don't diagnose typhoid from one Widal. Culture: blood first; marrow if antibiotics have been given.",
+          "ref": "Parry CM et al. Typhoid fever. N Engl J Med 2002;347:1770–82. Crump JA et al. Clin Microbiol Rev 2015;28:901–37."
+        },
+        {
+          "q": "A 45-year-old farmer from a village in Tamil Nadu has had fever, headache and myalgia for 8 days. He has mild hepatic transaminitis and a platelet count of 95,000. Where should you look for the finding that points to the most likely cause?",
+          "options": [
+            "The tongue, for a 'strawberry' appearance",
+            "The palms and soles, for Janeway lesions",
+            "The axillae, groin, waistline, under the breasts and behind the knees, for a painless black eschar",
+            "The conjunctivae, for suffusion"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "Scrub typhus (Orientia tsutsugamushi) is a leading cause of acute undifferentiated and prolonged fever in rural India. The chigger bites in warm, moist, covered areas, so the eschar hides in the axillae, groin, genitals, waistline, inframammary folds and behind the knees. It is painless and easily missed. Diagnose with an IgM ELISA (or PCR on blood or eschar early), not the Weil-Felix test. Treat with doxycycline (azithromycin in pregnancy); fever usually settles within 48 hours, which also supports the diagnosis.",
+          "wrong": [
+            "A strawberry tongue suggests scarlet fever, toxic shock or Kawasaki disease.",
+            "Janeway lesions point to endocarditis.",
+            null,
+            "Conjunctival suffusion suggests leptospirosis, another rural fever, but the eschar is the key sign to look for here."
+          ],
+          "pearl": "Search for the eschar in hidden, covered skin folds. Doxycycline usually ends the fever within 48 hours.",
+          "ref": "Varghese GM et al. Scrub typhus in South India: clinical and laboratory manifestations, genetic variability, and outcome. Int J Infect Dis 2013;17:e981–7."
+        },
+        {
+          "q": "A 32-year-old woman with 5 weeks of fever has a positive interferon-gamma release assay (IGRA). Her chest X-ray and abdominal ultrasound are normal. Which statement about the IGRA is correct?",
+          "options": [
+            "A positive IGRA confirms active TB, so start treatment",
+            "A negative IGRA would rule out TB as the cause of her fever",
+            "IGRA is more reliable than tissue culture for extrapulmonary TB",
+            "It shows TB infection at some time, not active disease, and a negative result does not exclude active TB"
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "IGRA and the tuberculin skin test detect an immune response to TB antigens. They cannot tell latent infection from active disease, and a large share of Indian adults have latent infection. Their sensitivity in active TB is only about 70 to 85%, and lower in disseminated disease or immunosuppression. For TB as a cause of PUO, look for tissue: CT to find nodes or lesions, then biopsy for histology, culture and Xpert MTB/RIF. ADA in pleural, peritoneal or pericardial fluid helps.",
+          "wrong": [
+            "Positivity can reflect latent infection, which is common in India. Look for disease.",
+            "Sensitivity is limited, especially in disseminated TB.",
+            "Tissue histology, culture and molecular tests remain the standard.",
+            null
+          ],
+          "pearl": "IGRA and Mantoux say 'TB infection', not 'TB disease'. In PUO, find tissue.",
+          "ref": "WHO consolidated guidelines on tuberculosis: Module 3: Diagnosis. 2024."
+        },
+        {
+          "q": "A 40-year-old man has 6 weeks of fever and weight loss. Basic tests show a high ESR and mild anaemia; CT chest and abdomen, cultures, serology and a bone marrow biopsy are unrevealing. He is losing weight but is stable. Which statement about a trial of empirical anti-TB therapy is correct?",
+          "options": [
+            "It should be started in any PUO lasting more than 3 weeks in India",
+            "It is reasonable only after a full workup, including attempts to get tissue, is non-diagnostic, with ongoing suspicion of TB or clinical decline, and with a clear review of the response",
+            "Levofloxacin alone is a good diagnostic trial before full ATT",
+            "Steroids should be added from the start to speed up the response"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "An empirical ATT trial can be justified in a high-burden country when a thorough workup, including CT and tissue sampling of any accessible lesion, is non-diagnostic, and TB remains likely or the patient is deteriorating. Get samples first: treatment ruins later cultures and histology. Record a baseline and review the response: the fever usually settles over 2 to 3 weeks, and no response by about 4 to 6 weeks should prompt a rethink, not a longer course. Avoid fluoroquinolones as 'trial antibiotics' in possible TB, because they partly treat TB, delay the diagnosis and promote resistance.",
+          "wrong": [
+            "Blanket ATT for every PUO misses lymphoma, autoimmune disease and other infections, and exposes patients to drug toxicity.",
+            null,
+            "Fluoroquinolones partially treat TB, mask it and select resistance.",
+            "Steroids without a diagnosis can hide lymphoma and other causes and confuse the response."
+          ],
+          "pearl": "Empirical ATT: only after the workup and tissue attempts fail. Set a review date. No quinolone 'trials'.",
+          "ref": "Index-TB Guidelines: Guidelines on extrapulmonary tuberculosis for India. ICMR 2016."
+        },
+        {
+          "q": "A 52-year-old man has had fever for 4 weeks. Initial tests are unrevealing. A relative suggests starting prednisolone, 'because it will settle the fever and he will feel better'. What is the main reason to avoid empirical steroids in PUO?",
+          "options": [
+            "Steroids cause hyperglycaemia",
+            "Steroids will not lower a fever",
+            "Steroids can mask the diagnosis: they shrink lymphoma, suppress inflammatory diseases and lower the yield of a biopsy, while allowing TB and other infections to spread",
+            "Steroids are contraindicated in all patients over 50"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "Steroids often do bring the fever down, which is exactly the problem. They can make lymph nodes shrink and lymphoma histology unreadable, suppress the clinical and laboratory signs of Still's disease, vasculitis and lupus, and let TB, fungal infection and strongyloides worsen. Once the patient has been on steroids, the diagnosis is harder and takes longer. Exceptions are emergencies where steroids are needed at once, such as giant cell arteritis threatening vision, after the key samples are taken where possible.",
+          "wrong": [
+            "Hyperglycaemia is a side effect, but not the main reason to avoid steroids in an undiagnosed fever.",
+            "Steroids usually do lower fever; that is how they hide the cause.",
+            null,
+            "There is no age-based contraindication."
+          ],
+          "pearl": "No diagnosis, no steroids. They hide lymphoma and let infections spread.",
+          "ref": "Mourad O et al. A comprehensive evidence-based approach to fever of unknown origin. Arch Intern Med 2003;163:545–51."
+        },
+        {
+          "q": "A 60-year-old woman has 6 weeks of fever. The full first-line workup, including CT of the chest and abdomen, is unrevealing. What is the best next imaging test?",
+          "options": [
+            "18F-FDG PET-CT, to find a site to biopsy",
+            "Repeat CT with contrast every 2 weeks",
+            "Gallium-67 scan",
+            "MRI of the whole body as the first choice"
+          ],
+          "answer": 0,
+          "level": "medium",
+          "explain": "FDG PET-CT shows increased glucose uptake in infection, inflammation and cancer. In PUO after a non-diagnostic first-line workup, it helps to find the cause in about half of patients, more than CT, gallium or labelled white-cell scans. Its main value is to point to a lesion that can be biopsied (a node, a vessel wall in large-vessel vasculitis, the bone marrow, the spleen). A normal PET-CT also predicts a good prognosis and spontaneous resolution. Raised CRP or ESR increases its yield.",
+          "wrong": [
+            null,
+            "Repeated CT adds radiation with little gain once a good CT is unrevealing.",
+            "Gallium scanning is slower, has lower resolution and a lower yield than PET-CT.",
+            "Whole-body MRI is less studied in PUO and is not the first choice."
+          ],
+          "pearl": "After an unrevealing first-line workup, PET-CT is the next test. Use it to find something to biopsy.",
+          "ref": "Bharucha T et al. Diagnostic yield of FDG-PET/CT in fever of unknown origin: a systematic review, meta-analysis, and Delphi exercise. Clin Radiol 2017;72:764–71."
+        },
+        {
+          "q": "A 28-year-old man has 5 weeks of fever, night sweats and weight loss. He has a 2.5 cm firm node in the left supraclavicular fossa and small inguinal nodes. Which is the best diagnostic step?",
+          "options": [
+            "Excision biopsy of the supraclavicular node, sent for histology with immunohistochemistry, AFB stain, mycobacterial culture and Xpert MTB/RIF",
+            "FNAC of an inguinal node, as it is the easiest to reach",
+            "FNAC of the supraclavicular node, for cytology only",
+            "A 2-week course of antibiotics, then biopsy if the node persists"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "Lymphoma and TB are the two main concerns. Lymphoma diagnosis and subtyping need the node's architecture and immunohistochemistry, which FNAC cannot give, so excise (or core-biopsy) the largest, most abnormal and most accessible node. Supraclavicular nodes are the most often diagnostic; inguinal nodes are often just reactive. Split the sample: formalin for histology, and a fresh portion for AFB smear, mycobacterial culture and Xpert.",
+          "wrong": [
+            null,
+            "Inguinal nodes are often reactive and give the lowest diagnostic yield.",
+            "Cytology alone cannot classify lymphoma and may miss it.",
+            "B symptoms with a supraclavicular node need a tissue diagnosis now."
+          ],
+          "pearl": "Biopsy the biggest, most suspicious node, not the easiest. Excise it, and send for both histology and TB tests.",
+          "ref": "NCCN Guidelines: B-cell lymphomas. 2024. Index-TB Guidelines, ICMR 2016."
+        },
+        {
+          "q": "A 19-year-old man from Muzaffarpur, Bihar, has 2 months of fever, weight loss and darkening skin. His spleen is palpable 10 cm below the costal margin. He has pancytopenia and high globulins. Which test is most useful first?",
+          "options": [
+            "rK39 rapid diagnostic test for visceral leishmaniasis",
+            "Weil-Felix test",
+            "Peripheral smear for microfilariae",
+            "Widal test"
+          ],
+          "answer": 0,
+          "level": "medium",
+          "explain": "Prolonged fever, massive splenomegaly, pancytopenia, high globulins and skin darkening ('kala-azar') in someone from an endemic district of Bihar, Jharkhand, West Bengal or eastern Uttar Pradesh suggest visceral leishmaniasis. The rK39 rapid test has a sensitivity of about 95% in the Indian subcontinent. If negative with a strong suspicion, or in relapse, look for the parasite in a bone marrow or splenic aspirate. India's preferred treatment is a single dose of liposomal amphotericin B (10 mg/kg).",
+          "wrong": [
+            null,
+            "Weil-Felix is an old, inaccurate test for rickettsial infection.",
+            "Filariasis does not cause this picture.",
+            "Typhoid does not cause massive splenomegaly over 2 months with high globulins."
+          ],
+          "pearl": "Fever, huge spleen and pancytopenia in someone from Bihar: rK39 first.",
+          "ref": "National Vector Borne Disease Control Programme. Guidelines on diagnosis and treatment of kala-azar. India 2017."
+        },
+        {
+          "q": "A 46-year-old man is being treated for a diabetic foot infection with piperacillin-tazobactam. On day 9 he develops fever of 39 °C, yet he looks well, his pulse is 82, the wound is improving, and his eosinophil count is 900/µL. What is the most likely cause, and what is the best step?",
+          "options": [
+            "A resistant organism: escalate to meropenem",
+            "A new hospital-acquired infection: send a full septic screen and add vancomycin",
+            "Drug fever: stop or switch the piperacillin-tazobactam and expect the fever to settle in 48 to 72 hours",
+            "Malaria: give artesunate"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "Drug fever typically starts 7 to 10 days after a new drug, though it can start at any time. Clues: the patient looks better than the temperature suggests, relative bradycardia, eosinophilia (in about a fifth), sometimes a rash and mild transaminitis, and an otherwise improving infection. Common culprits: beta-lactams, sulfonamides, anticonvulsants (phenytoin, carbamazepine), allopurinol, minocycline and heparin. The fever usually settles within 48 to 72 hours of stopping the drug, which also confirms the diagnosis.",
+          "wrong": [
+            "His infection is improving and he looks well; escalation adds harm without a reason.",
+            "A septic screen is reasonable if he were unwell, but the picture fits drug fever, and adding drugs may worsen it.",
+            null,
+            "Nothing suggests malaria; send a smear only if there are travel or exposure clues."
+          ],
+          "pearl": "Drug fever: well patient, relative bradycardia, eosinophilia. Stop the drug; the fever goes in 2 to 3 days.",
+          "ref": "Patel RA, Gallagher JC. Drug fever. Pharmacotherapy 2010;30:57–69."
+        },
+        {
+          "q": "A 72-year-old woman has 6 weeks of low-grade fever, weight loss, new temporal headaches and pain in her jaw when chewing. ESR is 96 mm/h. What is the best management?",
+          "options": [
+            "Wait for a temporal artery biopsy before giving any steroid",
+            "PET-CT first, then decide",
+            "Empirical ATT, as TB is the commonest cause of PUO",
+            "Start prednisolone (40 to 60 mg/day) now, then confirm with temporal artery ultrasound or biopsy within 1 to 2 weeks"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "Giant cell arteritis is an important cause of PUO in people over 50, and up to about 15% of older patients with PUO have it. Jaw claudication, new headache and a very high ESR make it likely. The risk is sudden, permanent loss of vision, so steroids are started as soon as it is suspected. Temporal artery ultrasound (halo sign) or biopsy still gives a valid result within 1 to 2 weeks of starting steroids. Large-vessel GCA, with fever and no headache, can be found on PET-CT.",
+          "wrong": [
+            "Waiting risks blindness. Biopsy remains useful for 1 to 2 weeks after steroids start.",
+            "PET-CT can show large-vessel disease, but steroids should not wait for it when cranial symptoms are present.",
+            "Her features point to GCA, not TB.",
+            null
+          ],
+          "pearl": "Older patient, fever, headache, jaw claudication, high ESR: give steroids today, confirm within 2 weeks.",
+          "ref": "Hellmich B et al. 2018 update of the EULAR recommendations for the management of large vessel vasculitis. Ann Rheum Dis 2020;79:19–30."
+        },
+        {
+          "q": "A 25-year-old woman has had daily spiking fevers to 39.5 °C for 4 weeks, with a sore throat, arthralgia and a salmon-pink rash that appears with the fever and fades as it settles. WBC 19,000 (88% neutrophils), ferritin 9,800 ng/mL, ALT 110. ANA and RF are negative; blood cultures and the infectious workup are negative. Which statement is correct?",
+          "options": [
+            "Adult-onset Still's disease is likely, but it is a diagnosis of exclusion: infection, lymphoma and other rheumatic diseases must be ruled out first",
+            "A ferritin above 3,000 alone confirms Still's disease",
+            "A positive ANA is needed for the diagnosis",
+            "Start empirical antibiotics for 4 weeks, as this is culture-negative endocarditis"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "This is the classic picture of adult-onset Still's disease: quotidian fever, evanescent salmon rash, arthralgia, sore throat, neutrophilic leucocytosis, very high ferritin and abnormal LFTs. The Yamaguchi criteria need 5 features, at least 2 of them major (fever of 39 °C or more for a week or longer, arthralgia for 2 weeks or more, typical rash, WBC 10,000 or more with 80% or more neutrophils), after excluding infection, malignancy (especially lymphoma) and other rheumatic disease. A low glycosylated ferritin fraction (under 20%) adds specificity. Watch for macrophage activation syndrome.",
+          "wrong": [
+            null,
+            "High ferritin also occurs in HLH, infection, liver disease and malignancy.",
+            "Negative ANA and RF are part of the Yamaguchi minor criteria.",
+            "Nothing suggests endocarditis, and the infectious workup is negative."
+          ],
+          "pearl": "Still's disease: quotidian fever, salmon rash, neutrophilia, sky-high ferritin. Exclude infection and lymphoma first.",
+          "ref": "Yamaguchi M et al. Preliminary criteria for classification of adult Still's disease. J Rheumatol 1992;19:424–30."
+        },
+        {
+          "q": "A 34-year-old man with 3 weeks of fever has a large spleen. Hb 7.8 g/dL, platelets 42,000, ANC 800/µL. Ferritin 18,000 ng/mL, fasting triglycerides 420 mg/dL, fibrinogen 110 mg/dL. Which statement is correct?",
+          "options": [
+            "This is sepsis-related; ferritin is an acute-phase reactant and needs no further action",
+            "Haemophagocytic lymphohistiocytosis (HLH) is likely; he meets at least 5 of the 8 HLH-2004 criteria even without a marrow result, and the trigger (EBV, TB, lymphoma, autoimmune disease) must be found urgently",
+            "HLH cannot be diagnosed unless haemophagocytes are seen in the bone marrow",
+            "Platelet transfusion and observation is enough"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "HLH-2004 needs 5 of 8 criteria: fever; splenomegaly; cytopenias in at least 2 lines (Hb < 9, platelets < 100,000, ANC < 1,000); triglycerides ≥ 265 mg/dL and/or fibrinogen ≤ 150 mg/dL; haemophagocytosis in marrow, spleen or nodes; low or absent NK-cell activity; ferritin ≥ 500; and soluble CD25 ≥ 2,400 U/mL. He meets 5 without a marrow (fever, spleen, cytopenias, lipids/fibrinogen, ferritin). Haemophagocytes are neither required nor specific. The HScore helps estimate probability. Treatment is urgent, and the trigger decides it: in adults, infections (EBV, TB, leishmaniasis, dengue), lymphoma, and autoimmune disease (where it is called macrophage activation syndrome).",
+          "wrong": [
+            "Ferritin this high with cytopenias and high triglycerides is not simple inflammation. Untreated HLH is often fatal.",
+            null,
+            "Haemophagocytosis is only one of the 8 criteria, and it can be absent early.",
+            "HLH needs specific treatment and a search for the trigger, not observation."
+          ],
+          "pearl": "Fever, spleen, cytopenias, very high ferritin and triglycerides: think HLH and hunt the trigger.",
+          "ref": "Henter JI et al. HLH-2004: diagnostic and therapeutic guidelines. Pediatr Blood Cancer 2007;48:124–31. La Rosée P et al. Recommendations for HLH in adults. Blood 2019;133:2465–77."
+        },
+        {
+          "q": "In the workup of a 24-year-old woman with 3 weeks of fever, oral ulcers, leucopenia and proteinuria, which statement about the antinuclear antibody (ANA) test is correct?",
+          "options": [
+            "ANA by ELISA is the preferred screening test",
+            "A positive ANA at 1:80 is enough to diagnose SLE",
+            "ANA by immunofluorescence on HEp-2 cells at 1:80 or more is very sensitive for SLE and is the entry criterion for the 2019 EULAR/ACR classification; positive results need specific antibodies (anti-dsDNA, anti-Sm) and clinical features",
+            "ANA should be sent in every patient with fever for more than a week"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "ANA by indirect immunofluorescence (IIF) on HEp-2 cells is positive in about 98% of SLE, so a negative result makes SLE unlikely. It is not specific: about 13% of healthy people are positive at 1:80 (5% at 1:160), and infections, other autoimmune diseases, drugs and age also cause it. The 2019 EULAR/ACR criteria use an ANA of 1:80 or more as the entry criterion, then weighted clinical and immunological items. Anti-dsDNA and anti-Sm are far more specific. Send ANA when there are features that suggest a connective tissue disease, as here.",
+          "wrong": [
+            "IIF on HEp-2 cells is the reference method; solid-phase assays can miss some positives.",
+            "A positive ANA alone diagnoses nothing; many healthy people are positive at 1:80.",
+            null,
+            "Testing without clinical features gives many false positives and leads to wrong labels."
+          ],
+          "pearl": "ANA: a sensitive screen, a poor confirmer. Use it as the entry ticket, then check anti-dsDNA and anti-Sm.",
+          "ref": "Aringer M et al. 2019 EULAR/ACR classification criteria for SLE. Arthritis Rheumatol 2019;71:1400–12. Tan EM et al. Arthritis Rheum 1997;40:1601–11."
+        },
+        {
+          "q": "A 50-year-old man has had intermittent fever for 4 months. A thorough workup, including PET-CT, bone marrow biopsy and repeated cultures, is non-diagnostic. He is otherwise well and his weight is stable. What is the best approach?",
+          "options": [
+            "Watchful waiting with repeated history, examination and basic tests, and NSAIDs for symptoms; the prognosis of undiagnosed PUO is generally good",
+            "Empirical ATT, because a hidden TB focus is certain",
+            "Empirical broad-spectrum antibiotics for 6 weeks",
+            "Exploratory laparotomy"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "Up to a third or more of PUO stays undiagnosed after a thorough workup, especially when the fever is intermittent. Long-term studies show a good outcome in most: the fever often settles on its own, and mortality is low. A stable patient is best followed up with a repeated history and examination at each visit (new clues appear), basic tests, NSAIDs for symptoms, and new targeted tests only when a clue emerges. Blind treatment trials hide later diagnoses. Exploratory laparotomy has been replaced by CT and PET-CT guided biopsy.",
+          "wrong": [
+            null,
+            "Nothing points to TB. Blind ATT adds drug toxicity and confuses the picture.",
+            "Blind antibiotics without a focus do harm and make later cultures negative.",
+            "Imaging-guided biopsy has replaced exploratory surgery."
+          ],
+          "pearl": "Undiagnosed PUO in a stable patient: watch and re-examine. The prognosis is usually good.",
+          "ref": "Bleeker-Rovers CP et al. Medicine (Baltimore) 2007;86:26–38. Knockaert DC et al. Arch Intern Med 1996;156:618–20."
+        }
+      ]
+    },
+    {
+      "id": "puo-opd",
+      "kind": "game",
+      "title": "OPD 3: the fever that wouldn't settle",
+      "blurb": "An outpatient case over two OPD days and beyond: a young teacher with three weeks of fever, from history and first tests, through ruling out infections, to a positive ANA, lupus nephritis, treatment and a new fever. 12 decisions while her vitals respond.",
+      "src": "games/puo-opd.html",
+      "minutes": 15
+    }
+  ]
+}

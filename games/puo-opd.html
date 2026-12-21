@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPD 3: the fever that wouldn't settle · PUO</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F9,#08151F);--ink:light-dark(#0C1F2C,#E6F1F4);--soft:light-dark(#557080,#93AEB9);--card:light-dark(#FFFFFF,#0F2230);--line:light-dark(#DCE7EA,#1E3646);--red:#e8251a;--ok:light-dark(#12805C,#3FD39A);--teal:light-dark(#0B6F7A,#2FB3BD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);max-width:68ch;font-size:15px}
+.game{display:grid;gap:16px;margin-top:16px}
+@media(min-width:920px){.game{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"mon panel" "notes panel";align-items:start}.monwrap{grid-area:mon}.panel{grid-area:panel}.notes{grid-area:notes}}
+.mon{background:linear-gradient(#3a4146,#24292d);border-radius:20px;padding:10px;box-shadow:0 18px 30px -16px #0008,inset 0 1px 0 #ffffff22}
+.scr{background:#040807;border-radius:12px;padding:10px 12px;color:#e8f2ee;border:2px solid #111}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:12.5px;color:#9db3ad}
+.alarm{background:var(--red);color:#fff;font-weight:700;padding:3px 10px;border-radius:4px;font-size:12.5px;animation:fl 1s steps(2) infinite}
+.alarm.off{background:#1b3b2c;color:#7fe0ac;animation:none}
+@keyframes fl{50%{background:#5a0d08}}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+@media(min-width:520px){.body{grid-template-columns:minmax(0,1fr) 128px}}
+canvas{width:100%;height:190px;display:block}
+.nums{display:grid;gap:3px;align-content:start}
+.n{display:grid;line-height:1}
+.n small{font-size:12px;opacity:.8}
+.n b{font:700 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.n.bp b{font-size:20px}
+@media(min-width:520px){.n b{font-size:34px}.n.bp b{font-size:24px}}
+.n.warn b{animation:fl2 .8s steps(2) infinite}
+@keyframes fl2{50%{opacity:.35}}
+.mode{margin-top:8px;font-size:12.5px;color:#9db3ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mode b{color:#ffd84a}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.steps span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.clock{float:right;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt:active:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,transparent);border-left:4px solid var(--red)}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok)}
+.fb:empty{display:none}
+.go{margin-top:14px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;width:100%}
+.go.alt{background:transparent;color:var(--teal);border:1.5px solid var(--line);margin-top:10px}
+:root[data-theme=dark] .go:not(.alt){color:#04161D}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px}
+.big div{display:grid}
+.big b{font:800 30px/1 "Inter Tight",sans-serif}
+.big small{color:var(--soft);font-size:13px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ladder span{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.ladder span b{font:800 18px "Inter Tight",sans-serif;color:var(--teal)}
+.ladder i{color:var(--soft);font-style:normal}
+.keys{margin:10px 0 0;padding-left:20px}
+.keys li{margin:6px 0}
+.fine{font-size:12.5px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.alarm,.n.warn b{animation:none}}
+.ladder span{font-size:13.5px}
+.pt{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);font-size:14.5px;line-height:1.5}
+.pt p{margin:4px 0 0}.pt-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pt-new{padding-top:8px;margin-top:8px!important;border-top:1px dashed color-mix(in srgb,var(--teal) 35%,transparent)}
+.pt-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--teal);font-weight:600;font-size:13.5px}
+.topr{display:flex;align-items:center;gap:8px}.snd{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid #ffffff33;border-radius:6px;background:#ffffff10;color:#cfe3dc}.snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w{display:none}.snd.muted{color:#ff8a80}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>OPD 3: the fever that wouldn't settle</h1>
+<p>A young woman with three weeks of fever, seen in the medicine OPD over two days and followed for ten weeks. Choose each next step. A wrong move costs time and keeps her fever going; the right path settles it.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap game">
+<section class="monwrap">
+<div class="mon" aria-label="Patient monitor">
+<div class="scr">
+<div class="top"><span><span id="loc">Medicine OPD · Day 1</span> · 52 kg</span><span class="topr"><button class="snd" id="snd" type="button" aria-label="Mute monitor sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="alarm off" id="alarm">Alarms clear</span></span></div>
+<div class="body">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="nums">
+<div class="n" id="nHr" style="color:#3cf07a"><small>HR</small><b id="hr">108</b></div>
+<div class="n" id="nSp" style="color:#38d8ff"><small>SpO₂ %</small><b id="sp">98</b></div>
+<div class="n bp" id="nBp" style="color:#ff6b62"><small>NIBP</small><b id="bp">112/70</b></div>
+<div class="n" id="nRr" style="color:#ffd84a"><small>RR</small><b id="rr">20</b></div>
+<div class="n" id="nTp" style="color:#ffa64d"><small>Temp °C</small><b id="tp">38.6</b></div>
+</div>
+</div>
+<div class="mode"><span>Working diagnosis: <b id="mode">Fever, cause unknown</b></span><span id="set">Pending: history</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<div class="notes">
+<h3>Case notes</h3>
+<ol id="log"></ol>
+</div>
+</div>
+<p class="wrap fine">A teaching simulation with a made-up patient. Tests and doses follow commonly used guidelines (EULAR/ACR 2019, EULAR 2023, KDIGO 2024); check them against your local protocol. Vital signs are shown on a monitor to make the case easier to follow.</p>
+</main>
+
+<script>
+{
+const STEPS=[
+{tag:"History",q:"She sits down in your OPD: 18 days of fever, two antibiotic courses that didn't help, and she is worried. What do you ask?",
+ opts:[
+ {t:"A structured fever history: documented temperatures and pattern; localising symptoms (cough, urine, bowels, headache); weight loss and night sweats; TB contact; travel, farm work, animals, raw milk; rashes, mouth ulcers, hair fall, joint pain, sun sensitivity; all drugs taken; menstrual, pregnancy, sexual and transfusion history",ok:1,fb:"Right. In PUO, the history gives most of the clues that guide the workup, and it is worth repeating at every visit. Her answers: painless mouth sores for 2 weeks, hair coming out in clumps, painful, stiff finger joints in the morning, and a red rash on her cheeks after a school sports day in the sun. No cough, urinary or bowel symptoms, no travel, no TB contact, pasteurised milk only."},
+ {t:"Only the fever pattern: a step-ladder rise means typhoid, so start the workup there",fb:"Fever patterns are rarely specific, and antibiotics and paracetamol blur them. You would miss the clues that point elsewhere."},
+ {t:"No need for a long history: two courses failed, so admit her and start meropenem",fb:"She is stable. A third antibiotic without a diagnosis adds side effects, makes cultures negative and delays the answer."},
+ {t:"Ask which antibiotics she took and prescribe a stronger one for 5 days",fb:"Escalating antibiotics blindly is the commonest trap in prolonged fever. First find out what kind of illness this is."}],
+ find:"18 days of fever up to 39 °C. Painless mouth ulcers, hair fall, morning stiffness and pain in the finger joints, facial rash after sun exposure. No cough, urinary or bowel symptoms, travel or TB contact. Last period 2 weeks ago.",
+ v:{set:"Pending: examination"}},
+{tag:"Examine",q:"Now the examination. What do you look for?",
+ opts:[
+ {t:"A head-to-toe search: pulse and temperature; skin, nails and scalp (rash, eschar, splinter haemorrhages); mouth and palate; every lymph node group; joints; heart murmurs; chest; liver and spleen; fundi; and, with consent and a chaperone, the breasts",ok:1,fb:"Right. A missed sign (an eschar, a murmur, a node, a spleen) is a common reason for delay in PUO. She has a painless ulcer on the hard palate, patchy non-scarring hair loss, a red rash over both cheeks and the bridge of the nose that spares the nasolabial folds, and swollen, tender wrists and knuckles (MCP joints) on both sides. No eschar in the axillae, groin, waist or under the breasts. No murmur, nodes, liver or spleen."},
+ {t:"Temperature and the chest only; the rest can wait for the test results",fb:"Tests are chosen from the examination, not the other way round. You would miss her palatal ulcer and synovitis."},
+ {t:"Look only for an eschar: scrub typhus is the commonest fever in her district",fb:"Searching for an eschar is right, but stopping there misses the rest of the picture."},
+ {t:"Book a CT of the chest and abdomen, and examine her when the report is back",fb:"Imaging does not replace examination, and without clues a CT often finds nothing useful or something irrelevant."}],
+ find:"Painless palatal ulcer, patchy non-scarring alopecia, malar rash sparing the nasolabial folds, synovitis of both wrists and MCPs. No eschar, murmur, nodes, liver or spleen.",
+ v:{set:"Pending: first tests"}},
+{tag:"Day 1 tests",q:"What do you send from the OPD today?",
+ opts:[
+ {t:"CBC with differential and a peripheral smear, ESR and CRP, liver and kidney tests, urine routine and microscopy, 2 to 3 sets of blood cultures before any more antibiotics, malaria smear and rapid test, scrub typhus IgM ELISA, HIV test, and a chest X-ray",ok:1,fb:"Right. The first-line PUO tests plus the common tropical infections. Blood cultures go before any more antibiotics. Urine microscopy is easy to forget and often decisive."},
+ {t:"Widal and Weil-Felix, and treat whatever comes back positive",fb:"Both tests are inaccurate: baseline titres are common in endemic areas, and cross-reactions are frequent. They lead to wrong treatment."},
+ {t:"PET-CT, to find the source quickly",fb:"PET-CT is a second-line test after the basic workup. You haven't done the basics yet."},
+ {t:"A full autoimmune panel (ANA, dsDNA, ENA, ANCA, RF, anti-CCP, complements) and nothing else",fb:"A shotgun autoimmune panel gives false positives, and you still need a blood count, urine and cultures to see which organs are involved and to rule out infection."}],
+ find:"Same evening: Hb 9.4 g/dL, WBC 3,200/µL (lymphocytes 700), platelets 98,000. Smear: no parasites, no blasts. Malaria rapid test negative. ESR 78 mm/h, CRP 14 mg/L. Creatinine 0.9, liver tests normal. Urine: protein 2+, 15 to 20 RBCs per high-power field, many dysmorphic. Chest X-ray clear.",
+ v:{loc:"Day 1 · evening",set:"Pending: cultures, scrub IgM, HIV"}},
+{tag:"Interpret",q:"Look at the Day 1 results. What do they tell you?",
+ opts:[
+ {t:"A multisystem pattern: fever with anaemia, leucopenia, lymphopenia and thrombocytopenia, a high ESR with a near-normal CRP, and glomerular blood and protein in the urine. Keep ruling out infection, and send ANA by immunofluorescence and a urine protein–creatinine ratio",ok:1,fb:"Right. Several systems are involved at once: blood, kidney, skin, joints and mouth. Dysmorphic red cells mean the bleeding comes from the glomeruli. In SLE, the ESR is often high while the CRP stays low; a high CRP suggests infection or serositis. This is the moment to test for lupus, while the infection results are still pending."},
+ {t:"Typhoid: leucopenia fits. Start ceftriaxone",fb:"Typhoid can cause leucopenia, but not glomerular haematuria, palatal ulcers and synovitis. She also failed cefixime and azithromycin, and her cultures are pending."},
+ {t:"Probably viral marrow suppression. Review in 2 weeks",fb:"Eighteen days of fever with an active urine sediment needs answers now. Kidney inflammation can't wait two weeks."},
+ {t:"Probably lupus. Start prednisolone 40 mg today",fb:"Not yet: the diagnosis isn't made and infection isn't excluded. Steroids now would also blur the picture if this turns out to be TB or lymphoma."}],
+ find:"ANA by immunofluorescence (HEp-2) and urine protein–creatinine ratio sent. Asked to return tomorrow with the results.",
+ v:{set:"Pending: ANA, cultures, scrub IgM, HIV, UPCR"}},
+{tag:"TB?",pre:{loc:"Day 2 · 9 am OPD"},q:"Day 2, morning. Before the reports are back, a colleague suggests starting anti-TB treatment: TB is the commonest cause of PUO in India, and her ESR is 78. What do you say?",
+ opts:[
+ {t:"Not now: there is no clinical, radiological or microbiological pointer to TB, and her features point elsewhere. Empirical ATT is for patients whose full workup, including tissue sampling, is unrevealing",ok:1,fb:"Right. A high ESR is not a TB test. Empirical ATT carries real toxicity and, once started, hides the diagnosis. Keep it for a workup that has truly failed."},
+ {t:"Agree: a young woman with fever and a high ESR has TB until proven otherwise",fb:"That rule leads to many unnecessary ATT courses, with liver toxicity, and a missed diagnosis of lupus or lymphoma."},
+ {t:"Send a Mantoux test, and start ATT if it is positive",fb:"A positive tuberculin test or IGRA shows TB infection, which many Indian adults have. It doesn't prove active disease."},
+ {t:"Give levofloxacin for a week as a trial: if the fever settles, it was bacterial",fb:"Fluoroquinolones partly treat TB, delay its diagnosis and breed resistance. 'Therapeutic trials' of antibiotics confuse the picture."}],
+ find:"No empirical ATT. Day 2 reports: blood cultures no growth at 24 hours; scrub typhus IgM negative; HIV non-reactive; urine protein–creatinine ratio 1.2 g/g.",
+ v:{set:"Pending: ANA"}},
+{tag:"ANA",pre:{set:"ANA: positive, 1:640"},q:"ANA by immunofluorescence comes back positive at 1:640, homogeneous pattern. What next?",
+ opts:[
+ {t:"Send the specific tests: anti-dsDNA, anti-Sm (ENA panel), C3 and C4, direct Coombs test, antiphospholipid antibodies (lupus anticoagulant, anticardiolipin, anti-β2-glycoprotein I), and repeat urine microscopy for casts",ok:1,fb:"Right. A positive ANA is the entry ticket; it is not the diagnosis. Anti-dsDNA and anti-Sm are specific for SLE, low C3 and C4 show active disease (especially in the kidney), and antiphospholipid antibodies change the risk of clots and pregnancy loss."},
+ {t:"Diagnose SLE: an ANA of 1:640 is diagnostic",fb:"ANA is sensitive but not specific; it is positive in infections, other autoimmune diseases and some healthy people. The specific antibodies and the overall picture make the diagnosis."},
+ {t:"Repeat the ANA by ELISA to confirm it",fb:"Immunofluorescence on HEp-2 cells is the reference method. Repeating it a different way adds nothing."},
+ {t:"Ignore it: about 1 in 7 healthy people have a positive ANA",fb:"That is true at a low titre of 1:80. A titre of 1:640 with this clinical picture is highly significant."}],
+ find:"Anti-dsDNA 340 IU/mL (high). Anti-Sm positive. C3 52 mg/dL and C4 6 mg/dL (both low). Direct Coombs positive, with no haemolysis. Antiphospholipid antibodies negative. Urine: red-cell casts.",
+ v:{mode:"Probable SLE",set:"Pending: classification"}},
+{tag:"Classify",q:"Does she meet the 2019 EULAR/ACR classification criteria for SLE?",
+ opts:[
+ {t:"Yes: entry criterion met (ANA ≥ 1:80), then 32 points counting only the highest item in each domain: fever 2, thrombocytopenia 4, acute cutaneous lupus 6, joint involvement 6, proteinuria > 0.5 g/day 4, low C3 and C4 4, anti-dsDNA or anti-Sm 6. The threshold is 10, with at least one clinical item",ok:1,fb:"Right. Each item counts only if nothing explains it better, which is why ruling out infection came first. Only the highest-weighted item counts in each domain: her oral ulcers and alopecia (2 each) add nothing on top of the malar rash (6). Classification criteria are built for research, but they are a useful check on the diagnosis."},
+ {t:"Yes, with 48 points: add up every item she has in each domain",fb:"Only the highest-weighted item in each domain counts. The correct total is 32, still well above 10."},
+ {t:"No: a kidney biopsy is needed before she can be classified",fb:"A biopsy showing class III or IV nephritis is worth 10 points on its own, but it is not required."},
+ {t:"No: the fever must first be shown to be non-infectious with a PET-CT",fb:"The criteria ask that each item has no more likely explanation. Her infectious workup is reasonable; PET-CT is not required."}],
+ find:"SLE classified: 32 points (threshold 10). Active disease with likely lupus nephritis. Admitted to the medicine ward.",
+ v:{mode:"SLE, active, with kidney involvement",set:"Pending: kidney plan",loc:"Day 2 · admitted"}},
+{tag:"Kidney",q:"Urine protein–creatinine ratio 1.2 g/g with red-cell casts; creatinine 0.9 mg/dL. What do you do about her kidneys?",
+ opts:[
+ {t:"Kidney biopsy now, as the proteinuria is ≥ 0.5 g/day with an active sediment; check platelets, clotting and blood pressure first",ok:1,fb:"Right. The biopsy class (I to VI), with activity and chronicity, decides the treatment. A normal creatinine does not rule out severe proliferative nephritis."},
+ {t:"No biopsy: the creatinine is normal, so the kidneys are fine",fb:"Creatinine rises late. Proliferative lupus nephritis can be present with a normal creatinine."},
+ {t:"Skip the biopsy: the antibodies already prove it is lupus nephritis",fb:"The antibodies say lupus; only the biopsy says which class, how active and how scarred, and that changes the treatment."},
+ {t:"Repeat the urine in 3 months",fb:"Delay in treating active nephritis risks permanent kidney damage."}],
+ find:"Kidney biopsy: class IV lupus nephritis (diffuse proliferative), activity index 9/24, chronicity index 1/12.",
+ v:{set:"Pending: screening before treatment"}},
+{tag:"Screen",q:"Before you start immunosuppression, what do you check?",
+ opts:[
+ {t:"HBsAg, anti-HBc, anti-HCV and HIV; latent TB (IGRA or Mantoux, and the chest X-ray); strongyloides (or give ivermectin, as she lives in an endemic area); a pregnancy test; a baseline eye examination for hydroxychloroquine; and vaccines (inactivated influenza, pneumococcal; no live vaccines on high-dose steroids)",ok:1,fb:"Right. These are sent the same day, so they do not delay urgent pulses, and they prevent hepatitis B reactivation, TB flares and strongyloides hyperinfection. Mycophenolate is teratogenic, so pregnancy must be excluded."},
+ {t:"Nothing: the nephritis is urgent, start everything today and test later",fb:"Screening is sent the same day and doesn't delay treatment. Skipping it risks hepatitis B reactivation, a TB flare or a fatal strongyloides hyperinfection."},
+ {t:"Only a chest X-ray for TB",fb:"A normal X-ray doesn't exclude latent TB, and hepatitis B, strongyloides and pregnancy also matter."},
+ {t:"Give live vaccines (MMR, varicella) now, and start treatment in 4 weeks",fb:"Active nephritis can't wait 4 weeks, and live vaccines are unsafe once high-dose steroids start."}],
+ find:"HBsAg, anti-HBc, anti-HCV and HIV negative. IGRA negative. Ivermectin given. Pregnancy test negative. Baseline eye examination normal. Influenza vaccine given; pneumococcal vaccine scheduled.",
+ v:{set:"Pending: induction treatment"}},
+{tag:"Treat",q:"Class IV lupus nephritis with active SLE. What is the induction plan?",
+ opts:[
+ {t:"Hydroxychloroquine 200 mg/day (≤ 5 mg/kg of actual weight); IV methylprednisolone pulses, then oral prednisolone tapered to ≤ 5 mg/day; mycophenolate (2 to 3 g/day) or low-dose IV cyclophosphamide (Euro-Lupus); add belimumab or a calcineurin inhibitor in selected patients; an ACE inhibitor and blood pressure control",ok:1,fb:"Right. Hydroxychloroquine is for every patient with SLE: it reduces flares, helps the kidney respond and improves survival. Steroids are pulsed early and then reduced, because long high doses cause much of the long-term damage. Mycophenolate or Euro-Lupus cyclophosphamide is standard induction; triple therapy with belimumab or voclosporin improves renal response."},
+ {t:"Oral prednisolone 1 mg/kg alone for 6 months",fb:"Steroids alone do not control class IV nephritis, and long high-dose courses cause infections, diabetes, bone loss and cataracts."},
+ {t:"Rituximab alone as first-line treatment",fb:"Rituximab is used for refractory disease, not as standard first-line induction."},
+ {t:"Stop hydroxychloroquine because the kidneys are involved",fb:"Hydroxychloroquine should continue in lupus nephritis. Only the dose needs adjusting if the eGFR falls very low."}],
+ find:"Hydroxychloroquine 200 mg/day. Methylprednisolone 500 mg daily for 3 days, then prednisolone 0.5 mg/kg/day with a taper. Mycophenolate up to 2.5 g/day. Ramipril. Fever settled on day 3 of the pulses; discharged on day 7.",
+ v:{mode:"SLE, on induction",set:"Next: OPD in 4 weeks",loc:"Day 7 · discharged",temp:37,hr:84,sys:118,dia:74,rr:16}},
+{tag:"Pregnancy",pre:{loc:"Week 6 · OPD"},q:"At her week 6 review she says she is getting married next year and asks about pregnancy. What do you advise?",
+ opts:[
+ {t:"Use effective contraception now, as mycophenolate harms the baby; plan pregnancy once the disease has been quiet for at least 6 months; switch mycophenolate to azathioprine at least 6 weeks before trying; keep taking hydroxychloroquine; check anti-Ro and anti-La before conception",ok:1,fb:"Right. Most women with lupus can have a successful pregnancy if it is planned in remission and on safe drugs. Hydroxychloroquine lowers the risk of flares and, with anti-Ro antibodies, of congenital heart block. With negative antiphospholipid antibodies and stable disease, combined hormonal contraception or an IUD is acceptable."},
+ {t:"Pregnancy is forbidden for women with lupus nephritis",fb:"That is outdated. Planned pregnancy in remission usually goes well, with joint care from the physician and obstetrician."},
+ {t:"Stop all medicines, including hydroxychloroquine, before trying",fb:"Stopping hydroxychloroquine raises the risk of a flare. It is safe in pregnancy and breastfeeding."},
+ {t:"Continue mycophenolate: it is safe once the kidneys are in remission",fb:"Mycophenolate causes miscarriage and birth defects whatever the disease activity."}],
+ find:"Counselled: contraception now (antiphospholipid negative, so the combined pill or an IUD is acceptable); review before planning pregnancy. Anti-Ro and anti-La negative.",
+ v:{set:"Next: OPD in 4 weeks"}},
+{tag:"Fever again",pre:{loc:"Week 10 · emergency",mode:"SLE on mycophenolate and prednisolone 15 mg",set:"Pending: flare or infection?",temp:39.4,hr:118,sys:92,dia:58,rr:28,sp:93,alarm:"FEVER · BP LOW"},
+ q:"Week 10, on prednisolone 15 mg and mycophenolate 2.5 g: fever 39.4 °C, cough, crackles at the right base, BP 92/58, SpO₂ 93%. CRP 148 mg/L, WBC 14,800, C3 normal, anti-dsDNA falling. Lupus flare or infection?",
+ opts:[
+ {t:"Infection until proven otherwise: a high CRP, neutrophilia, a focal chest sign, normal complement and a falling anti-dsDNA point to pneumonia. Take cultures, give antibiotics within the hour and fluids, hold mycophenolate while septic, and continue prednisolone (with stress-dose hydrocortisone if she stays hypotensive)",ok:1,fb:"Right. Infection is a leading cause of death in SLE, especially in the first year of treatment. A flare usually brings a low CRP, falling complement and rising anti-dsDNA; she shows the opposite. Never stop steroids suddenly: she can go into adrenal crisis."},
+ {t:"A lupus flare: give methylprednisolone pulses",fb:"Pulses in an untreated pneumonia can be fatal. Her markers say infection, not flare."},
+ {t:"Fever in lupus is usually the disease: give paracetamol and review tomorrow",fb:"She has a focal sign and low blood pressure. Sepsis needs antibiotics within the hour."},
+ {t:"Stop all immunosuppression, including prednisolone",fb:"Hold mycophenolate, but stopping prednisolone suddenly risks an adrenal crisis on top of sepsis."}],
+ find:"Chest X-ray: right lower lobe consolidation. Blood culture: Streptococcus pneumoniae. Improved on ceftriaxone; mycophenolate restarted after recovery, and the pneumococcal vaccine given. At 6 months: urine protein–creatinine ratio 0.3 g/g, normal creatinine, prednisolone 5 mg/day.",
+ v:{mode:"SLE, renal response",set:"Follow-up every 3 months",temp:37.1,hr:86,sys:112,dia:70,rr:18,sp:97,alarm:0}}];
+
+const KEY=6;
+const BASE={hr:108,sp:98,sys:112,dia:70,rr:20,temp:38.6,mode:"Fever, cause unknown",set:"Pending: history",loc:"Medicine OPD · Day 1",alarm:0};
+const INTRO="Ms R, 24-year-old schoolteacher, 52 kg. 18 days of fever up to 39 °C with tiredness and aching joints. Two antibiotic courses from a local clinic (cefixime, then azithromycin) didn't help.";
+const $=i=>document.getElementById(i);
+const inApp=window.parent!==window;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({step:0,orders:STEPS.map(s=>shuffle(s.opts.length)),tried:STEPS.map(()=>[]),solved:false,w:0,t:0,tKey:null,over:false,done:false,fb:null,reported:false});
+let S;
+
+// Wrong moves at the current step hit the vital signs hard; earlier ones leave a small lasting mark.
+const vit=()=>{const v={...BASE};
+ STEPS.forEach((s,i)=>{if(i<S.step)Object.assign(v,s.pre||{},s.v);else if(i===S.step){Object.assign(v,s.pre||{});if(S.solved)Object.assign(v,s.v)}});
+ const here=S.solved?0:S.tried[S.step].length,old=Math.min(4,S.w-S.tried[S.step].filter(j=>!STEPS[S.step].opts[j].ok).length);
+ const r={...v,sp:Math.round(v.sp-here),hr:Math.round(v.hr+8*here+old),sys:Math.round(v.sys-5*here),dia:Math.round(v.dia-3*here),rr:Math.round(v.rr+2*here),temp:Math.round((v.temp+.3*here+.05*old)*10)/10};
+ if(here&&!r.alarm)r.alarm=r.temp>=39?"FEVER ↑ · HR "+r.hr:"HR "+r.hr+" · FEVER";
+ return r};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+// Monitor sound: a pulse beep on every beat (pitch falls as SpO₂ falls), medium alarm when a value is abnormal,
+// fast high-priority alarm when the patient is in danger, silence once things are put right.
+const Snd=(()=>{let ac=null,on=true,lvl=0,timer=null,sp=97,last=0,dead=false;
+ try{on=localStorage.getItem("iceq.sound")!=="0"}catch(e){}
+ const tone=(f,t,d,gn)=>{const o=ac.createOscillator(),a=ac.createGain();o.type="sine";o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(gn,t+.01);a.gain.setValueAtTime(gn,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+d+.03)};
+ const ready=()=>ac&&on&&!document.hidden&&ac.state==="running";
+ function start(){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume()}catch(e){ac=null}}
+ function alarm(){timer=null;if(!lvl)return;
+  if(ready()){const t=ac.currentTime+.02;
+   if(lvl>=2)[0,.14,.28,.56,.7].forEach(x=>tone(988,t+x,.1,.09));else[0,.24,.48].forEach(x=>tone(698,t+x,.15,.06))}
+  timer=setTimeout(alarm,lvl>=2?2200:4500)}
+ function paint(){const b=document.getElementById("snd");if(!b)return;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"Mute monitor sound":"Turn monitor sound on")}
+ document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+ return{start,paint,
+  toggle(){on=!on;try{localStorage.setItem("iceq.sound",on?"1":"0")}catch(e){}if(on)start();else if(ac)ac.suspend();paint()},
+  beat(){if(dead||!ready())return;const t=ac.currentTime;if(t-last<.2)return;last=t;
+   const f=Math.max(330,Math.min(980,350+(sp-50)*12.6));tone(f,t+.01,.07,lvl?.05:.035)},
+  update(v,over){sp=v.sp;dead=!!over;
+   const n=over||v.sp<85||v.sys<80?2:(v.alarm||v.sp<90||v.sys<90||v.hr<50||v.hr>130)?1:0;
+   if(n!==lvl){lvl=n;clearTimeout(timer);timer=null;if(n)timer=setTimeout(alarm,60)}}}})();
+document.addEventListener("pointerdown",Snd.start,true);
+
+function renderMon(){const v=vit();
+ $("hr").textContent=v.hr;$("sp").textContent=v.sp;$("bp").textContent=v.sys+"/"+v.dia;$("rr").textContent=v.rr;$("tp").textContent=v.temp.toFixed(1);
+ $("mode").textContent=v.mode;$("set").textContent=v.set;$("loc").textContent=v.loc;
+ $("alarm").textContent=S.over?"ARREST":v.alarm||"Alarms clear";$("alarm").classList.toggle("off",!v.alarm&&!S.over);
+ $("nSp").classList.toggle("warn",v.sp<90);$("nBp").classList.toggle("warn",v.sys<90);$("nHr").classList.toggle("warn",v.hr>130);$("nRr").classList.toggle("warn",v.rr>24);$("nTp").classList.toggle("warn",v.temp>=38.3);$("nHr").classList.toggle("warn",v.hr>110);
+ W.v=v;Snd.update(v,S.over);}
+
+function renderLog(){let h=`<li>${INTRO}</li>`;
+ STEPS.forEach((s,i)=>{if(i<S.step||(i===S.step&&S.solved))h+=`<li><b>${s.tag}:</b> ${s.find}</li>`});
+ $("log").innerHTML=h;}
+
+// The patient's details sit above every question, so nobody has to scroll to the notes first.
+function patientCard(){const prev=S.step>0?STEPS[S.step-1]:null;
+ return`<div class="pt"><span class="pt-h">The patient</span><p>${INTRO}</p>${prev?`<p class="pt-new"><b>Latest · ${prev.tag}:</b> ${prev.find}</p>`:""}${S.step>0?`<button class="pt-more" type="button" onclick="document.querySelector('.notes').scrollIntoView({behavior:'smooth'})">All case notes ↓</button>`:""}</div>`}
+function renderPanel(){const p=$("panel");
+ if(S.over||S.done)return debrief(p);
+ const s=STEPS[S.step],o=S.orders[S.step],tr=S.tried[S.step];
+ p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ ${patientCard()}<h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
+ p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+ if(S.solved)$("next").onclick=next;}
+
+function report(){if(S.reported||!inApp)return;S.reported=true;
+ const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ window.parent.postMessage({type:"iceq-result",firstTry:S.over?Math.min(first,S.step):first,total:STEPS.length,wrong:S.w,survived:!S.over},"*");}
+
+function debrief(p){const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ const grade=S.w===0?"Expert workup":S.w<=4?"Diagnosed, with detours":"Review the workup";
+ p.innerHTML=`<h2>${grade}</h2>
+ <p>She was diagnosed, treated and is in renal response. Here's how your decisions went.</p>
+ <div class="big"><div><b>${first}/${STEPS.length}</b><small>right first time</small></div><div><b>${S.w}</b><small>wrong moves</small></div><div><b>${S.tKey===null?"—":mmss(S.tKey)}</b><small>decision time to diagnosis</small></div></div>
+ <div class="rows">${STEPS.map((s,i)=>`<div class="row"><span>${s.tag}</span><b style="color:${S.tried[i].length===1?"var(--ok)":S.tried[i].length?"var(--red)":"var(--soft)"}">${S.tried[i].length===0?"not reached":S.tried[i].length===1?"first try":S.tried[i].length+" tries"}</b></div>`).join("")}</div>
+ <h3>The PUO workup ladder</h3>
+ <div class="ladder"><span>Confirm the fever</span><i>→</i><span>History &amp; full exam</span><i>→</i><span>First-line tests</span><i>→</i><span>Rule out infection</span><i>→</i><span>ANA (IIF)</span><i>→</i><span>dsDNA · Sm · C3/C4</span><i>→</i><span>Classify · <b>≥10</b></span><i>→</i><span>Biopsy · screen · treat</span></div>
+ <ul class="keys">
+ <li>In prolonged fever, the history and a full examination, repeated at every visit, find the clues. Look in the mouth, scalp, joints and urine.</li>
+ <li>No blind antibiotics, quinolones, ATT or steroids before a diagnosis: they hide it.</li>
+ <li>Fever with cytopenias, glomerular haematuria, a high ESR and a low CRP is a multisystem pattern: send ANA by immunofluorescence.</li>
+ <li>ANA is the entry ticket; anti-dsDNA, anti-Sm and low complement confirm. Count only the highest item in each EULAR/ACR domain.</li>
+ <li>Proteinuria ≥ 0.5 g/day with an active sediment: biopsy. Screen for hepatitis B, TB and strongyloides before immunosuppression.</li>
+ <li>Fever on treatment with a high CRP: infection until proven otherwise.</li>
+ </ul>
+ <button class="go" id="again">Play again</button>${inApp?`<button class="go alt" id="exit">Back to set</button>`:""}`;
+ $("again").onclick=()=>{S=fresh();all();window.scrollTo({top:0,behavior:"smooth"})};
+ if(inApp)$("exit").onclick=()=>window.parent.postMessage({type:"iceq-close"},"*");
+ report();}
+
+function pick(j){const s=STEPS[S.step],x=s.opts[j];S.tried[S.step].push(j);
+ if(x.ok){S.solved=true;S.t+=30;S.fb={c:"good",t:x.fb};if(S.step===KEY)S.tKey=S.t}
+ else{S.w++;S.t+=45;S.fb={c:"bad",t:x.fb+" (+45 s)"};const v=vit();if(v.sp<=70||v.sys<=60)S.over=true}
+ all();
+ if(S.over)window.scrollTo({top:0,behavior:"smooth"});
+ else{const f=document.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
+function all(){renderMon();renderLog();renderPanel();}
+
+const cv=$("cv"),ctx=cv.getContext("2d"),W={v:BASE,x:0,ph:0,rp:0,last:null,py:null};
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;ctx.setTransform(r,0,0,r,0,0);ctx.fillStyle="#040807";ctx.fillRect(0,0,cv.clientWidth,cv.clientHeight);W.x=0;W.py=null}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const ecg=p=>.12*g(p,.12,.025)-.1*g(p,.22,.008)+1*g(p,.24,.01)-.25*g(p,.265,.01)+.25*g(p,.45,.05);
+const pleth=p=>{const q=(p+.7)%1;return g(q,.12,.06)+.35*g(q,.3,.05)};
+const capno=r=>r<.08?r/.08:r<.45?1:r<.5?(.5-r)/.05:0;
+const resp=r=>.5-.5*Math.cos(2*Math.PI*r);
+function step(dt){const v=W.v,h=cv.clientHeight,w=cv.clientWidth,lane=h/3;
+ const p0=W.ph;W.ph=(W.ph+dt*v.hr/60)%1;if(!W.quiet&&(p0<.24?(W.ph>=.24||W.ph<p0):(W.ph<p0&&W.ph>=.24)))Snd.beat();W.rp=(W.rp+dt*v.rr/60)%1;
+ const vent=/Ventilator|ECMO/.test(v.mode);
+ const amp=Math.max(.25,(v.sp-60)/40),br=vent?capno(W.rp):resp(W.rp);
+ const ys=[lane*.72-ecg(W.ph)*lane*.55,lane*1.85-pleth(W.ph)*lane*.6*amp,lane*2.85-br*lane*.6];
+ const nx=W.x+dt*90;ctx.fillStyle="#040807";ctx.fillRect(nx,0,14,h);
+ if(W.py){["#3cf07a","#38d8ff","#ffd84a"].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(W.x,W.py[i]);ctx.lineTo(nx,ys[i]);ctx.stroke()})}
+ W.py=ys;W.x=nx;if(W.x>w){W.x=0;W.py=null}}
+function loop(t){if(W.last!==null){const dt=Math.min(.05,(t-W.last)/1000);step(dt)}W.last=t;requestAnimationFrame(loop)}
+function staticDraw(){size();W.quiet=1;for(let i=0;i<cv.clientWidth/90*60;i++)step(1/60);W.quiet=0}
+if(still.matches){new ResizeObserver(staticDraw).observe(cv)}else requestAnimationFrame(loop);
+if(still.matches){(function tick(){Snd.beat();setTimeout(tick,60000/Math.max(30,W.v.hr||60))})()}
+$("snd").onclick=Snd.toggle;Snd.paint();
+
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
+S=fresh();all();if(still.matches)staticDraw();
+}
+</script>
+</body>
+</html>

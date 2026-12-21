@@ -1,0 +1,441 @@
+{
+  "id": "pneumothorax",
+  "short": "Pneumothorax",
+  "number": "02",
+  "title": "Pneumothorax",
+  "subtitle": "From the first X-ray to the ventilator alarm",
+  "tag": "Pleural emergencies",
+  "minutes": 28,
+  "accent": "#2B6CB0",
+  "summary": "From a young man with sudden chest pain in the emergency department to a tension pneumothorax on the ventilator. Learn when to watch, when to aspirate, when to drain and when to decompress, then handle the alarm at the bedside.",
+  "objectives": [
+    "Diagnose pneumothorax at the bedside, on X-ray and on ultrasound",
+    "Tell primary from secondary pneumothorax, and estimate size",
+    "Choose observation, aspiration, an ambulatory device or a chest drain, and know who can go home",
+    "Recognise and decompress a tension pneumothorax, including on the ventilator"
+  ],
+  "modules": [
+    {
+      "id": "ptx-mcq",
+      "kind": "mcq",
+      "title": "Core MCQs",
+      "blurb": "20 questions, mixed levels, ending with a case that runs from the emergency department to the ICU. Every answer is explained.",
+      "minutes": 20,
+      "questions": [
+        {
+          "q": "A 22-year-old tall, thin man who smokes has sudden right-sided pleuritic chest pain and mild breathlessness that began at rest. Which is the most likely diagnosis?",
+          "options": [
+            "Primary spontaneous pneumothorax",
+            "Pulmonary embolism",
+            "Acute pericarditis",
+            "Costochondritis"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "This is the classic picture of primary spontaneous pneumothorax: a young, tall, thin man, often a smoker, with sudden one-sided pleuritic pain and breathlessness, usually at rest rather than on exertion. It is caused by rupture of small apical blebs. 'Primary' means there is no known lung disease. Smoking raises the risk many times over.",
+          "wrong": [
+            null,
+            "PE can cause pleuritic pain, but there are no risk factors here and the profile is classic for pneumothorax. Keep it in mind if the X-ray is normal.",
+            "Pericarditis pain is central, eases on sitting forward, and comes with a rub or ECG changes.",
+            "Chest wall pain is reproducible on pressing and does not cause sudden breathlessness."
+          ],
+          "pearl": "Young, tall, thin, smoker, sudden one-sided pleuritic pain: think pneumothorax first.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "q": "Which examination findings on the affected side fit a large pneumothorax?",
+          "options": [
+            "Dull percussion with bronchial breathing",
+            "Stony dull percussion with absent breath sounds",
+            "Hyper-resonant percussion with reduced breath sounds and reduced expansion",
+            "Normal percussion with widespread wheeze"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "Air in the pleural space makes the side hyper-resonant to percussion, quiet on auscultation (reduced breath sounds and vocal resonance) and slow to expand. Small pneumothoraces may have no signs at all, so a normal examination does not rule one out. Tachycardia, hypotension, hypoxia and tracheal shift suggest tension.",
+          "wrong": [
+            "Dullness with bronchial breathing is consolidation.",
+            "Stony dullness is a pleural effusion.",
+            null,
+            "Widespread wheeze points to asthma or COPD. Remember that pneumothorax can complicate both."
+          ],
+          "pearl": "Hyper-resonant and quiet = air. Dull and quiet = fluid.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "q": "On point-of-care lung ultrasound, which single sign confirms a pneumothorax with near 100% specificity?",
+          "options": [
+            "Absent lung sliding",
+            "B-lines at the probe site",
+            "The lung point",
+            "The 'seashore' sign on M-mode"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "The lung point is where the collapsed lung touches the chest wall again: sliding lung and non-sliding air alternate at that spot with breathing. It is almost 100% specific for pneumothorax, and its position gives a rough idea of size. Ultrasound is more sensitive than a supine chest X-ray, which is why it is so useful in trauma and in ventilated patients.",
+          "wrong": [
+            "Sensitive but not specific: sliding is also lost with one-lung intubation, apnoea, pleural adhesions, ARDS and large bullae.",
+            "B-lines arise from the visceral pleura. Seeing them rules out a pneumothorax under the probe.",
+            null,
+            "The seashore sign is normal lung. In pneumothorax the M-mode shows the 'barcode' (stratosphere) sign."
+          ],
+          "pearl": "Sliding or B-lines rule it out at that spot. The lung point rules it in.",
+          "ref": "Volpicelli G et al. International evidence-based recommendations for point-of-care lung ultrasound. Intensive Care Med 2012;38:577–91."
+        },
+        {
+          "q": "Which pairing of guideline and definition of a 'large' pneumothorax is correct?",
+          "options": [
+            "BTS: rim of 3 cm or more from apex to cupola; ACCP: rim of 2 cm or more at the hilum",
+            "BTS: interpleural distance of 2 cm or more at the level of the hilum; ACCP: 3 cm or more from apex to cupola",
+            "Both: any rim of 1 cm or more at the apex",
+            "Both: more than 15% by the Light index"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "BTS measures the gap between lung edge and chest wall at the level of the hilum: 2 cm or more is 'large' and corresponds to roughly 50% of the hemithorax volume. The American College of Chest Physicians (ACCP) consensus measures from the apex of the lung to the cupola (top of the chest cavity): 3 cm or more is 'large'. The two methods often disagree on the same film. The 2023 BTS guideline puts symptoms ahead of size when choosing treatment.",
+          "wrong": [
+            "The two definitions are swapped.",
+            null,
+            "Neither guideline uses 1 cm at the apex as the definition of large.",
+            "The Light index is a research method, not a guideline cut-off."
+          ],
+          "pearl": "BTS 2 cm at the hilum; ACCP 3 cm at the apex. Size guides safety, symptoms guide treatment.",
+          "ref": "MacDuff A et al. BTS pleural disease guideline 2010, Thorax 2010;65(Suppl 2); Baumann MH et al. ACCP Delphi consensus, Chest 2001;119:590–602."
+        },
+        {
+          "q": "Is there a validated severity score for pneumothorax, as there is for pulmonary embolism? Which statement is correct?",
+          "options": [
+            "Yes: a validated clinical score decides between observation and drainage",
+            "No: size estimates (BTS 2 cm, ACCP 3 cm, Light index, Collins formula) are approximations from a 2D film, CT is the most accurate, and decisions rest mainly on symptoms, stability and risk factors",
+            "A 2 cm rim at the hilum equals about 10% of the hemithorax volume",
+            "Expiratory films should be done routinely to find small pneumothoraces"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "No clinical severity score is validated for pneumothorax. What exists are size estimates. The Light index: % = 100 × (1 − L³/H³), where L is the lung diameter and H the hemithorax diameter. The Collins formula: % = 4.2 + 4.7 × (A + B + C), using three interpleural distances in cm. CT is the most accurate but rarely needed. ACCP 'clinical stability' criteria (RR under 24, HR 60–120, normal BP, SpO₂ over 90% on air, speaks in full sentences) help, together with symptoms and whether the pneumothorax is primary or secondary.",
+          "wrong": [
+            "No such validated score exists.",
+            null,
+            "A 2 cm rim at the hilum is roughly 50% of the volume, because volume scales with the cube of the diameter.",
+            "Expiratory films add little and are not recommended routinely."
+          ],
+          "pearl": "No severity score: use size estimates, stability, symptoms and primary vs secondary.",
+          "ref": "BTS Guideline for Pleural Disease 2023; Baumann MH et al. Chest 2001;119:590–602."
+        },
+        {
+          "q": "A 24-year-old has a first primary spontaneous pneumothorax with a 2.5 cm rim at the hilum. He has minimal pain, is not breathless and his observations are normal. According to the 2023 BTS guideline, what is a reasonable first option?",
+          "options": [
+            "Chest drain, because the pneumothorax is larger than 2 cm",
+            "Conservative management with clear return advice and outpatient follow-up, whatever the size",
+            "Urgent VATS bullectomy",
+            "Admit, insert a drain and apply high suction"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "The 2023 BTS guideline says conservative management can be considered for minimally symptomatic or asymptomatic primary spontaneous pneumothorax 'regardless of size'. That means no significant pain or breathlessness and no physiological compromise. It is supported by the PSP trial (Brown, NEJM 2020), where conservative care was non-inferior for moderate-to-large pneumothorax and had fewer complications and recurrences. The patient goes home with clear safety-net advice and a planned review.",
+          "wrong": [
+            "Size alone no longer decides. This was the older approach.",
+            null,
+            "Surgery is for recurrence, persistent air leak or high-risk jobs, not a first, stable episode.",
+            "Suction is not used routinely and adds risk, including re-expansion oedema."
+          ],
+          "pearl": "Stable and minimally symptomatic PSP: watching is a valid treatment, whatever the size.",
+          "ref": "BTS Guideline for Pleural Disease 2023; Brown SGA et al. N Engl J Med 2020;382:405–15."
+        },
+        {
+          "q": "A 26-year-old with a first primary spontaneous pneumothorax is breathless and in pain but stable, with no high-risk features. Which initial approach fits the 2023 BTS guideline?",
+          "options": [
+            "A large-bore (28 F) surgical drain on suction",
+            "Immediate surgical pleurodesis",
+            "Needle aspiration or an ambulatory device, chosen with the patient, with a chest drain if these fail or are unsuitable",
+            "Discharge with painkillers and no follow-up"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "For a symptomatic primary pneumothorax without high-risk features, BTS 2023 offers a choice based on the patient's priorities: an ambulatory device (where expertise and support exist), needle aspiration, or a chest drain. Aspiration and ambulatory devices often avoid admission. If needle aspiration is used: 16–18 G cannula, and stop if more than 2.5 L is aspirated, since a large leak is likely. If they fail, insert a small-bore drain.",
+          "wrong": [
+            "Small-bore drains (14 F or less) are first line. Large-bore drains and routine suction add pain and risk without benefit.",
+            "Surgery is not first-line for a first episode.",
+            null,
+            "Symptomatic patients need treatment, and every patient needs follow-up and safety advice."
+          ],
+          "pearl": "Symptomatic PSP: aspiration, ambulatory device or small-bore drain. Let the patient's priorities guide you.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "q": "Which patient can most safely be discharged from the emergency department?",
+          "options": [
+            "A 68-year-old with COPD and a 1 cm pneumothorax who feels well",
+            "A 23-year-old with a first primary pneumothorax, minimally symptomatic, stable on air, with support at home, written advice and a follow-up appointment",
+            "A 30-year-old with small pneumothoraces on both sides",
+            "A 25-year-old whose X-ray shows an air–fluid level in the pleural space"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Discharge suits a stable, minimally symptomatic primary pneumothorax with no high-risk features, when the patient can return quickly and understands the warning signs (more breathlessness or pain). Give written advice and an outpatient review, usually within 2–4 weeks with a repeat X-ray. High-risk features that argue for admission include underlying lung disease, age over 50 with a significant smoking history, bilateral pneumothorax, haemopneumothorax, hypoxia and haemodynamic instability.",
+          "wrong": [
+            "Secondary pneumothorax (COPD): even a small one can decompensate, so admit and observe.",
+            null,
+            "Bilateral pneumothorax is high risk. Admit.",
+            "An air–fluid level suggests a haemopneumothorax, which can bleed. Admit and drain."
+          ],
+          "pearl": "Home: young, primary, stable, minimally symptomatic, safety-netted, with follow-up. Everyone else, think twice.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "q": "A 66-year-old with COPD has a 1.5 cm pneumothorax at the hilum and is breathless at rest. What is the best management?",
+          "options": [
+            "Discharge with outpatient follow-up",
+            "Needle aspiration, then discharge from the emergency department",
+            "Admit and insert a small-bore chest drain",
+            "Observation in the emergency department for 4 hours, then home"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "This is a secondary spontaneous pneumothorax: there is underlying lung disease and limited reserve. Breathlessness in secondary pneumothorax is an indication for a chest drain, whatever the size (the older BTS rule: drain if breathless or over 2 cm; aspiration only for 1–2 cm with no breathlessness; admit and observe if under 1 cm). All secondary pneumothoraces are admitted, at least for 24 hours. Use controlled oxygen in COPD.",
+          "wrong": [
+            "Secondary pneumothorax with breathlessness is never managed as an outpatient.",
+            "Aspiration fails more often in secondary pneumothorax, and these patients need admission anyway.",
+            null,
+            "Too short and unsafe for a breathless patient with COPD."
+          ],
+          "pearl": "Secondary pneumothorax: admit everyone. Breathless or large = drain.",
+          "ref": "MacDuff A et al. Thorax 2010;65(Suppl 2); BTS Guideline for Pleural Disease 2023."
+        },
+        {
+          "q": "Where is the 'safe triangle' for inserting a chest drain?",
+          "options": [
+            "2nd intercostal space in the mid-clavicular line",
+            "Bounded by the lateral border of pectoralis major, the anterior border of latissimus dorsi, and a line at the level of the nipple (5th intercostal space), with the apex below the axilla",
+            "8th intercostal space in the posterior axillary line",
+            "Just below the tip of the scapula"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "The safe triangle avoids the internal mammary vessels, the long thoracic nerve and large muscles, and stays above the diaphragm. Insert the drain just above a rib to avoid the neurovascular bundle that runs under each rib. Ultrasound before insertion is recommended for fluid and helps to confirm the site.",
+          "wrong": [
+            "Used for needle decompression in children, and in the past in adults. Not used for drains: it risks the internal mammary vessels and leaves a visible scar.",
+            null,
+            "Too low: the risk of entering the abdomen, liver or spleen is high.",
+            "Too posterior and low, with no safe landmarks."
+          ],
+          "pearl": "Pec major, lat dorsi, nipple line, apex below the axilla. Go over the top of the rib.",
+          "ref": "Havelock T et al. BTS pleural procedures guideline. Thorax 2010;65(Suppl 2)."
+        },
+        {
+          "q": "A chest drain for a pneumothorax is still bubbling on day 2. Which action is dangerous?",
+          "options": [
+            "Clamping the drain",
+            "Checking that the drain is patent and correctly placed",
+            "Keeping the drainage bottle below the level of the chest",
+            "Discussing with the respiratory or thoracic team if the leak continues"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "Bubbling means air is still leaking from the lung. Clamping the drain traps that air and can cause a tension pneumothorax. A bubbling drain should never be clamped. Check the drain and connections, keep the bottle below the chest, and involve the specialist team if the leak persists.",
+          "wrong": [
+            null,
+            "Correct practice: a kinked, blocked or displaced drain is a common, fixable cause of problems.",
+            "Correct practice: this prevents fluid and air siphoning back into the chest.",
+            "Correct practice: a persistent air leak needs specialist input on surgery or other options."
+          ],
+          "pearl": "Never clamp a bubbling drain.",
+          "ref": "Havelock T et al. Thorax 2010;65(Suppl 2)."
+        },
+        {
+          "q": "A large pneumothorax has been present for about 5 days. Within an hour of drain insertion the patient develops cough, frothy sputum and worsening hypoxia. What is the most likely cause?",
+          "options": [
+            "Tension pneumothorax",
+            "Re-expansion pulmonary oedema",
+            "Pulmonary embolism",
+            "Drain placed in the lung tissue"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Re-expansion pulmonary oedema is uncommon but can be serious. Risk factors: a lung collapsed for more than about 72 hours, a large pneumothorax, young age, and rapid re-expansion, especially with early suction. It appears within hours on the re-expanded side. Treatment is supportive: oxygen, and positive pressure if needed. Prevention: avoid early high suction.",
+          "wrong": [
+            "Tension causes shock and a silent side. Here the lung has re-expanded and is wet.",
+            null,
+            "Possible, but frothy sputum just after re-expansion points to oedema.",
+            "Causes bleeding or air leak, not frothy sputum."
+          ],
+          "pearl": "Long-collapsed lung + rapid re-expansion = wet lung. Avoid early suction.",
+          "ref": "BTS Guideline for Pleural Disease 2023; MacDuff A et al. Thorax 2010."
+        },
+        {
+          "q": "Which advice is correct for a patient leaving hospital after a primary spontaneous pneumothorax?",
+          "options": [
+            "Flying is safe from the next day",
+            "Avoid flying until an X-ray confirms full resolution; avoid diving permanently unless they have had definitive surgery; stop smoking",
+            "Scuba diving is safe once the X-ray is normal",
+            "Smoking does not affect the risk of recurrence"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Cabin pressure falls during flight, so remaining air expands. Air travel is advised against until an X-ray confirms full resolution (traditionally followed by a week's wait; check airline advice). Diving is discouraged permanently, because pressure changes can cause a tension pneumothorax underwater, unless the patient has had definitive surgery such as bilateral surgical pleurectomy. Smoking raises the risk of recurrence, so stopping smoking is the key measure. Recurrence after a first episode is roughly 30%, mostly within a year.",
+          "wrong": [
+            "Unsafe: residual air expands at altitude.",
+            null,
+            "A normal X-ray does not remove the risk. Diving stays off unless the patient has had definitive surgery.",
+            "Smoking clearly raises the risk of recurrence."
+          ],
+          "pearl": "No flying until resolved, no diving without surgery, and stop smoking.",
+          "ref": "MacDuff A et al. Thorax 2010;65(Suppl 2); BTS Guideline for Pleural Disease 2023."
+        },
+        {
+          "q": "A trauma patient in the resus bay is in severe distress, hypotensive, with distended neck veins and absent breath sounds on the right. What is the next step?",
+          "options": [
+            "Urgent chest X-ray to confirm the diagnosis",
+            "Immediate decompression of the right chest, followed by a chest drain",
+            "CT chest to look for other injuries",
+            "Fluid bolus and observe the response"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "This is tension pneumothorax: air enters the pleural space with each breath and cannot escape, pressure rises, the mediastinum shifts, venous return falls and obstructive shock follows. It is a clinical diagnosis. Decompress immediately, without waiting for imaging, then insert a chest drain. A bedside ultrasound is acceptable only if it does not delay treatment.",
+          "wrong": [
+            "Waiting for an X-ray in tension pneumothorax costs lives.",
+            null,
+            "An unstable patient must not go to the CT scanner.",
+            "Fluids may buy moments but do not relieve the obstruction."
+          ],
+          "pearl": "Tension pneumothorax is a clinical diagnosis. Decompress first, image later.",
+          "ref": "ATLS Advanced Trauma Life Support, 10th edition (2018)."
+        },
+        {
+          "q": "For needle decompression of a tension pneumothorax in an adult, the current ATLS (10th edition) recommendation is:",
+          "options": [
+            "2nd intercostal space in the mid-clavicular line, using a short cannula",
+            "4th or 5th intercostal space, just anterior to the mid-axillary line",
+            "6th intercostal space in the posterior axillary line",
+            "Through the base of the neck above the clavicle"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "The chest wall is thinner at the 4th–5th intercostal space just anterior to the mid-axillary line, so a cannula is more likely to reach the pleural space than at the 2nd space in the mid-clavicular line, where it often fails, especially in larger patients. Use a long cannula. In children, ATLS still uses the 2nd intercostal space in the mid-clavicular line. In ventilated patients, a finger (simple) thoracostomy at the same lateral site is quicker and more reliable. Always follow with a chest drain.",
+          "wrong": [
+            "The traditional site, but short cannulas often fail to reach the pleura there. ATLS now prefers the lateral site in adults.",
+            null,
+            "Too low and posterior: risk to the diaphragm, liver or spleen.",
+            "Not a decompression site, and dangerous to the vessels."
+          ],
+          "pearl": "Adults: 4th–5th ICS, just anterior to the mid-axillary line. Then a drain.",
+          "ref": "ATLS Advanced Trauma Life Support, 10th edition (2018)."
+        },
+        {
+          "case": "Case, part 1 of 5. A 64-year-old man with COPD (smokes 40 pack-years) comes to the emergency department with sudden breathlessness for 2 hours. RR 28, SpO₂ 85% on air, HR 112, BP 136/84. Chest X-ray: hyperinflated lungs with apical bullae, and a left pneumothorax with a 1.5 cm rim at the level of the hilum.",
+          "q": "How do you classify this pneumothorax?",
+          "options": [
+            "Primary spontaneous pneumothorax",
+            "Secondary spontaneous pneumothorax",
+            "Iatrogenic pneumothorax",
+            "Tension pneumothorax"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "A pneumothorax in a patient with known lung disease (here COPD with bullae), or over 50 with a significant smoking history, is secondary. Secondary pneumothoraces are more dangerous: the patient has little reserve, aspiration fails more often, and the death rate is higher. They are always admitted.",
+          "wrong": [
+            "Primary means no known lung disease. He has COPD.",
+            null,
+            "No procedure such as a line, biopsy or ventilation caused it.",
+            "He is breathless but his blood pressure is normal and there is no shift. Watch for it."
+          ],
+          "pearl": "Lung disease, or over 50 and a smoker = secondary = admit.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "case": "Case, part 2 of 5. Same patient: COPD, SpO₂ 85% on air, breathless with a left secondary pneumothorax. A blood gas is pending.",
+          "q": "What oxygen do you give?",
+          "options": [
+            "15 L/min by non-rebreather mask, aiming for 100%",
+            "Controlled oxygen aiming for SpO₂ 88–92%, with a blood gas to check for CO₂ retention",
+            "No oxygen, because it slows the resorption of air",
+            "Start non-invasive ventilation (BiPAP) straight away"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "High-flow oxygen speeds up the resorption of pleural air (it lowers nitrogen in the pleural capillaries, so air is absorbed several times faster). But in COPD with possible chronic CO₂ retention, uncontrolled oxygen can cause hypercapnic respiratory failure. Aim for 88–92% until the blood gas is back, then adjust. Oxygen does not replace a drain in a breathless secondary pneumothorax.",
+          "wrong": [
+            "Reasonable in primary pneumothorax, but risky in COPD with possible CO₂ retention.",
+            null,
+            "The opposite is true: oxygen speeds up resorption.",
+            "Positive pressure through an undrained pneumothorax can enlarge it or cause tension. Drain first."
+          ],
+          "pearl": "Oxygen helps air resorb, but in COPD give controlled oxygen at 88–92%. No NIV before the chest is drained.",
+          "ref": "BTS Guideline for oxygen use in adults (O'Driscoll BR et al. Thorax 2017); BTS Guideline for Pleural Disease 2023."
+        },
+        {
+          "case": "Case, part 3 of 5. The blood gas shows pH 7.33, PaCO₂ 52 mmHg. He is still breathless at rest on controlled oxygen.",
+          "q": "What is the definitive next step?",
+          "options": [
+            "Needle aspiration, then discharge if the X-ray improves",
+            "Admit and insert a small-bore chest drain in the safe triangle",
+            "Observe on oxygen alone; the pneumothorax is under 2 cm",
+            "A 32 F surgical drain with immediate suction at −20 cmH₂O"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "A breathless patient with a secondary pneumothorax needs a chest drain, whatever the size. A small-bore Seldinger drain (14 F or smaller) in the safe triangle is first line. Be careful with bullous lungs: if the X-ray cannot tell a large bulla from a pneumothorax, get a CT before inserting a drain, because a drain into a bulla causes a bronchopleural fistula.",
+          "wrong": [
+            "Aspiration fails more often in secondary pneumothorax, and these patients are never discharged straight from the emergency department.",
+            null,
+            "Size does not override symptoms in secondary pneumothorax. He is breathless and acidotic.",
+            "A large-bore drain is not needed for air alone, and immediate suction is not routine."
+          ],
+          "pearl": "Breathless secondary pneumothorax = small-bore drain. Unsure whether it is a bulla? CT first.",
+          "ref": "BTS Guideline for Pleural Disease. Thorax 2023;78(Suppl 3)."
+        },
+        {
+          "case": "Case, part 4 of 5. Day 4 on the ward. The drain is patent, swinging and still bubbling steadily. The lung has not fully re-expanded on the X-ray.",
+          "q": "What is the most appropriate next step?",
+          "options": [
+            "Clamp the drain to see whether the lung holds",
+            "Remove the drain and repeat the X-ray tomorrow",
+            "Discuss with the thoracic surgical and respiratory teams: surgery if fit; if not fit, options such as autologous blood patch or endobronchial valves",
+            "Increase the suction to −80 cmH₂O"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "A persistent air leak with a lung that is not re-expanding needs early specialist input. Surgery (VATS bullectomy or pleurodesis) is the definitive option for fit patients. For patients unfit for surgery, BTS 2023 suggests considering autologous blood pleurodesis or endobronchial therapies such as one-way valves. Evidence for suction is weak, and BTS found no clear benefit from it for persistent air leak.",
+          "wrong": [
+            "Clamping a bubbling drain can cause a tension pneumothorax.",
+            "The leak is ongoing, so the pneumothorax will recur.",
+            null,
+            "Very high suction is not supported and can worsen the leak."
+          ],
+          "pearl": "Persistent leak: involve thoracic surgeons early. If unfit: blood patch or valves.",
+          "ref": "BTS Guideline for Pleural Disease 2023 (persistent air leak)."
+        },
+        {
+          "case": "Case, part 5 of 5. Day 6. After chemical pleurodesis the drain was removed. He develops hypercapnic respiratory failure from an exacerbation and is intubated in the ICU. Twenty minutes later: peak airway pressure 48 cmH₂O, SpO₂ 78%, BP 70/40, and the left chest is silent.",
+          "q": "What do you do?",
+          "options": [
+            "Increase PEEP to recruit the lung",
+            "Get a portable chest X-ray to confirm",
+            "Disconnect the ventilator, bag with 100% oxygen, and decompress the left chest immediately (finger thoracostomy), then insert a chest drain",
+            "Deepen sedation and give a paralytic for ventilator dyssynchrony"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "Under positive pressure, a pneumothorax can turn into tension within minutes. Rising peak pressure, falling SpO₂ and BP and a silent side mean tension pneumothorax until proven otherwise. Take him off the ventilator, bag with 100% oxygen (stiff bagging confirms a patient problem), quickly exclude a displaced or blocked tube, and decompress. In a ventilated patient a finger thoracostomy is quick and reliable. Then insert a drain. The ventilator game that follows practises exactly this sequence.",
+          "wrong": [
+            "More PEEP raises the pressure in the chest further and worsens the shock.",
+            "Imaging delays treatment in a peri-arrest patient.",
+            null,
+            "Paralysing before excluding a mechanical cause can be fatal, and the drugs drop the BP further."
+          ],
+          "pearl": "Ventilated + high pressure + low BP + silent side = decompress now. Then go and play the game.",
+          "ref": "ATLS 10th edition (2018); BTS Guideline for Pleural Disease 2023."
+        }
+      ]
+    },
+    {
+      "id": "vent-alarm",
+      "kind": "game",
+      "title": "Ventilator alarm, bed 7",
+      "blurb": "Interactive case. The high-pressure alarm is going off. Work through DOPE while the monitor responds.",
+      "src": "games/vent-alarm.html",
+      "minutes": 8
+    }
+  ]
+}

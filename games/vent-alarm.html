@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventilator alarm, bed 7 · Pneumothorax</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F9,#08151F);--ink:light-dark(#0C1F2C,#E6F1F4);--soft:light-dark(#557080,#93AEB9);--card:light-dark(#FFFFFF,#0F2230);--line:light-dark(#DCE7EA,#1E3646);--red:#e8251a;--ok:light-dark(#12805C,#3FD39A);--teal:light-dark(#0B6F7A,#2FB3BD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);max-width:68ch;font-size:15px}
+.game{display:grid;gap:16px;margin-top:16px}
+@media(min-width:920px){.game{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"mon panel" "notes panel";align-items:start}.monwrap{grid-area:mon}.panel{grid-area:panel}.notes{grid-area:notes}}
+.mon{background:linear-gradient(#3a4146,#24292d);border-radius:20px;padding:10px;box-shadow:0 18px 30px -16px #0008,inset 0 1px 0 #ffffff22}
+.scr{background:#040807;border-radius:12px;padding:10px 12px;color:#e8f2ee;border:2px solid #111}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:12.5px;color:#9db3ad}
+.alarm{background:var(--red);color:#fff;font-weight:700;padding:3px 10px;border-radius:4px;font-size:12.5px;animation:fl 1s steps(2) infinite}
+.alarm.off{background:#1b3b2c;color:#7fe0ac;animation:none}
+@keyframes fl{50%{background:#5a0d08}}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+@media(min-width:520px){.body{grid-template-columns:minmax(0,1fr) 128px}}
+canvas{width:100%;height:190px;display:block}
+.nums{display:grid;gap:3px;align-content:start}
+.n{display:grid;line-height:1}
+.n small{font-size:12px;opacity:.8}
+.n b{font:700 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.n.bp b{font-size:20px}
+@media(min-width:520px){.n b{font-size:34px}.n.bp b{font-size:24px}}
+.n.warn b{animation:fl2 .8s steps(2) infinite}
+@keyframes fl2{50%{opacity:.35}}
+.mode{margin-top:8px;font-size:12.5px;color:#9db3ad;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mode b{color:#ffd84a}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.steps span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.clock{float:right;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt:active:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,transparent);border-left:4px solid var(--red)}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok)}
+.fb:empty{display:none}
+.go{margin-top:14px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;width:100%}
+.go.alt{background:transparent;color:var(--teal);border:1.5px solid var(--line);margin-top:10px}
+:root[data-theme=dark] .go:not(.alt){color:#04161D}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px}
+.big div{display:grid}
+.big b{font:800 30px/1 "Inter Tight",sans-serif}
+.big small{color:var(--soft);font-size:13px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ladder span{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.ladder span b{font:800 18px "Inter Tight",sans-serif;color:var(--teal)}
+.ladder i{color:var(--soft);font-style:normal}
+.keys{margin:10px 0 0;padding-left:20px}
+.keys li{margin:6px 0}
+.fine{font-size:12.5px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.alarm,.n.warn b{animation:none}}
+.dope{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.dope div{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dope b{display:block;font:800 24px/1 "Inter Tight",sans-serif;color:var(--teal)}
+.pt{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);font-size:14.5px;line-height:1.5}
+.pt p{margin:4px 0 0}.pt-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pt-new{padding-top:8px;margin-top:8px!important;border-top:1px dashed color-mix(in srgb,var(--teal) 35%,transparent)}
+.pt-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--teal);font-weight:600;font-size:13.5px}
+.topr{display:flex;align-items:center;gap:8px}.snd{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid #ffffff33;border-radius:6px;background:#ffffff10;color:#cfe3dc}.snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w{display:none}.snd.muted{color:#ff8a80}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Ventilator alarm, bed 7</h1>
+<p>The high-pressure alarm is sounding. Choose each next step in order. Every wrong move costs time, and the monitor shows what it does to the patient.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap game">
+<section class="monwrap">
+<div class="mon" aria-label="Patient monitor">
+<div class="scr">
+<div class="top"><span>Bed 7 · VC Vt 420 mL · PEEP 10 · FiO<sub>2</sub> <span id="fio">0.5</span></span><span class="topr"><button class="snd" id="snd" type="button" aria-label="Mute monitor sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="alarm" id="alarm">HIGH PRESSURE</span></span></div>
+<div class="body">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="nums">
+<div class="n" id="nHr" style="color:#3cf07a"><small>HR</small><b id="hr">124</b></div>
+<div class="n" id="nSp" style="color:#38d8ff"><small>SpO₂ %</small><b id="sp">85</b></div>
+<div class="n bp" id="nBp" style="color:#ff6b62"><small>NIBP</small><b id="bp">96/60</b></div>
+<div class="n" style="color:#ffd84a"><small>EtCO₂</small><b id="co">38</b></div>
+<div class="n" id="nPk" style="color:#f2f2f2"><small>P peak</small><b id="pk">48</b></div>
+</div>
+</div>
+<div class="mode"><span>Airway: <b id="mode">Ventilator</b></span><span>ECG II · Pleth · CO₂</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<div class="notes">
+<h3>Case notes</h3>
+<ol id="log"></ol>
+</div>
+</div>
+<p class="wrap fine">A teaching simulation with a made-up patient. It is not a substitute for local protocols or senior help.</p>
+</main>
+
+<script>
+{
+const STEPS=[
+{tag:"First move",q:"The alarm is sounding and SpO₂ is falling. What do you do first?",
+ opts:[
+ {t:"Disconnect from the ventilator and hand-ventilate with 100% oxygen",ok:1,fb:"Right. Bagging takes the ventilator out of the picture and lets you feel compliance. Easy bagging points to the machine or circuit; stiff bagging points to the tube or the patient."},
+ {t:"Turn FiO₂ up to 1.0 on the ventilator and watch",fb:"Fine as a stopgap, but it leaves the cause unexamined. Get hands on the bag so you can feel what is happening."},
+ {t:"Give a sedation and paralysis bolus for dyssynchrony",fb:"Paralysing before you exclude a mechanical cause can be fatal, and the drugs will drop the blood pressure further."},
+ {t:"Order a portable chest X-ray",fb:"It will take 20 minutes or more. This patient needs bedside troubleshooting now."}],
+ find:"Hand-ventilating with 100% O₂. The bag feels stiff. SpO₂ creeps up slightly.",
+ v:{sp:87,mode:"Bag, 100% O₂",fio:"1.0"}},
+{tag:"Displacement",q:"Bagging is stiff. What do you check next?",
+ opts:[
+ {t:"Tube depth at the teeth, and the capnography waveform",ok:1,fb:"Right. D for displacement: a tube that has slipped into the right main bronchus or out of the trachea is quick to confirm or exclude."},
+ {t:"Re-intubate straight away",fb:"Exchanging a tube that may be fine adds risk. Confirm displacement first."},
+ {t:"Deflate and re-inflate the cuff",fb:"A cuff problem causes a leak and low pressures, not a high-pressure alarm."},
+ {t:"Increase PEEP to 15",fb:"With high airway pressure and a falling BP, more PEEP may make things worse."}],
+ find:"Tube at 23 cm at the teeth, as charted. A square CO₂ trace with every breath. The tube is in the trachea.",
+ v:{}},
+{tag:"Obstruction",q:"The tube is in the right place. Next?",
+ opts:[
+ {t:"Pass a suction catheter down the tube",ok:1,fb:"Right. O for obstruction: a catheter that passes freely rules out a blocked, kinked or bitten tube."},
+ {t:"Nebulised salbutamol for bronchospasm",fb:"Bronchospasm is possible, but a blocked tube is quicker to check and deadlier to miss."},
+ {t:"Exchange the tube over a bougie",fb:"Only if the catheter will not pass. Changing a patent tube adds risk."},
+ {t:"Instil saline and keep bagging",fb:"Not routinely helpful. Check that the tube is patent first."}],
+ find:"The suction catheter passes freely beyond the tube tip. Scant thin secretions. No kinking or biting.",
+ v:{}},
+{tag:"Pneumothorax",q:"The tube is open and in place, but bagging is still stiff. Next?",
+ opts:[
+ {t:"Examine the chest: expansion, breath sounds, trachea, and lung ultrasound",ok:1,fb:"Right. P for pneumothorax. Remember the left subclavian line placed 40 minutes ago."},
+ {t:"Check the ventilator circuit and settings",fb:"Stiff bagging off the ventilator means the problem is on the patient side. Equipment comes later."},
+ {t:"Start noradrenaline for the falling BP",fb:"A vasopressor will not fix obstructive shock. Find the cause."},
+ {t:"Send an arterial blood gas",fb:"It will not change what you do in the next minute. Examine the patient."}],
+ find:"Left chest hyperexpanded and barely moving. No breath sounds on the left. Trachea shifted to the right. Ultrasound: no lung sliding on the left. BP now 78/46.",
+ v:{hr:138,sys:78,dia:46,sp:82,pk:52}},
+{tag:"Treat",q:"Tension pneumothorax on the left, with shock. What now?",
+ opts:[
+ {t:"Decompress the left chest now: finger thoracostomy or needle, 4th–5th intercostal space just anterior to the mid-axillary line",ok:1,fb:"Right. In a ventilated patient a finger thoracostomy is reliable and quick. Don't wait for imaging."},
+ {t:"Wait for a chest X-ray to confirm",fb:"Tension pneumothorax is a clinical diagnosis. Waiting for imaging in a peri-arrest patient costs lives."},
+ {t:"Needle decompression on the right",fb:"Wrong side. The trachea shifts away from the affected side, and the findings are on the left."},
+ {t:"Give a 1 L fluid bolus and observe",fb:"Fluid may buy minutes but will not relieve the tension."}],
+ find:"A hiss of air from the left chest. Bagging becomes easy. SpO₂ and BP recover.",
+ v:{hr:108,sys:106,dia:66,sp:94,pk:30,co:40}},
+{tag:"Afterwards",q:"The patient has stabilised. What next?",
+ opts:[
+ {t:"Insert a left chest drain, reconnect the ventilator, check plateau pressure, and get a chest X-ray",ok:1,fb:"Right. Decompression is temporary: under positive pressure the pneumothorax will re-tension without a drain."},
+ {t:"Reconnect the ventilator. Decompression is done",fb:"Positive-pressure ventilation will re-tension the chest without a drain."},
+ {t:"Raise the tidal volume to re-expand the lung",fb:"Larger volumes raise the risk of further barotrauma. Keep lung-protective settings."},
+ {t:"Remove the subclavian line",fb:"It probably caused this, but removing it now doesn't help and loses central access."}],
+ find:"Drain swinging and bubbling. Back on the ventilator: P peak 30, plateau 24. X-ray: lung re-expanded, tube and line in position.",
+ v:{hr:98,sys:112,dia:68,sp:96,pk:30,co:39,mode:"Ventilator",fio:"0.6",alarm:0}}];
+
+const KEY=4;
+const BASE={hr:124,sp:85,sys:96,dia:60,co:38,pk:48,mode:"Ventilator",fio:"0.5",alarm:1};
+const INTRO="62-year-old man, day 3 of ventilation for pneumonia. A left subclavian central line was placed 40 minutes ago. Now: high-pressure alarm, P peak up from 28 to 48.";
+const $=i=>document.getElementById(i);
+const inApp=window.parent!==window;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({step:0,orders:STEPS.map(s=>shuffle(s.opts.length)),tried:STEPS.map(()=>[]),solved:false,w:0,t:0,tKey:null,over:false,done:false,fb:null,reported:false});
+let S;
+
+const vit=()=>{const v={...BASE};for(let i=0;i<S.step+(S.solved?1:0)&&i<STEPS.length;i++)Object.assign(v,STEPS[i].v);
+ const k=S.tKey===null?1:.4;return{...v,sp:Math.round(v.sp-2.5*S.w*k),hr:Math.round(v.hr+5*S.w*k),sys:Math.round(v.sys-5*S.w*k),dia:Math.round(v.dia-3*S.w*k)}};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+// Monitor sound: a pulse beep on every beat (pitch falls as SpO₂ falls), medium alarm when a value is abnormal,
+// fast high-priority alarm when the patient is in danger, silence once things are put right.
+const Snd=(()=>{let ac=null,on=true,lvl=0,timer=null,sp=97,last=0,dead=false;
+ try{on=localStorage.getItem("iceq.sound")!=="0"}catch(e){}
+ const tone=(f,t,d,gn)=>{const o=ac.createOscillator(),a=ac.createGain();o.type="sine";o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(gn,t+.01);a.gain.setValueAtTime(gn,t+d-.02);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+d+.03)};
+ const ready=()=>ac&&on&&!document.hidden&&ac.state==="running";
+ function start(){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume()}catch(e){ac=null}}
+ function alarm(){timer=null;if(!lvl)return;
+  if(ready()){const t=ac.currentTime+.02;
+   if(lvl>=2)[0,.14,.28,.56,.7].forEach(x=>tone(988,t+x,.1,.09));else[0,.24,.48].forEach(x=>tone(698,t+x,.15,.06))}
+  timer=setTimeout(alarm,lvl>=2?2200:4500)}
+ function paint(){const b=document.getElementById("snd");if(!b)return;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"Mute monitor sound":"Turn monitor sound on")}
+ document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+ return{start,paint,
+  toggle(){on=!on;try{localStorage.setItem("iceq.sound",on?"1":"0")}catch(e){}if(on)start();else if(ac)ac.suspend();paint()},
+  beat(){if(dead||!ready())return;const t=ac.currentTime;if(t-last<.2)return;last=t;
+   const f=Math.max(330,Math.min(980,350+(sp-50)*12.6));tone(f,t+.01,.07,lvl?.05:.035)},
+  update(v,over){sp=v.sp;dead=!!over;
+   const n=over||v.sp<85||v.sys<80?2:(v.alarm||v.sp<90||v.sys<90||v.hr<50||v.hr>130)?1:0;
+   if(n!==lvl){lvl=n;clearTimeout(timer);timer=null;if(n)timer=setTimeout(alarm,60)}}}})();
+document.addEventListener("pointerdown",Snd.start,true);
+
+function renderMon(){const v=vit();
+ $("hr").textContent=v.hr;$("sp").textContent=v.sp;$("bp").textContent=v.sys+"/"+v.dia;$("co").textContent=v.co;$("pk").textContent=v.pk;
+ $("mode").textContent=v.mode;$("fio").textContent=v.fio;
+ $("alarm").textContent=S.over?"ARREST":v.alarm?"HIGH PRESSURE":"Alarms clear";$("alarm").classList.toggle("off",!v.alarm&&!S.over);
+ $("nSp").classList.toggle("warn",v.sp<90);$("nBp").classList.toggle("warn",v.sys<90);$("nPk").classList.toggle("warn",v.pk>40);
+ W.v=v;Snd.update(v,S.over);}
+
+function renderLog(){let h=`<li>${INTRO}</li>`;
+ STEPS.forEach((s,i)=>{if(i<S.step||(i===S.step&&S.solved))h+=`<li><b>${s.tag}:</b> ${s.find}</li>`});
+ $("log").innerHTML=h;}
+
+// The patient's details sit above every question, so nobody has to scroll to the notes first.
+function patientCard(){const prev=S.step>0?STEPS[S.step-1]:null;
+ return`<div class="pt"><span class="pt-h">The patient</span><p>${INTRO}</p>${prev?`<p class="pt-new"><b>Latest · ${prev.tag}:</b> ${prev.find}</p>`:""}${S.step>0?`<button class="pt-more" type="button" onclick="document.querySelector('.notes').scrollIntoView({behavior:'smooth'})">All case notes ↓</button>`:""}</div>`}
+function renderPanel(){const p=$("panel");
+ if(S.over||S.done)return debrief(p);
+ const s=STEPS[S.step],o=S.orders[S.step],tr=S.tried[S.step];
+ p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ ${patientCard()}<h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
+ p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+ if(S.solved)$("next").onclick=next;}
+
+function report(){if(S.reported||!inApp)return;S.reported=true;
+ const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ window.parent.postMessage({type:"iceq-result",firstTry:S.over?Math.min(first,S.step):first,total:STEPS.length,wrong:S.w,survived:!S.over},"*");}
+
+function debrief(p){const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ const grade=S.over?"Patient arrested":S.w===0?"Expert sequence":S.w<=3?"Safe, with detours":"Review the sequence";
+ p.innerHTML=`<h2>${grade}</h2>
+ <p>${S.over?"Oxygenation and blood pressure fell too far while the cause was missed. Try again and work through DOPE in order.":"The patient survived. Here's how your sequence went."}</p>
+ <div class="big"><div><b>${first}/${STEPS.length}</b><small>right first time</small></div><div><b>${S.w}</b><small>wrong moves</small></div><div><b>${S.tKey===null?"—":mmss(S.tKey)}</b><small>to decompression</small></div></div>
+ <div class="rows">${STEPS.map((s,i)=>`<div class="row"><span>${s.tag}</span><b style="color:${S.tried[i].length===1?"var(--ok)":S.tried[i].length?"var(--red)":"var(--soft)"}">${S.tried[i].length===0?"not reached":S.tried[i].length===1?"first try":S.tried[i].length+" tries"}</b></div>`).join("")}</div>
+ <h3>The DOPE check for a ventilated patient who deteriorates</h3>
+ <div class="dope"><div><b>D</b>Displacement: tube depth, CO₂ trace</div><div><b>O</b>Obstruction: pass a suction catheter</div><div><b>P</b>Pneumothorax: examine, ultrasound, decompress</div><div><b>E</b>Equipment: ventilator, circuit, O₂ supply</div></div>
+ <p>Start by taking the patient off the ventilator and bagging with 100% O₂. Stiff bagging points to the patient; easy bagging points to the equipment. Think of breath stacking (auto-PEEP) as well.</p>
+ <ul class="keys">
+ <li>Tension pneumothorax is a clinical diagnosis. Decompress first, image later.</li>
+ <li>Under positive pressure it develops fast: rising peak pressure, falling SpO₂ and BP, a silent side. Tracheal shift is a late sign.</li>
+ <li>Any decompression is followed by a chest drain.</li>
+ </ul>
+ <button class="go" id="again">Play again</button>${inApp?`<button class="go alt" id="exit">Back to set</button>`:""}`;
+ $("again").onclick=()=>{S=fresh();all();window.scrollTo({top:0,behavior:"smooth"})};
+ if(inApp)$("exit").onclick=()=>window.parent.postMessage({type:"iceq-close"},"*");
+ report();}
+
+function pick(j){const s=STEPS[S.step],x=s.opts[j];S.tried[S.step].push(j);
+ if(x.ok){S.solved=true;S.t+=30;S.fb={c:"good",t:x.fb};if(S.step===KEY)S.tKey=S.t}
+ else{S.w++;S.t+=45;S.fb={c:"bad",t:x.fb+" (+45 s)"};const v=vit();if(S.tKey===null&&(v.sp<=70||v.sys<=60))S.over=true}
+ all();
+ if(S.over)window.scrollTo({top:0,behavior:"smooth"});
+ else{const f=document.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
+function all(){renderMon();renderLog();renderPanel();}
+
+const cv=$("cv"),ctx=cv.getContext("2d"),W={v:BASE,x:0,ph:0,rp:0,last:null,py:null};
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;ctx.setTransform(r,0,0,r,0,0);ctx.fillStyle="#040807";ctx.fillRect(0,0,cv.clientWidth,cv.clientHeight);W.x=0;W.py=null}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const ecg=p=>.12*g(p,.12,.025)-.1*g(p,.22,.008)+1*g(p,.24,.01)-.25*g(p,.265,.01)+.25*g(p,.45,.05);
+const pleth=p=>{const q=(p+.7)%1;return g(q,.12,.06)+.35*g(q,.3,.05)};
+const capno=r=>r<.08?r/.08:r<.45?1:r<.5?(.5-r)/.05:0;
+function step(dt){const v=W.v,h=cv.clientHeight,w=cv.clientWidth,lane=h/3;
+ const p0=W.ph;W.ph=(W.ph+dt*v.hr/60)%1;if(!W.quiet&&(p0<.24?(W.ph>=.24||W.ph<p0):(W.ph<p0&&W.ph>=.24)))Snd.beat();const rr=v.mode.startsWith("Bag")?20:16;W.rp=(W.rp+dt*rr/60)%1;
+ const amp=Math.max(.25,(v.sp-60)/40),ys=[lane*.72-ecg(W.ph)*lane*.55,lane*1.85-pleth(W.ph)*lane*.6*amp,lane*2.85-capno(W.rp)*lane*.6*(v.co/45)];
+ const nx=W.x+dt*90;ctx.fillStyle="#040807";ctx.fillRect(nx,0,14,h);
+ if(W.py){["#3cf07a","#38d8ff","#ffd84a"].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(W.x,W.py[i]);ctx.lineTo(nx,ys[i]);ctx.stroke()})}
+ W.py=ys;W.x=nx;if(W.x>w){W.x=0;W.py=null}}
+function loop(t){if(W.last!==null){const dt=Math.min(.05,(t-W.last)/1000);step(dt)}W.last=t;requestAnimationFrame(loop)}
+function staticDraw(){size();W.quiet=1;for(let i=0;i<cv.clientWidth/90*60;i++)step(1/60);W.quiet=0}
+if(still.matches){new ResizeObserver(staticDraw).observe(cv)}else requestAnimationFrame(loop);
+if(still.matches){(function tick(){Snd.beat();setTimeout(tick,60000/Math.max(30,W.v.hr||60))})()}
+$("snd").onclick=Snd.toggle;Snd.paint();
+
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
+S=fresh();all();if(still.matches)staticDraw();
+}
+</script>
+</body>
+</html>

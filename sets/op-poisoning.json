@@ -1,0 +1,336 @@
+{
+  "id": "op-poisoning",
+  "short": "OP poisoning",
+  "number": "01",
+  "title": "Organophosphorus poisoning",
+  "subtitle": "From the resus bay to intermediate syndrome",
+  "tag": "Toxicology",
+  "minutes": 22,
+  "accent": "#0B6F7A",
+  "summary": "Pesticide poisoning is one of the commonest reasons for an ICU admission in rural India. Test the details first, then run the resuscitation yourself.",
+  "objectives": [
+    "Recognise the cholinergic toxidrome and what kills early",
+    "Give atropine fast, double it, and know when the patient is atropinised",
+    "Secure the airway safely and choose the right paralysing drug",
+    "Spot intermediate syndrome, atropine toxicity and delayed neuropathy"
+  ],
+  "modules": [
+    {
+      "id": "op-mcq",
+      "kind": "mcq",
+      "title": "Core MCQs",
+      "blurb": "15 questions: easy, medium and hard, mixed together. Each answer is explained in detail, option by option.",
+      "minutes": 14,
+      "questions": [
+        {
+          "q": "Organophosphorus compounds cause toxicity mainly by:",
+          "options": [
+            "Phosphorylating and inhibiting acetylcholinesterase, so acetylcholine accumulates at synapses",
+            "Blocking nicotinic receptors at the neuromuscular junction",
+            "Increasing the release of acetylcholine from nerve endings",
+            "Blocking muscarinic receptors in the heart and glands"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "The organophosphate's phosphate group binds the serine at the active site of acetylcholinesterase. The enzyme can no longer break down acetylcholine, so it builds up at every cholinergic synapse: muscarinic (glands, smooth muscle, heart), nicotinic (neuromuscular junction, autonomic ganglia) and central. Every clinical feature, and the logic of treatment, follows from this one step.",
+          "wrong": [
+            null,
+            "This describes a neuromuscular blocker such as rocuronium. Organophosphates over-stimulate nicotinic receptors first (fasciculations), and weakness follows only when the receptors are depolarised for too long.",
+            "Release of acetylcholine is normal. The problem is that it is not broken down after release.",
+            "This is what atropine does. It is the antidote, not the mechanism of the poison."
+          ],
+          "pearl": "Too much acetylcholine everywhere: muscarinic + nicotinic + central. Atropine blocks only the muscarinic part.",
+          "ref": "Eddleston M et al. Management of acute organophosphorus pesticide poisoning. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which finding is a nicotinic effect of organophosphorus poisoning?",
+          "options": [
+            "Miosis",
+            "Bronchorrhoea",
+            "Muscle fasciculations",
+            "Bradycardia"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "Nicotinic receptors sit at the neuromuscular junction and in the autonomic ganglia. Excess acetylcholine there causes fasciculations, cramps, then weakness and paralysis (including the breathing muscles). Ganglionic stimulation can also cause tachycardia, hypertension and mydriasis, which can hide the classic picture.",
+          "wrong": [
+            "Pinpoint pupils come from muscarinic receptors in the pupillary sphincter.",
+            "Bronchial secretions are a muscarinic effect on the bronchial glands. They are what atropine treats.",
+            null,
+            "Slow heart rate is a muscarinic (vagal) effect on the sinus node."
+          ],
+          "pearl": "Remember DUMBELS / SLUDGE for muscarinic effects, and fasciculations, weakness and tachycardia for nicotinic ones. A fast pulse does not rule out OP poisoning.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "A 60 kg patient has bilateral crackles and HR 48. What is the usual starting dose of atropine?",
+          "options": [
+            "0.6 mg IV, repeated every 30 minutes",
+            "1.8–3 mg IV bolus",
+            "10 mg IV bolus",
+            "2 mg IM"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Give 1.8–3 mg IV as a bolus. Five minutes later, check the five end points (chest, heart rate, blood pressure, axillae, pupils). If they are not met, double the dose, and keep doubling every 5 minutes. This regimen gets severe patients atropinised within about 30 minutes, even when they need tens of milligrams.",
+          "wrong": [
+            "Too small and too slow. The lungs keep filling with secretions between doses, and slow regimens were linked to more deaths.",
+            null,
+            "A fixed huge first dose is not needed. It causes atropine toxicity in patients who would respond to less. Titrate by doubling instead.",
+            "IM absorption is slow and unreliable in a shocked patient, and you cannot titrate it every 5 minutes. Use IV."
+          ],
+          "pearl": "1.8–3 mg IV, then double every 5 minutes until atropinised.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which is the most important end point of atropinisation?",
+          "options": [
+            "Fully dilated pupils",
+            "Heart rate above 120/min",
+            "A clear chest on auscultation",
+            "Absent bowel sounds"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "The five targets are: a clear chest, heart rate above 80, systolic BP above 80 mmHg, dry axillae, and pupils no longer pinpoint. The clear chest matters most, because bronchorrhoea is what kills. Once these are met, stop boluses and start an infusion.",
+          "wrong": [
+            "Pupils respond late and unreliably. Fully dilated pupils mean too much atropine.",
+            "A target above 80 is enough. Above 120 suggests toxicity, and tachycardia can also come from hypoxia or nicotinic effects.",
+            null,
+            "Absent bowel sounds (ileus) are a sign of atropine toxicity, not a target."
+          ],
+          "pearl": "Dry chest, HR > 80, SBP > 80, dry axillae, no pinpoint pupils. The chest comes first.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "After atropinisation with a total of 20 mg, the usual atropine infusion rate is:",
+          "options": [
+            "1–2% of the total loading dose per hour",
+            "10–20% of the total loading dose per hour",
+            "50% of the total loading dose per hour",
+            "The same total dose every hour"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Infuse 10–20% of the total dose that was needed to atropinise, per hour. Here that is 2–4 mg/h. The poison keeps binding for hours or days, so without an infusion secretions and bradycardia return. Review the patient every 15 minutes at first, then hourly, and titrate.",
+          "wrong": [
+            "0.2–0.4 mg/h is too little to keep the patient atropinised. Signs will usually return.",
+            null,
+            "10 mg/h would quickly cause atropine toxicity: delirium, fever, ileus and urinary retention.",
+            "20 mg/h is a massive overdose."
+          ],
+          "pearl": "Infusion = 10–20% of the loading dose per hour, titrated to signs.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which combination suggests atropine toxicity rather than under-treatment?",
+          "options": [
+            "Crackles, sweating and bradycardia",
+            "Confusion, fever, absent bowel sounds and urinary retention",
+            "Fasciculations and pinpoint pupils",
+            "Wheeze and frothy secretions"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Anticholinergic toxicity: agitated delirium, hyperthermia, absent bowel sounds and a full bladder. Stop the infusion. Restart it at about 70–80% of the previous rate once these signs settle (usually within 30–60 minutes). Do not mistake the agitation for under-treatment.",
+          "wrong": [
+            "These are ongoing muscarinic signs: under-treatment. Give more atropine.",
+            null,
+            "Ongoing cholinergic signs (nicotinic and muscarinic). Fasciculations do not respond to atropine at all.",
+            "Bronchospasm and bronchorrhoea are muscarinic. They need more atropine, not less."
+          ],
+          "pearl": "Hot, confused, silent abdomen, full bladder = too much atropine. Pause, then restart lower.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which drug should be avoided for rapid sequence intubation in organophosphorus poisoning?",
+          "options": [
+            "Rocuronium",
+            "Ketamine",
+            "Suxamethonium",
+            "Fentanyl"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "Suxamethonium is normally broken down within minutes by plasma cholinesterase (butyrylcholinesterase). Organophosphates inhibit that enzyme too, so paralysis can last for hours. The patient may also be left awake and paralysed once the induction agent wears off. Mivacurium is affected in the same way.",
+          "wrong": [
+            "Rocuronium is the preferred relaxant. Larger doses may be needed because of the excess acetylcholine at the junction.",
+            "Ketamine is a reasonable induction agent, especially when the blood pressure is low.",
+            null,
+            "Fentanyl is fine. Use smaller doses if the patient is hypotensive."
+          ],
+          "pearl": "No suxamethonium, no mivacurium. Use rocuronium.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Intermediate syndrome typically:",
+          "options": [
+            "Starts within the first hour and responds to atropine",
+            "Starts 24–96 hours after poisoning, with neck-flexor, proximal limb, cranial nerve and respiratory weakness",
+            "Starts 2–3 weeks later as a distal sensory neuropathy",
+            "Is caused by atropine toxicity"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Intermediate syndrome is a failure at the neuromuscular junction (from prolonged nicotinic stimulation) that appears after the cholinergic crisis has settled, usually 1–4 days in. Typical signs: cannot lift the head off the pillow, weak shoulders and hips, ptosis, cranial nerve palsies, and a falling single-breath count or vital capacity. It does not respond to atropine or oximes. Treatment is supportive ventilation; recovery takes days to a few weeks.",
+          "wrong": [
+            "That describes the acute cholinergic crisis, which does respond to atropine.",
+            null,
+            "That describes delayed neuropathy (OPIDN), which is distal and mainly motor, not sensory.",
+            "Atropine toxicity causes delirium, fever and ileus, not proximal weakness."
+          ],
+          "pearl": "Day 1–4: neck flexion weakness + falling single-breath count = intubate early. Atropine will not help.",
+          "ref": "Senanayake N, Karalliedde L. N Engl J Med 1987;316:761–3."
+        },
+        {
+          "q": "Organophosphate-induced delayed polyneuropathy (OPIDN):",
+          "options": [
+            "Appears within 24 hours of ingestion",
+            "Responds to pralidoxime",
+            "Appears 1–3 weeks later as a distal, mainly motor neuropathy, linked to inhibition of neuropathy target esterase",
+            "Is a purely sensory neuropathy that resolves within days"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "OPIDN is a distal axonopathy caused by inhibition and ageing of neuropathy target esterase (NTE) in nerves. Cramps and tingling are followed by weakness of the feet and hands (foot drop, wrist drop) 1–3 weeks after exposure. It can progress to spasticity from spinal cord involvement. Recovery is slow and often incomplete. There is no specific treatment, so warn the patient and family at discharge.",
+          "wrong": [
+            "Too early. Weakness within 24 hours is the cholinergic crisis.",
+            "Oximes have no effect on NTE or on established neuropathy.",
+            null,
+            "It is mainly motor, and it lasts months or is permanent."
+          ],
+          "pearl": "Weeks later, feet and hands, motor > sensory, slow recovery. Tell the family before discharge.",
+          "ref": "Lotti M, Moretto A. Toxicol Rev 2005;24:37–49."
+        },
+        {
+          "q": "Which statement about pralidoxime (an oxime) is correct?",
+          "options": [
+            "It dries secretions and should be given before atropine",
+            "It reactivates acetylcholinesterase only before the enzyme 'ages', and trials have not shown a clear survival benefit",
+            "It is the only antidote needed in severe poisoning",
+            "It works equally well on carbamates and organophosphates at any time"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Oximes pull the phosphate group off acetylcholinesterase, but only before 'ageing' makes the bond permanent. They also work poorly with some compounds and at high poison loads. A large randomised trial in Sri Lanka found no clear survival benefit, and meta-analyses are inconclusive. WHO-style regimens still use them in some units, so follow your local protocol. They never replace atropine.",
+          "wrong": [
+            "Pralidoxime has no anti-muscarinic action and does not dry the chest. Atropine always comes first.",
+            null,
+            "Atropine is the essential antidote. Oximes are, at most, an add-on.",
+            "Carbamate-enzyme binding is reversible and short-lived, so oximes add little there. For organophosphates, timing matters because of ageing."
+          ],
+          "pearl": "Atropine saves lives. Oximes are optional, time-limited and unproven.",
+          "ref": "Eddleston M et al. PLoS Med 2009;6:e1000104 (pralidoxime RCT)."
+        },
+        {
+          "q": "What is the most common cause of early death in organophosphorus poisoning?",
+          "options": [
+            "Ventricular arrhythmia",
+            "Respiratory failure",
+            "Acute liver failure",
+            "Acute kidney injury"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "Early deaths are mostly respiratory, from three causes acting together: the airways flood with secretions and go into spasm (muscarinic), the breathing muscles weaken (nicotinic), and central respiratory drive fails (central). Aspiration from vomiting and a low GCS adds to it. This is why airway care, oxygen and fast atropine come first.",
+          "wrong": [
+            "Arrhythmias (including QT prolongation and torsades) do occur, but they are a less common cause of death.",
+            null,
+            "Not a typical feature of organophosphorus poisoning.",
+            "Can occur with shock or rhabdomyolysis, but it is not an early killer."
+          ],
+          "pearl": "OP poisoning kills through the lungs: wet airway, weak muscles, no drive.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Glycopyrrolate is sometimes used instead of atropine. What is its main limitation?",
+          "options": [
+            "It does not dry bronchial secretions",
+            "It does not cross the blood–brain barrier, so it cannot treat central effects",
+            "It causes more tachycardia than atropine",
+            "It cannot be given intravenously"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Glycopyrrolate is a quaternary ammonium compound. It stays outside the brain, so it controls peripheral muscarinic effects (secretions, bronchospasm, bradycardia) but not central ones such as agitation, seizures, coma or loss of respiratory drive. Some units combine it with atropine, or use it when atropine causes central toxicity.",
+          "wrong": [
+            "It is a good antisecretory drug. Drying secretions is its strength.",
+            null,
+            "It tends to cause less tachycardia than atropine.",
+            "It is given intravenously."
+          ],
+          "pearl": "Glycopyrrolate dries the periphery but not the brain. Atropine remains first line.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which organophosphates 'age' acetylcholinesterase fastest, leaving the shortest window for oximes?",
+          "options": [
+            "Diethyl compounds such as chlorpyrifos",
+            "Dimethyl compounds such as dimethoate",
+            "All organophosphates age at the same rate",
+            "Carbamates such as carbaryl"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Ageing is the loss of an alkyl group from the phosphorylated enzyme, after which no oxime can reactivate it. Enzyme inhibited by dimethyl compounds ages with a half-life of about 3–4 hours; enzyme inhibited by diethyl compounds, about 33 hours. So oximes, if used, must be given early in dimethyl poisoning. Dimethoate poisoning is also known for hypotension and a high death rate.",
+          "wrong": [
+            "Diethyl compounds age slowly (half-life about 33 hours), so the oxime window is longer.",
+            null,
+            "Ageing rates differ widely between compounds.",
+            "Carbamates bind reversibly and do not age at all."
+          ],
+          "pearl": "Dimethyl ages in hours; diethyl in days; carbamates never.",
+          "ref": "Eyer P. The role of oximes in the management of organophosphorus pesticide poisoning. Toxicol Rev 2003;22:165–90."
+        },
+        {
+          "q": "After poisoning with fenthion, a patient is well on day 2 but develops recurrent cholinergic signs and respiratory failure on day 4. The most likely reason is:",
+          "options": [
+            "A new ingestion",
+            "Redistribution of the fat-soluble poison from fat stores back into the blood",
+            "Atropine toxicity",
+            "Delayed polyneuropathy"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Fenthion and other highly lipophilic organophosphates are stored in body fat and released slowly over days, so the cholinergic features can return after the patient seemed to recover. These compounds may also need metabolic activation, which delays their peak effect. Watch such patients longer, wean atropine slowly, and be ready to restart it.",
+          "wrong": [
+            "Always worth asking about in hospital, but fat redistribution is the classic explanation with fenthion.",
+            null,
+            "Atropine toxicity causes delirium, fever and ileus, not cholinergic signs.",
+            "OPIDN starts later (1–3 weeks) and is a distal motor neuropathy, not a cholinergic crisis."
+          ],
+          "pearl": "Fat-soluble OPs (fenthion) relapse. Observe longer, wean slowly.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        },
+        {
+          "q": "Which test best reflects inhibition of acetylcholinesterase at the synapse?",
+          "options": [
+            "Plasma (butyryl)cholinesterase",
+            "Red blood cell acetylcholinesterase",
+            "Serum creatine kinase",
+            "Serum amylase"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Red cell acetylcholinesterase is the same enzyme as at nerve synapses, so its activity tracks synaptic inhibition and severity more closely. Plasma (butyryl)cholinesterase is a sensitive marker that exposure has happened, but its level correlates poorly with severity, varies between people, and falls in liver disease, pregnancy and malnutrition. Neither test should delay treatment: the diagnosis is clinical.",
+          "wrong": [
+            "Good for confirming exposure, poor for judging severity.",
+            null,
+            "May rise from fasciculations or rhabdomyolysis, but it says nothing about enzyme inhibition.",
+            "Can rise (OP-related pancreatitis), but it does not measure enzyme inhibition."
+          ],
+          "pearl": "Red cell AChE = severity; plasma ChE = exposure. Treat the patient, not the level.",
+          "ref": "Eddleston M et al. Lancet 2008;371:597–607."
+        }
+      ]
+    },
+    {
+      "id": "op-resus",
+      "kind": "game",
+      "title": "Resus Bay 2",
+      "blurb": "Interactive case. Pick each next step while a live monitor responds.",
+      "src": "games/op-resus.html",
+      "minutes": 8
+    }
+  ]
+}

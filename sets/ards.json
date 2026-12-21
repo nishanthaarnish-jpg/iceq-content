@@ -1,0 +1,477 @@
+{
+  "id": "ards",
+  "short": "ARDS",
+  "number": "03",
+  "title": "ARDS",
+  "subtitle": "From the face mask to ECMO",
+  "tag": "Respiratory failure",
+  "minutes": 40,
+  "accent": "#2B6CB0",
+  "summary": "One patient with severe pneumonia, from a face mask in the emergency department to ECMO. The MCQs cover the definition, lung-protective ventilation, rescue therapies, liberation, waveforms and recent trials. The case then takes you through every decision at the bedside.",
+  "objectives": [
+    "Apply the 2023 global ARDS definition, including non-intubated ARDS",
+    "Set and monitor lung-protective ventilation: tidal volume by predicted weight, plateau and driving pressure",
+    "Know when HFNC or NIV is failing and why to intubate early",
+    "Prone well: who, when, for how long, and what to watch",
+    "Recognise barotrauma, and know when and how to use VV-ECMO"
+  ],
+  "modules": [
+    {
+      "id": "ards-mcq",
+      "kind": "mcq",
+      "title": "Core MCQs",
+      "blurb": "20 single-best-answer questions with five options: definition and mechanics, rescue therapies, steroids, liberation, waveforms and five landmark trials from 2023 to 2025.",
+      "minutes": 25,
+      "questions": [
+        {
+          "q": "A 58-year-old man with pneumococcal pneumonia is on high-flow nasal oxygen at 50 L/min, FiO₂ 0.6, with SpO₂ 93%. No arterial gas is available. A trained operator finds bilateral B-lines and consolidations on lung ultrasound. Echo shows normal LV function. Under the 2023 global definition of ARDS, which statement is correct?",
+          "options": [
+            "ARDS cannot be diagnosed until he is intubated with PEEP of at least 5 cmH₂O",
+            "He meets criteria for non-intubated ARDS",
+            "He has moderate ARDS, because his SpO₂/FiO₂ is between 148 and 235",
+            "ARDS cannot be diagnosed without a chest radiograph or CT",
+            "An arterial PaO₂/FiO₂ ratio is required before ARDS can be diagnosed"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "His SpO₂/FiO₂ is 93/0.6 = 155, below the cut-off of 315 (valid because SpO₂ is 97% or less), and he is on HFNO of at least 30 L/min. The 2023 global definition added a category of non-intubated ARDS. It accepts SpO₂/FiO₂ in place of an arterial gas, and lung ultrasound by a trained operator in place of a radiograph or CT, so ARDS can be diagnosed where blood gases and imaging are limited. The other criteria still apply: an acute onset within a week, a risk factor, and oedema not fully explained by heart failure or fluid overload.",
+          "wrong": [
+            "This was the Berlin definition. The 2023 definition recognises ARDS on HFNO (30 L/min or more) or NIV/CPAP (PEEP 5 or more).",
+            null,
+            "Mild, moderate and severe grades apply only to intubated ARDS.",
+            "Ultrasound by a trained operator is accepted for the bilateral opacities.",
+            "SpO₂/FiO₂ of 315 or less is accepted when SpO₂ is 97% or less."
+          ],
+          "pearl": "2023 definition: ARDS can be diagnosed on HFNO with SpO₂/FiO₂ ≤ 315 and an ultrasound. Severity grades are for intubated patients only.",
+          "ref": "Matthay MA et al. A new global definition of ARDS. Am J Respir Crit Care Med 2024;209:37–47."
+        },
+        {
+          "q": "A 160 cm woman weighing 95 kg is intubated for ARDS. What initial tidal volume best matches a 6 mL/kg lung-protective strategy?",
+          "options": [
+            "290 mL",
+            "315 mL",
+            "420 mL",
+            "570 mL",
+            "665 mL"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "Lung size depends on height and sex, not on weight. Female predicted body weight (PBW) = 45.5 + 0.91 × (height in cm − 152.4) = 45.5 + 0.91 × 7.6 = 52.4 kg. Six mL/kg × 52.4 kg ≈ 315 mL. (For men, start from 50 instead of 45.5.) Using actual weight in an obese patient almost doubles the tidal volume and over-stretches the lung.",
+          "wrong": [
+            "About 5.5 mL/kg. You may go down to 4 mL/kg if the plateau stays high, but it is not the starting volume.",
+            null,
+            "8 mL/kg PBW: the old 'traditional' volume.",
+            "6 mL/kg of actual body weight: the commonest error.",
+            "7 mL/kg of actual body weight: even more harmful."
+          ],
+          "pearl": "Tidal volume follows height, not weight. Women: PBW = 45.5 + 0.91 × (cm − 152.4); men: 50 + 0.91 × (cm − 152.4).",
+          "ref": "ARDS Network. N Engl J Med 2000;342:1301–8."
+        },
+        {
+          "q": "A patient with ARDS is on volume control with constant flow: tidal volume 400 mL, PEEP 12 cmH₂O, peak pressure 36 cmH₂O and plateau pressure 30 cmH₂O. Which statement is most accurate?",
+          "options": [
+            "Driving pressure is 24 cmH₂O",
+            "Driving pressure is 18 cmH₂O and static compliance is about 22 mL/cmH₂O",
+            "Static compliance is about 11 mL/cmH₂O",
+            "A plateau of 30 cmH₂O is within target, so no change is needed",
+            "The peak to plateau gap of 6 cmH₂O shows severe airway obstruction"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "Driving pressure = plateau − PEEP = 30 − 12 = 18 cmH₂O. Static compliance = tidal volume ÷ driving pressure = 400 ÷ 18 ≈ 22 mL/cmH₂O. Driving pressure reflects the strain on the 'baby lung' that is still open. Above about 15 cmH₂O it is linked to higher mortality, even when the plateau is 30 or less, so it is reasonable to lower the tidal volume here.",
+          "wrong": [
+            "This uses peak pressure (36 − 12). Peak includes airway resistance, so it is not used for driving pressure.",
+            null,
+            "This divides by the full plateau (400 ÷ 36 or so). Compliance uses the change in pressure above PEEP.",
+            "Plateau is at the limit, and driving pressure of 18 is above the safer range of 15 or less.",
+            "A gap of 6 cmH₂O is a normal resistive pressure for an endotracheal tube at usual flows."
+          ],
+          "pearl": "Driving pressure = plateau − PEEP. Aim for plateau ≤ 30 and driving pressure ≤ 15.",
+          "ref": "Amato MBP et al. Driving pressure and survival in ARDS. N Engl J Med 2015;372:747–55."
+        },
+        {
+          "q": "A ventilated patient on volume control suddenly develops a high-pressure alarm. Peak pressure has risen from 24 to 42 cmH₂O, while plateau pressure has gone only from 20 to 21 cmH₂O. What is the most likely cause?",
+          "options": [
+            "Tension pneumothorax",
+            "Right main bronchus intubation",
+            "Secretions blocking the endotracheal tube",
+            "Worsening pulmonary oedema",
+            "Abdominal compartment syndrome"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "Peak pressure = resistive pressure + plateau. If peak rises but plateau does not, the extra pressure is resistive: something is narrowing the airway or the tube (secretions, kinking, biting, bronchospasm). Pass a suction catheter, check the tube and listen for wheeze. Problems of the lung, pleura or chest wall lower compliance, so they raise both peak and plateau.",
+          "wrong": [
+            "Lowers compliance, so peak and plateau both rise.",
+            "Ventilating one lung lowers compliance, so plateau rises too.",
+            null,
+            "Stiffer lungs: both pressures rise.",
+            "A stiff chest wall and abdomen raise plateau as well."
+          ],
+          "pearl": "Peak up, plateau same = airway or tube (resistance). Both up = lung, pleura or chest wall (compliance).",
+          "ref": "Hess DR. Respiratory mechanics in mechanically ventilated patients. Respir Care 2014;59:1773–94."
+        },
+        {
+          "q": "A 24-year-old with severe asthma is intubated and ventilated at rate 24, tidal volume 500 mL, set PEEP 5 cmH₂O. Ten minutes later BP is 70/40 mmHg. An end-expiratory hold shows total PEEP of 18 cmH₂O. Breath sounds are equal on both sides. What is the best immediate step?",
+          "options": [
+            "Give a 1 L crystalloid bolus",
+            "Raise set PEEP to 15 cmH₂O",
+            "Disconnect from the ventilator briefly to allow full exhalation, then reduce the rate",
+            "Perform needle decompression on both sides",
+            "Start noradrenaline and keep the current settings"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "Total PEEP 18 − set PEEP 5 = intrinsic PEEP of 13 cmH₂O. The narrowed airways cannot empty before the next breath, so air is trapped (dynamic hyperinflation). Pressure in the chest rises and venous return falls. Disconnecting for 20–30 seconds lets the lungs empty, and the BP should recover within seconds. Then reduce the rate and tidal volume and lengthen expiratory time, accepting a high PaCO₂ (permissive hypercapnia). Equal breath sounds and a quick response point away from pneumothorax.",
+          "wrong": [
+            "Fluid may help a little, but it does not remove the cause.",
+            "Raising set PEEP is not the fix here. Lowering rate and minute ventilation is.",
+            null,
+            "Equal breath sounds and a reversible cause make bilateral pneumothorax unlikely. Needles would cause harm.",
+            "Keeping the same settings keeps trapping air. Vasopressors only mask the problem."
+          ],
+          "pearl": "Asthma + ventilator + low BP: disconnect, let the air out, then slow the rate.",
+          "ref": "Leatherman J. Mechanical ventilation for severe asthma. Chest 2015;147:1671–80."
+        },
+        {
+          "q": "A 45-year-old with ARDS has PaO₂/FiO₂ 110 on FiO₂ 0.7, PEEP 12 cmH₂O and tidal volume 6 mL/kg, 18 hours after intubation. The team plans prone positioning as in PROSEVA. Which statement about that trial is correct?",
+          "options": [
+            "Prone sessions lasted at least 16 consecutive hours a day",
+            "The survival benefit was explained by better oxygenation in the prone group",
+            "Proning was started only after 72 hours of failed supine ventilation",
+            "Patients were eligible with a PaO₂/FiO₂ below 200",
+            "Proning was stopped as soon as PaO₂/FiO₂ exceeded 150 while prone"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "PROSEVA enrolled patients with PaO₂/FiO₂ below 150 on FiO₂ 0.6 or more and PEEP 5 or more, after 12–24 hours of stabilisation. Sessions lasted at least 16 hours a day. 28-day mortality fell from 32.8% to 16.0%. Proning continued until PaO₂/FiO₂ stayed at 150 or more with PEEP 10 or less and FiO₂ 0.6 or less, measured 4 hours after turning supine. Proning makes ventilation more even and reduces over-stretch, so the benefit is thought to come from less ventilator-induced lung injury rather than better oxygenation.",
+          "wrong": [
+            null,
+            "Oxygenation response did not predict survival. Benefit is thought to come from less lung injury.",
+            "Proning was early, within 36 hours of intubation (after 12–24 hours of stabilisation).",
+            "The threshold was below 150, not 200.",
+            "The stop rule was measured 4 hours after turning supine, not while prone."
+          ],
+          "pearl": "Prone early (P/F < 150), long (≥ 16 h), and keep going until P/F ≥ 150 four hours after turning supine.",
+          "ref": "Guérin C et al. Prone positioning in severe ARDS (PROSEVA). N Engl J Med 2013;368:2159–68."
+        },
+        {
+          "q": "Regarding neuromuscular blockade in ARDS, which statement is most accurate?",
+          "options": [
+            "ROSE showed lower 90-day mortality with 48 hours of cisatracurium",
+            "In ROSE, the control group received lighter sedation, and 90-day mortality was no different",
+            "ACURASYS used a rocuronium infusion for 48 hours",
+            "The ATS 2024 guideline strongly recommends paralysis in all moderate ARDS",
+            "Paralysis should continue until PaO₂/FiO₂ is above 200"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "ROSE enrolled 1,006 patients with PaO₂/FiO₂ below 150 on PEEP 8 or more. 90-day mortality was 42.5% with cisatracurium vs 42.8% without. Unlike ACURASYS, where the control arm was deeply sedated, ROSE's control arm used light sedation, which may explain the different results. ATS 2024 gives only a conditional suggestion for paralysis in early (under 48 hours) severe ARDS (PaO₂/FiO₂ 100 or less), limited to 48 hours where possible.",
+          "wrong": [
+            "ROSE found no mortality difference.",
+            null,
+            "ACURASYS used cisatracurium.",
+            "The recommendation is conditional, and only for early severe ARDS.",
+            "There is no such target. Paralysis is time-limited, usually to 48 hours."
+          ],
+          "pearl": "Paralysis: maybe in early severe ARDS, for up to 48 h. Not for everyone.",
+          "ref": "Moss M et al. (ROSE). N Engl J Med 2019;380:1997–2008; Qadir N et al. ATS ARDS guideline. Am J Respir Crit Care Med 2024;209:24–36."
+        },
+        {
+          "q": "In a patient with moderate ARDS, a colleague proposes a staircase recruitment manoeuvre up to PEEP 45 cmH₂O, followed by decremental PEEP titration. What is the best response?",
+          "options": [
+            "Go ahead, because the ART trial showed a mortality benefit",
+            "Go ahead only if driving pressure is above 15 cmH₂O",
+            "Avoid it: this approach increased mortality in ART, and ATS 2024 strongly recommends against prolonged recruitment manoeuvres",
+            "Use a sustained inflation of 40 cmH₂O for 2 minutes instead",
+            "Reserve it for patients already on VV-ECMO"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "In ART (1,010 patients), recruitment with PEEP titration raised 28-day mortality from 49.3% to 55.3%, with more barotrauma and haemodynamic compromise. ATS 2024 makes a strong recommendation against prolonged recruitment manoeuvres, defined as PEEP of 35 cmH₂O or more for over 60 seconds. Brief recruitment manoeuvres remain a conditional, case-by-case choice.",
+          "wrong": [
+            "ART showed harm, not benefit.",
+            "No trial supports this as a trigger for high-pressure recruitment.",
+            null,
+            "This is itself a prolonged recruitment manoeuvre.",
+            "On ECMO the aim is lung rest, not high-pressure recruitment."
+          ],
+          "pearl": "No staircase or sustained high-pressure recruitment: ART showed more deaths.",
+          "ref": "Cavalcanti AB et al. (ART). JAMA 2017;318:1335–45; Qadir N et al. Am J Respir Crit Care Med 2024;209:24–36."
+        },
+        {
+          "q": "Which statement about high-frequency oscillatory ventilation (HFOV) in adult ARDS is correct?",
+          "options": [
+            "OSCAR showed lower 30-day mortality with HFOV",
+            "OSCILLATE was stopped early because in-hospital mortality was higher with HFOV",
+            "HFOV is recommended as first-line ventilation in severe ARDS",
+            "HFOV lowers the need for sedation and paralysis",
+            "HFOV is preferred to prone positioning when PaO₂/FiO₂ is below 100"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "OSCILLATE (548 patients) was stopped early with in-hospital mortality of 47% on HFOV vs 35% on conventional ventilation. OSCAR (795 patients) found no difference in 30-day mortality (41.7% vs 41.1%). HFOV needs more sedation and paralysis and high mean airway pressures, which can impair the right ventricle. It is not recommended for routine use in adults.",
+          "wrong": [
+            "OSCAR found no difference.",
+            null,
+            "Guidelines recommend against routine HFOV.",
+            "It needs more sedation and paralysis.",
+            "Prone positioning has the survival evidence; HFOV does not."
+          ],
+          "pearl": "HFOV in adult ARDS: no benefit, possible harm.",
+          "ref": "Ferguson ND et al. (OSCILLATE). N Engl J Med 2013;368:795–805; Young D et al. (OSCAR). N Engl J Med 2013;368:806–13."
+        },
+        {
+          "q": "Five patients with severe ARDS are on FiO₂ 0.8 or more, tidal volume 6 mL/kg and PEEP 10 cmH₂O or more. Which one meets the EOLIA trial entry criteria for VV-ECMO?",
+          "options": [
+            "PaO₂/FiO₂ 70 for 3 hours",
+            "PaO₂/FiO₂ 45 for 4 hours",
+            "pH 7.30 with PaCO₂ 70 mmHg for 8 hours",
+            "PaO₂/FiO₂ 90 for 12 hours",
+            "pH 7.22 with PaCO₂ 55 mmHg for 7 hours"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "EOLIA entry needed one of: PaO₂/FiO₂ below 50 for over 3 hours; below 80 for over 6 hours; or pH below 7.25 with PaCO₂ 60 mmHg or more for over 6 hours (with the rate raised to 35 and plateau kept at 32 or less). 60-day mortality was 35% with ECMO vs 46% (P = 0.09). 28% of the control group crossed over to ECMO, and a later Bayesian re-analysis suggested a high probability of benefit.",
+          "wrong": [
+            "Below 80, but not yet for 6 hours.",
+            null,
+            "pH 7.30 is not below 7.25.",
+            "PaO₂/FiO₂ 90 is above all the oxygenation cut-offs.",
+            "pH is low, but PaCO₂ is below 60."
+          ],
+          "pearl": "EOLIA: P/F < 50 for 3 h, or < 80 for 6 h, or pH < 7.25 with PaCO₂ ≥ 60 for 6 h.",
+          "ref": "Combes A et al. (EOLIA). N Engl J Med 2018;378:1965–75."
+        },
+        {
+          "q": "A 50-year-old with bacterial pneumonia has moderate ARDS that persists after 24 hours of lung-protective ventilation: PaO₂/FiO₂ 150 on PEEP 10 cmH₂O and FiO₂ 0.6. Which corticosteroid regimen reduced 60-day mortality in a randomised trial in this population?",
+          "options": [
+            "Hydrocortisone 50 mg 6-hourly with fludrocortisone 50 µg daily for 7 days",
+            "Methylprednisolone 2 mg/kg/day started on day 14 of ARDS",
+            "Dexamethasone 6 mg daily for 10 days",
+            "Dexamethasone 20 mg daily for 5 days, then 10 mg daily for 5 days",
+            "No regimen, because steroids are recommended against in ARDS"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "DEXA-ARDS (277 patients with moderate to severe ARDS) cut 60-day mortality from 36% to 21% and increased ventilator-free days. ATS 2024 now makes a conditional recommendation for corticosteroids in ARDS. Watch glucose and infection, and avoid starting late.",
+          "wrong": [
+            "This is the septic shock regimen from APROCCHSS.",
+            "Starting 14 days or more after onset was linked to harm in the ARDSNet LaSRS trial.",
+            "This is the COVID-19 regimen from RECOVERY.",
+            null,
+            "ATS 2024 now suggests corticosteroids (conditional)."
+          ],
+          "pearl": "DEXA-ARDS: dexamethasone 20 mg × 5 days, then 10 mg × 5 days, started early.",
+          "ref": "Villar J et al. (DEXA-ARDS). Lancet Respir Med 2020;8:267–76; Qadir N et al. Am J Respir Crit Care Med 2024;209:24–36."
+        },
+        {
+          "q": "A patient ventilated for 4 days for pneumonia now meets readiness criteria for weaning. Which spontaneous breathing trial led to a higher rate of successful extubation in a large multicentre randomised trial?",
+          "options": [
+            "T-piece for 2 hours",
+            "T-piece for 30 minutes",
+            "CPAP 5 cmH₂O for 2 hours",
+            "Pressure support 15 cmH₂O with PEEP 5 cmH₂O for 2 hours",
+            "Pressure support 8 cmH₂O with zero PEEP for 30 minutes"
+          ],
+          "answer": 4,
+          "level": "medium",
+          "explain": "In 1,153 patients, a 30-minute pressure-support trial (8 cmH₂O, zero PEEP) gave more successful extubations than a 2-hour T-piece trial (82.3% vs 74.0%), with no rise in reintubation. A shorter, less demanding trial avoids failing patients who would have done well after extubation.",
+          "wrong": [
+            "This was the comparison arm, with fewer successful extubations.",
+            "Not the strategy tested in this trial.",
+            "Not the strategy tested in this trial.",
+            "Too much support: this is not a meaningful test of breathing on one's own.",
+            null
+          ],
+          "pearl": "SBT: 30 minutes of low pressure support (8, PEEP 0) is enough for most.",
+          "ref": "Subirà C et al. JAMA 2019;321:2175–82."
+        },
+        {
+          "q": "A 72-year-old with COPD, ventilated for 5 days for an exacerbation with pneumonia, passes a spontaneous breathing trial. PaCO₂ at the end of the trial is 52 mmHg. What is the best post-extubation strategy?",
+          "options": [
+            "Prophylactic NIV alternating with high-flow nasal oxygen, started straight after extubation",
+            "High-flow nasal oxygen alone",
+            "Conventional oxygen, with NIV only if respiratory failure develops",
+            "Delay extubation by 24 hours and repeat the trial",
+            "Elective tracheostomy before liberation"
+          ],
+          "answer": 0,
+          "level": "medium",
+          "explain": "Age over 65, chronic lung disease and hypercapnia make him high risk for extubation failure. In HIGH-WEAN, NIV alternating with HFNO cut reintubation by day 7 from 18.2% to 11.8% compared with HFNO alone. Start the NIV as soon as the tube is out.",
+          "wrong": [
+            null,
+            "Less effective than NIV alternating with HFNO in high-risk patients.",
+            "NIV started only once failure has set in does not help and may delay reintubation.",
+            "He has passed the trial. Delaying adds ventilator days and risk.",
+            "Not indicated: he is ready for extubation."
+          ],
+          "pearl": "High-risk extubation (over 65, heart or lung disease, hypercapnia): prophylactic NIV + HFNO.",
+          "ref": "Thille AW et al. (HIGH-WEAN). JAMA 2019;322:1465–75."
+        },
+        {
+          "q": "A deeply sedated patient with ARDS (RASS −4) is on assist-control with a set rate, and every breath is time-triggered. Oesophageal pressure shows a negative swing that begins partway through each machine breath, in a fixed 1:1 pattern. At times a second breath follows immediately, delivering nearly double the set tidal volume. What is this asynchrony?",
+          "options": [
+            "Ineffective triggering",
+            "Auto-triggering",
+            "Premature cycling",
+            "Reverse triggering",
+            "Flow starvation"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "In reverse triggering, the machine breath itself triggers an effort by the respiratory muscles (entrainment), usually in deeply sedated patients. When the effort outlasts the set inspiratory time it can trigger a second breath (breath stacking). This nearly doubles tidal volume and lung stress. Options include lightening or deepening sedation, changing the rate or inspiratory time, or short-term paralysis.",
+          "wrong": [
+            "Here the patient's effort fails to trigger a breath, typically in auto-PEEP.",
+            "The ventilator triggers without any effort, for example from a circuit leak or cardiac oscillations.",
+            "The breath ends before the patient's effort does. It is a cycling problem, not entrainment.",
+            null,
+            "Flow does not meet demand, giving a scooped pressure curve during inspiration."
+          ],
+          "pearl": "Effort that starts after the machine breath, in a deeply sedated patient = reverse triggering. Watch for breath stacking.",
+          "ref": "Akoumianaki E et al. Chest 2013;143:927–38."
+        },
+        {
+          "q": "A passive patient with ARDS is on volume control with constant inspiratory flow. During inspiration, the airway pressure–time curve is concave upward, rising more steeply towards end-inspiration (stress index about 1.3). What does this suggest, and what is the best response?",
+          "options": [
+            "Tidal recruitment; raise PEEP",
+            "Normal linear inflation; no change",
+            "Raised airway resistance; give a bronchodilator",
+            "Patient inspiratory effort; deepen sedation",
+            "Tidal overdistension; reduce PEEP or tidal volume"
+          ],
+          "answer": 4,
+          "level": "hard",
+          "explain": "With constant flow in a passive patient, a straight-line pressure rise (stress index 1) means compliance stays the same through the breath. Upward concavity (stress index above 1) means the lung gets stiffer as it fills, which signals over-stretch. Downward concavity (below 1) means compliance improves during the breath, which suggests recruitment with each breath and may respond to more PEEP.",
+          "wrong": [
+            "That is the downward-concave pattern (stress index below 1).",
+            "A linear curve has a stress index of 1, not 1.3.",
+            "Resistance raises the whole curve. It does not change its shape this way.",
+            "The patient is passive. Effort would distort the curve irregularly.",
+            null
+          ],
+          "pearl": "Stress index > 1 = overdistension (reduce); < 1 = recruitment with each breath (more PEEP may help).",
+          "ref": "Ranieri VM et al. Anesthesiology 2000;93:1320–8."
+        },
+        {
+          "q": "A 60-year-old with pneumonia needs emergency intubation in the ICU. In the PREOXI trial, how did preoxygenation with non-invasive ventilation compare with a facemask?",
+          "options": [
+            "NIV increased aspiration during induction",
+            "NIV reduced 28-day mortality",
+            "NIV halved hypoxaemia (SpO₂ below 85%) during intubation",
+            "There was no difference in hypoxaemia",
+            "NIV benefit was limited to patients with hypercapnia"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "In 1,301 critically ill adults, hypoxaemia during intubation occurred in 9.1% with NIV vs 18.5% with facemask oxygen. Aspiration was similar, and cardiac arrest was less common with NIV (0.2% vs 1.1%). Mortality was not a primary outcome. NIV keeps the airways open with positive pressure and delivers close to 100% oxygen.",
+          "wrong": [
+            "Aspiration rates were similar.",
+            "Mortality was not the primary outcome, and no mortality benefit was shown.",
+            null,
+            "Hypoxaemia fell by about half.",
+            "The benefit was seen across subgroups, not only in hypercapnia."
+          ],
+          "pearl": "Preoxygenate with NIV: half the hypoxaemia, no extra aspiration.",
+          "ref": "Gibbs KW et al. (PREOXI). N Engl J Med 2024;390:2165–77."
+        },
+        {
+          "q": "In the DEVICE trial of emergency tracheal intubation in critically ill adults, what was the main finding?",
+          "options": [
+            "A video laryngoscope increased first-attempt success compared with a direct laryngoscope",
+            "A direct laryngoscope was non-inferior for first-attempt success",
+            "A video laryngoscope increased severe complications",
+            "A bougie on the first attempt increased first-attempt success",
+            "A video laryngoscope reduced in-hospital mortality"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "In 1,417 patients in emergency departments and ICUs, first-attempt success was 85.1% with a video laryngoscope vs 70.8% with a direct laryngoscope. Severe complications were similar.",
+          "wrong": [
+            null,
+            "Video laryngoscopy was clearly better, not merely equal.",
+            "Severe complications were similar.",
+            "This was the BOUGIE trial question, and it found no benefit.",
+            "Mortality was not improved."
+          ],
+          "pearl": "Video laryngoscope first in the critically ill: about 85% vs 71% first-pass success.",
+          "ref": "Prekker ME et al. (DEVICE). N Engl J Med 2023;389:418–29."
+        },
+        {
+          "q": "In the REVISE trial of stress ulcer prophylaxis in invasively ventilated adults, intravenous pantoprazole 40 mg daily compared with placebo:",
+          "options": [
+            "Reduced 90-day mortality",
+            "Increased ventilator-associated pneumonia",
+            "Increased Clostridioides difficile infection",
+            "Did not change clinically important upper GI bleeding",
+            "Reduced clinically important upper GI bleeding without a significant difference in 90-day mortality"
+          ],
+          "answer": 4,
+          "level": "medium",
+          "explain": "In 4,821 ventilated patients, clinically important upper GI bleeding fell from 3.5% to 1.0%. 90-day mortality was 29.1% vs 30.9%, not significantly different. Pneumonia and C. difficile rates did not rise significantly.",
+          "wrong": [
+            "Mortality was not significantly different.",
+            "Pneumonia did not rise significantly.",
+            "C. difficile did not rise significantly.",
+            "Bleeding fell clearly.",
+            null
+          ],
+          "pearl": "REVISE: pantoprazole cuts important GI bleeding in ventilated patients, without a mortality change.",
+          "ref": "Cook D et al. (REVISE). N Engl J Med 2024;391:9–20."
+        },
+        {
+          "q": "UK-ROX randomised 16,500 ventilated adults to conservative oxygen therapy or usual care. What were the conservative target and the result?",
+          "options": [
+            "PaO₂ 55 to 70 mmHg; 90-day mortality fell by 3 percentage points",
+            "SpO₂ 94 to 98%; 90-day mortality was unchanged",
+            "SpO₂ 88 to 92%; 90-day mortality rose significantly",
+            "SpO₂ 88 to 92% (aim 90%); no significant difference in 90-day mortality",
+            "SpO₂ above 96%; trial stopped early for harm"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "Conservative oxygen aimed for SpO₂ 90% (88 to 92%) using the lowest FiO₂. 90-day mortality was 35.4% vs 34.9% (adjusted difference 0.7 points, 95% CI −0.7 to 2.0). A lower target appears safe but does not improve survival.",
+          "wrong": [
+            "Wrong target and wrong result.",
+            "That is closer to usual liberal care.",
+            "Mortality did not rise significantly.",
+            null,
+            "Wrong target, and the trial was not stopped for harm."
+          ],
+          "pearl": "UK-ROX: SpO₂ 88–92% is safe but not life-saving.",
+          "ref": "Martin DS et al. (UK-ROX). JAMA 2025;334:398–408."
+        },
+        {
+          "q": "The A2B trial compared dexmedetomidine-based and clonidine-based sedation with propofol in ventilated ICU patients. Which finding is correct?",
+          "options": [
+            "Neither drug shortened time to successful extubation, and both increased agitation and severe bradycardia",
+            "Dexmedetomidine shortened time to extubation by 3 days",
+            "Clonidine reduced 180-day mortality",
+            "Both drugs reduced delirium and agitation",
+            "Propofol caused more severe bradycardia than either drug"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "In 1,404 patients in 41 UK ICUs, neither alpha-2 agonist was superior to propofol for time to successful extubation. Agitation (relative risk about 1.5) and severe bradycardia (about 1.6) were more common with both. 180-day mortality was similar.",
+          "wrong": [
+            null,
+            "No reduction in time to extubation.",
+            "180-day mortality was similar.",
+            "Agitation increased.",
+            "Bradycardia was more common with the alpha-2 agonists."
+          ],
+          "pearl": "A2B: alpha-2 agonists did not beat propofol, and caused more agitation and bradycardia.",
+          "ref": "Walsh TS et al. (A2B). JAMA 2025;334:32–45."
+        }
+      ]
+    },
+    {
+      "id": "ards-journey",
+      "kind": "game",
+      "title": "Bed 4: from face mask to ECMO",
+      "blurb": "A long interactive case over five days: face mask, high flow, NIV, intubation, ventilator settings, proning, a pneumothorax and ECMO. 14 decisions while the monitor responds.",
+      "src": "games/ards-journey.html",
+      "minutes": 15
+    }
+  ]
+}

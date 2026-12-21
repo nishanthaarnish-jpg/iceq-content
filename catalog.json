@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "sets": [
+    {
+      "id": "op-poisoning",
+      "status": "live",
+      "rev": "8954dca8d2",
+      "file": "sets/op-poisoning.json",
+      "needs": 1
+    },
+    {
+      "id": "pneumothorax",
+      "status": "live",
+      "rev": "14a016d548",
+      "file": "sets/pneumothorax.json",
+      "needs": 1
+    },
+    {
+      "id": "ards",
+      "status": "live",
+      "rev": "d83642c9ed",
+      "file": "sets/ards.json",
+      "needs": 1
+    },
+    {
+      "id": "puo",
+      "status": "live",
+      "rev": "b5e97de8af",
+      "file": "sets/puo.json",
+      "needs": 1
+    },
+    {
+      "id": "coming-1",
+      "status": "live",
+      "rev": "b7936404d2",
+      "file": "sets/coming-1.json",
+      "needs": 1
+    },
+    {
+      "id": "coming-2",
+      "status": "live",
+      "rev": "e7db0a41b6",
+      "file": "sets/coming-2.json",
+      "needs": 1
+    },
+    {
+      "id": "coming-3",
+      "status": "live",
+      "rev": "88a9f4f400",
+      "file": "sets/coming-3.json",
+      "needs": 1
+    }
+  ]
+}
