@@ -2,7 +2,11 @@
 
 The question sets and case games that the IceQ app downloads. The app reads
 `catalog.json` from this repository when it starts, and downloads any set whose
-`rev` has changed. New sets reach users without a Play Store update.
+`rev` has changed. New sets reach users without an app update.
+
+**One upload here reaches both apps**: the Android app and the iPhone/iPad app read
+the same `catalog.json`, so each week's set is published once, here, and appears on
+both the next time users open the app.
 
 ```
 catalog.json        the list of sets, in the order the app shows them
