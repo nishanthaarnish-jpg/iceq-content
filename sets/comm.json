@@ -1,0 +1,637 @@
+{
+  "id": "comm",
+  "short": "Communication",
+  "number": "05",
+  "title": "Communication skills",
+  "subtitle": "Words that work, from the OPD to the ICU",
+  "tag": "Communication",
+  "minutes": 55,
+  "accent": "#B45309",
+  "summary": "The conversations that decide how patients and families remember their care: asking about wishes before a crisis, the angry relative at 2 am, a handover that hides more than it says, the family meeting, bad news, comfort care, telling a family that someone has died, and the questions that come weeks later. No clinical decisions here: every option is medically acceptable, and they differ only in what you say and how you say it.",
+  "objectives": [
+    "Use SPIKES, NURSE and ask-tell-ask to break bad news and respond to emotion",
+    "Explain risk in plain words and natural frequencies, and check understanding with teach-back",
+    "Hand over with ISBAR and closed-loop questions, and speak up in the team",
+    "Run an ICU family meeting, make a recommendation, and support a family through death and grief",
+    "Handle anger, disclosure of an adverse event, collusion and advance care planning in the Indian setting"
+  ],
+  "modules": [
+    {
+      "id": "comm-mcq",
+      "kind": "mcq",
+      "title": "Communication MCQs",
+      "blurb": "30 questions on the words that work in casualty, the ICU and the OPD: breaking bad news, responding to emotion, risk, handover, family meetings, end-of-life conversations and the evidence behind them.",
+      "minutes": 35,
+      "questions": [
+        {
+          "q": "You are about to tell a man that his CT shows a large brain tumour. Using the SPIKES protocol, what do you do straight after setting up a private, seated conversation?",
+          "options": [
+            "Ask what he already understands about why the scan was done",
+            "Explain the treatment options, to give him hope first",
+            "Ask a relative to leave the room so he can take it in alone",
+            "Give the diagnosis clearly, so the news isn't delayed"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "SPIKES: Setting, Perception, Invitation, Knowledge, Emotions (with empathy), Strategy and summary. After the setting comes Perception: asking what the patient already knows or suspects. It tells you where to start, which words to use, and whether he is expecting bad news.",
+          "wrong": [
+            null,
+            "Strategy comes last. Talking about treatment before the news has landed confuses the message.",
+            "Who stays is his choice: ask him. Many patients want family present.",
+            "Knowledge comes after Perception and Invitation. Giving the news before you know what he understands risks a mismatch."
+          ],
+          "pearl": "SPIKES: Setting · Perception · Invitation · Knowledge · Emotions · Strategy and summary.",
+          "ref": "Baile WF, Buckman R, Lenzi R, et al. SPIKES: a six-step protocol for delivering bad news. Oncologist 2000;5:302–11."
+        },
+        {
+          "q": "Before telling a family that their mother's condition has worsened, a senior doctor says, \"I'm afraid I have some difficult news.\" What is the main purpose of this sentence?",
+          "options": [
+            "It signals that the bad news isn't the doctor's fault",
+            "It is required by consent rules before disclosing bad news",
+            "It lets the family prepare for what follows",
+            "It keeps the conversation short and focused"
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "A warning shot signals that bad news is coming and gives the listener a second or two to brace. It reduces the shock of the information that follows. After it, pause briefly, then give the news in plain words.",
+          "wrong": [
+            "It says nothing about blame; that isn't its purpose.",
+            "It is good practice, not a legal requirement.",
+            null,
+            "It may add a few seconds; its purpose is preparation, not speed."
+          ],
+          "pearl": "Warning shot, short pause, then plain words.",
+          "ref": "Buckman R. How to Break Bad News: a guide for health care professionals. Johns Hopkins University Press, 1992."
+        },
+        {
+          "q": "You have explained how to use an inhaler to a patient in the OPD. What is the best way to check that she has understood?",
+          "options": [
+            "Give her a printed leaflet with pictures to keep at home",
+            "Ask, \"Is that clear? Do you understand how to use it?\"",
+            "Ask, \"Any questions?\" and answer whatever she raises",
+            "Ask her to show you how she'll use it, in her own words"
+          ],
+          "answer": 3,
+          "level": "easy",
+          "explain": "Teach-back: the patient explains or demonstrates in her own words what she has understood. It checks your explanation, not her intelligence (\"I want to make sure I explained it clearly\"). Patients usually answer \"yes\" to \"Do you understand?\" even when they don't.",
+          "wrong": [
+            "Leaflets help as a reminder, but they don't show whether she understood.",
+            "\"Do you understand?\" invites a polite \"yes\" whatever she has understood.",
+            "Many patients don't know what to ask. Silence isn't understanding.",
+            null
+          ],
+          "pearl": "Teach-back: \"Show me how you'll use it, so I know I explained it well.\"",
+          "ref": "Schillinger D, Piette J, Grumbach K, et al. Closing the loop: physician communication with diabetic patients who have low health literacy. Arch Intern Med 2003;163:83–90."
+        },
+        {
+          "q": "In an ISBAR handover, what does the R stand for?",
+          "options": [
+            "Results: the latest tests that support the assessment",
+            "Recommendation: what you want done, and by when",
+            "Review: a summary of systems and current treatment",
+            "Risk: the patient's early-warning or severity score"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "ISBAR: Identify (yourself and the patient), Situation, Background, Assessment, Recommendation. The R turns information into action: what you are asking for, how urgently, and what to watch for. Without it, handovers end as stories with no plan.",
+          "wrong": [
+            "Results belong in Background or Assessment.",
+            null,
+            "Not part of ISBAR; treatment belongs in Background.",
+            "A score may support the Assessment, but R is the request for action."
+          ],
+          "pearl": "ISBAR: Identify · Situation · Background · Assessment · Recommendation.",
+          "ref": "World Health Organization. Communication during patient hand-overs. Patient Safety Solutions, vol 1, solution 3, 2007."
+        },
+        {
+          "q": "At 2 am, a patient's son shouts at you in casualty: \"Why is nobody doing anything?\" What should you do first?",
+          "options": [
+            "Step away, and come back when he has calmed down",
+            "Ask him to calm down first, so you can explain properly",
+            "Explain clearly, in detail, everything done so far",
+            "Say, in a low voice, \"You're frightened for your father.\""
+          ],
+          "answer": 3,
+          "level": "easy",
+          "explain": "Anger in relatives is usually fear or helplessness. Naming the emotion, lowering your voice and moving to eye level de-escalates faster than facts. Information can be heard only once the emotion has been acknowledged.",
+          "wrong": [
+            "Walking away feels like being ignored. Stay unless you are unsafe.",
+            "\"Calm down\" tells him his feelings are the problem, and usually escalates.",
+            "Details given to an angry person aren't heard. Acknowledge the emotion first.",
+            null
+          ],
+          "pearl": "Anger is usually fear: name it before you explain.",
+          "ref": "Back AL, Arnold RM, Baile WF, et al. Approaching difficult communication tasks in oncology. CA Cancer J Clin 2005;55:164–77."
+        },
+        {
+          "q": "A patient has died in the ICU. Which phrase is best when you tell his wife?",
+          "options": [
+            "\"I'm very sorry. Your husband died a few minutes ago.\"",
+            "\"His heart couldn't cope with the strain any more.\"",
+            "\"I'm sorry. We lost him a few minutes ago, despite everything.\"",
+            "\"He has passed on peacefully, to a better place.\""
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "Use the words \"died\" or \"dead\". Euphemisms (\"lost\", \"passed\", \"slipped away\") are ambiguous at a moment of shock, especially across languages, and families may not realise he has died. Plain words, said kindly, are clearer and more respectful.",
+          "wrong": [
+            null,
+            "A mechanism isn't a statement that he has died.",
+            "\"Lost\" is ambiguous. Some relatives think the patient is missing or still being treated.",
+            "A religious phrase may not match the family's beliefs, and it isn't clear."
+          ],
+          "pearl": "Say \"died\". Euphemisms leave room for doubt.",
+          "ref": "Hobgood C, Harward D, Newton K, Davis W. The educational intervention \"GRIEV_ING\" improves the death notification skills of residents. Acad Emerg Med 2005;12:296–301."
+        },
+        {
+          "q": "You have just told a mother that her son's scan shows a severe brain injury. She starts to cry and says nothing. What is the best response?",
+          "options": [
+            "Gently carry on explaining the treatment plan",
+            "Stay seated, offer a tissue and say nothing for now",
+            "Reassure her: \"Try to be strong; crying won't help him\"",
+            "Ask a nurse to sit with her while you update the notes"
+          ],
+          "answer": 1,
+          "level": "easy",
+          "explain": "After bad news, silence is a skill. Information given while someone is overwhelmed isn't heard. Staying with her, silent, shows that her grief belongs in the room and that you aren't in a hurry. She will show you when she is ready to go on.",
+          "wrong": [
+            "She can't take in a plan right now. Wait.",
+            null,
+            "Telling her to be strong dismisses her grief and damages trust.",
+            "Leaving at this moment feels like abandonment."
+          ],
+          "pearl": "After bad news: stop talking. Let the silence work.",
+          "ref": "Baile WF, Buckman R, Lenzi R, et al. SPIKES: a six-step protocol for delivering bad news. Oncologist 2000;5:302–11."
+        },
+        {
+          "q": "A new patient sits down in your OPD. Which opening is most likely to bring out all of his concerns?",
+          "options": [
+            "\"Your referral letter says chest pain. Is that right?\"",
+            "\"How long have you had the chest pain, and where is it?\"",
+            "\"What brings you in today?\" Then let him finish",
+            "\"Are you taking all your tablets regularly these days?\""
+          ],
+          "answer": 2,
+          "level": "easy",
+          "explain": "An open question followed by uninterrupted listening, then \"Anything else?\", brings out the full agenda. Patients often mention their most worrying problem second or third. Closed questions early narrow the consultation to the doctor's first guess.",
+          "wrong": [
+            "Starting from the letter assumes you know his concern.",
+            "A closed question about one symptom narrows the agenda too early.",
+            null,
+            "This frames the visit around adherence before you know why he came."
+          ],
+          "pearl": "Open question, silence, then \"Anything else?\"",
+          "ref": "Kurtz S, Silverman J, Draper J. Skills for Communicating with Patients. 3rd ed. CRC Press, 2013 (Calgary–Cambridge guide)."
+        },
+        {
+          "q": "You need to tell a family that their father has a terminal illness. Where and how should the conversation happen?",
+          "options": [
+            "In a private room, seated, with time set aside",
+            "By phone, so they can react in private at home",
+            "In the corridor, quickly, so they aren't kept waiting",
+            "At the bedside on the ward round, with the team present"
+          ],
+          "answer": 0,
+          "level": "easy",
+          "explain": "Setting is the first step of SPIKES: privacy, sitting down, the important people present, no interruptions, and enough time. Families remember where and how they were told for many years.",
+          "wrong": [
+            null,
+            "Serious news is best given face to face when possible.",
+            "A corridor is public and rushed.",
+            "A ward round with a crowd of staff isn't private, and the family can't speak freely."
+          ],
+          "pearl": "Private room, sit down, phone off, time set aside.",
+          "ref": "Baile WF, Buckman R, Lenzi R, et al. SPIKES: a six-step protocol for delivering bad news. Oncologist 2000;5:302–11."
+        },
+        {
+          "q": "You diagnose type 2 diabetes in a 45-year-old man in the OPD. Which approach follows \"ask-tell-ask\"?",
+          "options": [
+            "Suggest a good website, and answer his questions next visit",
+            "Explain it to his wife, who cooks and manages his tablets",
+            "Explain diabetes thoroughly, then go through the prescription",
+            "Ask what he knows, explain a little, then ask again"
+          ],
+          "answer": 3,
+          "level": "easy",
+          "explain": "Ask what he knows and worries about, tell him a little at a time in his words, then ask what he understood and what he thinks. It avoids information overload and fits your explanation to him.",
+          "wrong": [
+            "Online information is variable, and this hands your job to the internet.",
+            "He is the patient: speak to him directly, and involve his wife with his agreement.",
+            "A thorough lecture at diagnosis is mostly forgotten.",
+            null
+          ],
+          "pearl": "Ask · tell (a little) · ask.",
+          "ref": "Back AL, Arnold RM, Baile WF, et al. Approaching difficult communication tasks in oncology. CA Cancer J Clin 2005;55:164–77."
+        },
+        {
+          "q": "A daughter says, \"I don't know how my mother will manage without him.\" You reply: \"You've been looking after both of them for years. That takes a lot of strength.\" Which NURSE skill is this?",
+          "options": [
+            "Naming",
+            "Understanding",
+            "Respecting",
+            "Exploring"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "NURSE: Naming the emotion (\"You sound worried\"), Understanding (\"I can see why you'd feel that\"), Respecting (praising what they have done or are coping with), Supporting (\"We'll be with you\"), Exploring (\"Tell me more\"). Here you recognise her effort and strength: Respecting.",
+          "wrong": [
+            "Naming labels the emotion itself, for example \"You sound worried.\"",
+            "Understanding legitimises the feeling: \"Anyone would feel that.\"",
+            null,
+            "Exploring invites more: \"Tell me more about that.\""
+          ],
+          "pearl": "NURSE: Naming · Understanding · Respecting · Supporting · Exploring.",
+          "ref": "Back AL, Arnold RM, Baile WF, et al. Approaching difficult communication tasks in oncology. CA Cancer J Clin 2005;55:164–77."
+        },
+        {
+          "q": "You are explaining clot-dissolving treatment (thrombolysis) for a stroke to a family in casualty, with minutes to spare. Which way of stating the bleeding risk is clearest?",
+          "options": [
+            "\"Bleeding can happen, but it's a rare complication.\"",
+            "\"About 6 in 100 bleed with it, about 1 in 100 without.\"",
+            "\"The symptomatic intracranial haemorrhage rate is 6.4%.\"",
+            "\"It makes a bleed in the brain about ten times as likely.\""
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Natural frequencies (\"6 out of 100\"), with the same denominator for both choices (and the benefit then given in the same way: more people recover well with it), are understood far better than relative risks or percentages. \"Tenfold\" sounds terrifying; \"rare\" means different things to different people. In NINDS (1995), symptomatic brain haemorrhage occurred in 6.4% with alteplase and 0.6% with placebo, yet more patients recovered with minimal or no disability with it.",
+          "wrong": [
+            "\"Rare\" is vague, and some families later feel misled.",
+            null,
+            "Correct, but jargon and a percentage are poorly understood under stress.",
+            "A relative risk without the baseline exaggerates the danger and hides the benefit."
+          ],
+          "pearl": "Use \"x out of 100\", with the same denominator for benefit and harm.",
+          "ref": "Gigerenzer G, Edwards A. Simple tools for understanding risks. BMJ 2003;327:741–4; NINDS rt-PA Stroke Study Group. N Engl J Med 1995;333:1581–7."
+        },
+        {
+          "q": "Doctors often interrupt patients early, fearing the opening story will take too long. In a Swiss study of outpatients who were allowed to finish uninterrupted, how long did they talk on average?",
+          "options": [
+            "About 30 seconds",
+            "About 90 seconds",
+            "About 5 minutes",
+            "About 10 minutes"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Langewitz and colleagues (BMJ 2002) let 335 patients in a Basel internal medicine clinic talk without interruption: the mean spontaneous talking time was 92 seconds, and 78% finished within 2 minutes. Letting patients finish costs little time and brings out the full agenda.",
+          "wrong": [
+            "Doctors typically interrupt around this point, well before patients finish.",
+            null,
+            "Very few patients talked this long.",
+            "Very few talked this long: only 7 of the 335 patients talked for more than 5 minutes."
+          ],
+          "pearl": "Let them finish: on average about 90 seconds.",
+          "ref": "Langewitz W, Denz M, Keller A, et al. Spontaneous talking time at start of consultation in outpatient clinic: cohort study. BMJ 2002;325:682–3."
+        },
+        {
+          "q": "A Hindi-speaking patient in your Chennai ICU needs to consent to a procedure. His 14-year-old grandson speaks Hindi and Tamil. What is best?",
+          "options": [
+            "Explain slowly in simple English, with gestures and diagrams",
+            "Get his signature now, and explain the details afterwards",
+            "Ask the grandson to interpret, as he speaks both languages",
+            "Use a trained interpreter, in person or by phone"
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "Ad hoc interpreters, especially family members and children, make more errors with clinical consequences, omit or soften bad news, and are put in an unfair position. Use a trained interpreter or trained bilingual staff, speak to the patient (not the interpreter), and use short sentences.",
+          "wrong": [
+            "Gestures and diagrams don't make consent informed when he doesn't understand the language.",
+            "A signature without understanding isn't informed consent.",
+            "A child shouldn't carry a consent conversation, and errors and omissions are common.",
+            null
+          ],
+          "pearl": "Trained interpreter, not the family's child. Speak to the patient.",
+          "ref": "Flores G, Laws MB, Mayo SJ, et al. Errors in medical interpretation and their potential clinical consequences in pediatric encounters. Pediatrics 2003;111:6–14."
+        },
+        {
+          "q": "In the ICU, a family says angrily: \"Casualty never told us about the risks of the clot-buster.\" You weren't there. What is the best reply?",
+          "options": [
+            "\"I'm sure they explained it; it's a lot to take in when upset.\"",
+            "\"I wasn't there, so I'll find out. Let me explain things now.\"",
+            "\"I can't comment on casualty. You could write to the hospital.\"",
+            "\"You're right, they should have told you. That was their mistake.\""
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Acknowledge the concern, don't speculate about what happened in someone else's conversation, commit to finding out, and take responsibility for communication from now on. Blaming colleagues destroys trust in the whole hospital; defending them dismisses the family.",
+          "wrong": [
+            "This dismisses their experience, however kindly it's put, and starts an argument.",
+            null,
+            "It sounds like the hospital doesn't care, and invites a complaint.",
+            "You don't know what was said, and blaming the team makes the family distrust everyone, including you."
+          ],
+          "pearl": "Don't blame, don't defend: \"I'll find out, and here's what happens now.\"",
+          "ref": "Australian Commission on Safety and Quality in Health Care. Australian Open Disclosure Framework. Sydney: ACSQHC, 2013."
+        },
+        {
+          "q": "A patient received a tenfold overdose of insulin because of a prescription error and had a seizure; he has recovered. What should open disclosure to him and his family include?",
+          "options": [
+            "A clear account of which staff member made the error, and why",
+            "Wait until the inquiry is complete, so every fact is certain",
+            "An apology, the facts known so far, the plan, and a contact",
+            "Say he had \"a reaction to insulin\", to avoid alarming him"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "Open disclosure is timely and honest: say sorry, give the known facts without speculation, explain the consequences and the care being given, say what will happen to prevent it, and keep the communication going through a named contact. Delay and vagueness are what most often lead families to complain or litigate.",
+          "wrong": [
+            "Naming and blaming individuals isn't the purpose; the focus is on what happened and on the system.",
+            "Disclosure should start early, with the facts known so far; the inquiry adds detail later.",
+            null,
+            "That is deception. Families usually find out, and trust is lost."
+          ],
+          "pearl": "Open disclosure: sorry · facts · care plan · prevention · a named contact.",
+          "ref": "Australian Commission on Safety and Quality in Health Care. Australian Open Disclosure Framework. Sydney: ACSQHC, 2013."
+        },
+        {
+          "q": "An unconscious ICU patient's wife must help decide whether to continue full support. Which question best follows substituted judgement?",
+          "options": [
+            "\"Do you want us to continue doing everything for him?\"",
+            "\"Do you think we should stop the treatment now?\"",
+            "\"What would you like us to do for him now?\"",
+            "\"What do you think he would tell us, if he could?\""
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "Substituted judgement asks the surrogate to represent the patient's values and likely choice, not her own wishes. It also lifts the burden from the relative: she is the messenger for what he would want, not the person choosing whether he lives.",
+          "wrong": [
+            "\"Everything\" makes any other choice sound like giving up.",
+            "A blunt question about stopping is frightening, and asks her to choose his death.",
+            "This asks for her preference and puts the full weight of the decision on her.",
+            null
+          ],
+          "pearl": "Ask what the patient would want, not what the family wants.",
+          "ref": "Curtis JR, White DB. Practical guidance for evidence-based ICU family conferences. Chest 2008;134:835–43."
+        },
+        {
+          "q": "A son insists, \"Do everything for my father.\" What is the most helpful response?",
+          "options": [
+            "\"Tell me what 'everything' means to you.\"",
+            "\"Then we'll intubate and resuscitate him, as you wish.\"",
+            "\"Of course. We'll do everything we possibly can.\"",
+            "\"I'm sorry, but everything won't help him now.\""
+          ],
+          "answer": 0,
+          "level": "medium",
+          "explain": "\"Do everything\" usually means \"Don't abandon him\", \"I'm not ready\" or \"Don't let him suffer\". Exploring what lies behind it (fear, guilt, distrust, faith) lets you respond to the real concern and agree a plan that fits the patient.",
+          "wrong": [
+            null,
+            "This treats a cry of fear as a care plan, without exploring it.",
+            "A promise of \"everything\" commits the team to treatments that may not help or may go against the patient's wishes.",
+            "This is heard as giving up on him."
+          ],
+          "pearl": "\"Everything\" is a feeling: explore it before you answer it.",
+          "ref": "Quill TE, Arnold R, Back AL. Discussing treatment preferences with patients who want \"everything\". Ann Intern Med 2009;151:345–9."
+        },
+        {
+          "q": "A family agrees to a time-limited trial of non-invasive ventilation for their father. What must be agreed and explained at the start?",
+          "options": [
+            "Nothing yet: review it together when the trial ends",
+            "The date and time when the trial will be reviewed",
+            "The goal, the time, the markers, and the plan either way",
+            "That the family may extend the trial if they wish"
+          ],
+          "answer": 2,
+          "level": "medium",
+          "explain": "A time-limited trial is an agreement: the goal, a defined period, the markers of success or failure, and what happens if it works or fails (including the move to comfort care). Agreeing these at the start avoids conflict and guilt when the review comes.",
+          "wrong": [
+            "Without agreement up front, the end of the trial feels like a sudden decision to give up.",
+            "A review date without markers and a plan makes the review a new negotiation.",
+            null,
+            "An open-ended trial isn't time-limited, and delays a difficult conversation."
+          ],
+          "pearl": "Time-limited trial: goal · time · markers · plan for either result.",
+          "ref": "Quill TE, Holloway RG. Time-limited trials near the end of life. JAMA 2011;306:1483–4."
+        },
+        {
+          "q": "A man with advanced lung disease asks: \"Will I get better, doctor?\" His chance of meaningful recovery is small. Which response follows the \"hope for the best, prepare for the worst\" approach?",
+          "options": [
+            "\"I'm sorry, there's nothing more we can do for your lungs.\"",
+            "\"I hope it helps, and I worry it may not. Can we plan for both?\"",
+            "\"Nobody can predict that. Let's just take it day by day.\"",
+            "\"Yes, you're a fighter. Stay positive and keep going.\""
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "Holding both hope and honesty lets patients keep hoping while preparing. It avoids false reassurance and abandonment, and opens a conversation about what matters if things don't improve.",
+          "wrong": [
+            "This removes hope and is rarely true: there is always care to give.",
+            null,
+            "Dodging the question leaves him alone with it. Honest uncertainty is still an answer.",
+            "False reassurance stops him preparing and damages trust when he deteriorates."
+          ],
+          "pearl": "\"I hope… and I worry…\"",
+          "ref": "Back AL, Arnold RM, Quill TE. Hope for the best, and prepare for the worst. Ann Intern Med 2003;138:439–43."
+        },
+        {
+          "q": "As a junior doctor you are worried about your consultant's plan to discharge a patient who you think is unsafe. Using TeamSTEPPS \"CUS\" language, what do you say?",
+          "options": [
+            "Say nothing: the consultant is senior and more experienced",
+            "\"I'm concerned. I'm uncomfortable. This is a safety issue.\"",
+            "Quietly ask the nurse to delay the discharge paperwork",
+            "Discharge him, then raise it with the head of department"
+          ],
+          "answer": 1,
+          "level": "medium",
+          "explain": "CUS (Concerned, Uncomfortable, Safety issue) is graded, agreed language that lets any team member raise concern with a senior without confrontation. Saying \"This is a safety issue\" should stop the line and prompt a pause to review.",
+          "wrong": [
+            "Silence because of hierarchy is a recognised cause of harm.",
+            null,
+            "Working around the consultant avoids the conversation and damages teamwork.",
+            "A safety concern needs to be raised now, before the discharge, not afterwards."
+          ],
+          "pearl": "CUS: I'm Concerned · I'm Uncomfortable · this is a Safety issue.",
+          "ref": "Agency for Healthcare Research and Quality. TeamSTEPPS 3.0: Pocket Guide. Rockville, MD: AHRQ, 2023."
+        },
+        {
+          "q": "An OPD patient brings printouts and says he is sure his headaches are a brain tumour. What is the best first step?",
+          "options": [
+            "Order an MRI, as that will settle his worry most quickly",
+            "Advise him gently that online information is unreliable",
+            "Reassure him straight away that this isn't a tumour",
+            "Ask what made him think of a tumour, and what he fears"
+          ],
+          "answer": 3,
+          "level": "medium",
+          "explain": "Ideas, concerns and expectations (ICE), from the Calgary–Cambridge guide, find out why he fears a tumour (perhaps a friend died of one) and what he wants from the visit. Reassurance works only after the specific worry is known and examined.",
+          "wrong": [
+            "A test ordered to end a conversation may not be indicated, and doesn't address the fear.",
+            "However gently put, it dismisses his effort and his worry.",
+            "Reassurance before you understand the worry, and before you examine him, rarely reassures.",
+            null
+          ],
+          "pearl": "ICE: Ideas · Concerns · Expectations.",
+          "ref": "Kurtz S, Silverman J, Draper J. Skills for Communicating with Patients. 3rd ed. CRC Press, 2013 (Calgary–Cambridge guide)."
+        },
+        {
+          "q": "In Lautrette's 2007 trial in French ICUs, families of dying patients had a proactive end-of-life conference (structured with the VALUE mnemonic) plus a bereavement brochure. What happened to relatives' post-traumatic stress symptoms at 90 days?",
+          "options": [
+            "Lower in the intervention group: about 45% versus 69%",
+            "Higher, because the conferences were distressing",
+            "Lower only in relatives who read the brochure",
+            "No difference from usual care in any outcome"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "In 126 families, PTSD-related symptoms at 90 days were 45% with the intervention versus 69% with usual care, and anxiety and depression were also lower. The conferences were longer, and families spoke more. VALUE: Value what the family says, Acknowledge emotions, Listen, Understand the patient as a person, Elicit questions.",
+          "wrong": [
+            null,
+            "Families had less distress, not more.",
+            "The effect was of the whole strategy (the conference and the brochure), not the brochure alone.",
+            "There was a clear difference."
+          ],
+          "pearl": "VALUE family meeting: Value · Acknowledge · Listen · Understand · Elicit.",
+          "ref": "Lautrette A, Darmon M, Megarbane B, et al. A communication strategy and brochure for relatives of patients dying in the ICU. N Engl J Med 2007;356:469–78."
+        },
+        {
+          "q": "In recorded ICU family conferences about end-of-life care, what was associated with higher family satisfaction?",
+          "options": [
+            "The presence of more senior consultants in the meeting",
+            "Shorter conferences focused on the key decisions",
+            "Family members doing more of the talking",
+            "More medical detail given by the doctors"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "McDonagh and colleagues analysed 51 recorded conferences: on average clinicians spoke about 71% of the time and families 29%. The larger the share of family speech, the higher the family's satisfaction with communication. Listening more and talking less improves the meeting.",
+          "wrong": [
+            "Satisfaction was linked to listening, not to how many senior doctors were present.",
+            "Length itself wasn't the issue; who spoke was.",
+            null,
+            "More doctor talk meant less family speech."
+          ],
+          "pearl": "In family meetings, the family should do more of the talking.",
+          "ref": "McDonagh JR, Elliott TB, Engelberg RA, et al. Family satisfaction with family conferences about end-of-life care in the ICU: increased proportion of family speech is associated with increased satisfaction. Crit Care Med 2004;32:1484–8."
+        },
+        {
+          "q": "A man has a cardiac arrest at home, and paramedics start CPR. His wife asks whether she can stay. According to a large French randomised trial, what happens when relatives are offered the chance to watch resuscitation?",
+          "options": [
+            "Relatives offered the chance had fewer PTSD symptoms later",
+            "Resuscitation success fell because relatives interfered",
+            "No difference in relatives' outcomes or in survival",
+            "Relatives who watched had more post-traumatic stress"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "In Jabre and colleagues' trial of 570 relatives of patients receiving CPR at home, systematically offering relatives the chance to watch reduced PTSD-related symptoms at 90 days. It didn't change survival, staff stress or medicolegal claims. A staff member should stay with the family to explain what is happening.",
+          "wrong": [
+            null,
+            "Resuscitation outcomes were unchanged.",
+            "There was a significant difference in relatives' psychological outcomes.",
+            "The opposite: being present reduced later symptoms."
+          ],
+          "pearl": "Offer family presence during CPR, with a staff member beside them.",
+          "ref": "Jabre P, Belpomme V, Azoulay E, et al. Family presence during cardiopulmonary resuscitation. N Engl J Med 2013;368:1008–18."
+        },
+        {
+          "q": "A 58-year-old woman's biopsy shows metastatic cancer. Her sons ask you not to tell her: \"She will lose hope.\" She is alert and has capacity. What is the best approach?",
+          "options": [
+            "Agree: in India, families usually decide what is told",
+            "Tell her everything now; her rights come before theirs",
+            "Explore the sons' fears, then ask her what she wants to know",
+            "Call it \"a small infection\" until the sons are ready"
+          ],
+          "answer": 2,
+          "level": "hard",
+          "explain": "Collusion comes from love and fear. Rather than overriding or obeying the family, explore their fears, explain that patients often already suspect and feel isolated by secrecy, and let the patient lead: ask her how much she wants to know and who should be involved. Some patients prefer the family to hold details; that is her choice, not theirs.",
+          "wrong": [
+            "She has capacity; her right to know isn't the family's to remove, though she may choose to share it with them.",
+            "Overriding the family without addressing their fear starts conflict, and ignores how much she wants to know.",
+            null,
+            "That is deception, and undermines her trust and her ability to make decisions."
+          ],
+          "pearl": "In collusion: explore the family's fear, then let the patient say how much she wants to know.",
+          "ref": "Chaturvedi SK, Loiselle CG, Chandra PS. Communication with relatives and collusion in palliative care: a cross-cultural perspective. Indian J Palliat Care 2009;15:2–9."
+        },
+        {
+          "q": "A retired teacher with advanced lung disease tells you in the OPD that he never wants to be put on a ventilator. Which statement about advance directives in India is correct?",
+          "options": [
+            "Only a court can approve withholding a ventilator from him",
+            "His verbal wish in the OPD is binding and needs no record",
+            "They have no legal standing in India, so families decide",
+            "Recognised since 2018 and simplified in 2023; record his wishes too"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "In Common Cause v Union of India (2018), the Supreme Court recognised the right to die with dignity, passive euthanasia and advance medical directives; in January 2023 it simplified the procedure (for example, attestation by a notary or gazetted officer, and hospital medical boards in place of the magistrate's role). Whether or not he makes a formal directive, his documented wishes and a conversation with his family are what guide clinicians in a crisis.",
+          "wrong": [
+            "The 2023 changes replaced routine judicial approval with medical boards.",
+            "Verbal wishes need recording, and sharing with family, to be found and honoured.",
+            "The Supreme Court has recognised them since 2018.",
+            null
+          ],
+          "pearl": "Advance directives: recognised in 2018, simplified in 2023. Document his words and share them.",
+          "ref": "Common Cause v Union of India, (2018) 5 SCC 1; Supreme Court of India, order of 24 January 2023 modifying the 2018 guidelines."
+        },
+        {
+          "q": "A young man has been confirmed brain dead after a road accident. His parents have just been told. When and how should organ donation be raised?",
+          "options": [
+            "Never: it adds to the family's pain at the worst time",
+            "Later, in a planned talk with a trained coordinator",
+            "Only if the family raises it first themselves",
+            "Right away, while the family is together with you"
+          ],
+          "answer": 1,
+          "level": "hard",
+          "explain": "Families need time to understand that brain death is death before they can consider donation. A separate, planned conversation, ideally led or supported by a trained specialist nurse or transplant coordinator, increases consent and leaves families more satisfied with whatever they decide. Not asking denies the family a choice many value.",
+          "wrong": [
+            "Not asking takes away an opportunity many families value, and that the patient may have wanted.",
+            null,
+            "Few families raise it themselves. The team should offer the choice.",
+            "Asking at the moment of the news, before the family has understood that he has died, feels transactional and reduces consent."
+          ],
+          "pearl": "Brain death understood first; then a separate, planned donation conversation with a trained coordinator.",
+          "ref": "National Institute for Health and Care Excellence. Organ donation for transplantation (CG135). London: NICE, 2011."
+        },
+        {
+          "q": "In a study using videotaped consultations, women (including breast cancer survivors) watched the same consultation with or without about 40 seconds of compassionate statements from the oncologist. What did the compassionate version change?",
+          "options": [
+            "Lower anxiety, and the doctor rated as more caring",
+            "Viewers remembered less of the medical information",
+            "The consultation was rated as too long and slow",
+            "No measurable change in anxiety or ratings"
+          ],
+          "answer": 0,
+          "level": "hard",
+          "explain": "Fogarty and colleagues showed that about 40 seconds of compassion (acknowledging how hard the situation is, and committing to stay with the patient) reduced anxiety and improved ratings of warmth, caring and sensitivity. Compassion takes very little time.",
+          "wrong": [
+            null,
+            "Recall of the information wasn't reduced.",
+            "Forty seconds didn't make it feel too long.",
+            "There were measurable effects on anxiety and on how the doctor was perceived."
+          ],
+          "pearl": "Compassion takes about 40 seconds.",
+          "ref": "Fogarty LA, Curbow BA, Wingard JR, McDonnell K, Somerfield MR. Can 40 seconds of compassion reduce patient anxiety? J Clin Oncol 1999;17:371–9."
+        },
+        {
+          "q": "In a pilot study of postoperative inpatients, what changed when the clinician sat down at the bedside rather than standing?",
+          "options": [
+            "The visit actually took about twice as long",
+            "Patients felt the clinician was less professional",
+            "Patients thought the visit was shorter than it was",
+            "Patients thought the clinician stayed longer"
+          ],
+          "answer": 3,
+          "level": "hard",
+          "explain": "Swayden and colleagues found that when the provider sat, patients estimated the visit as longer than it was and rated the interaction more positively, although sitting didn't make the actual visit longer. Sitting down costs nothing.",
+          "wrong": [
+            "Sitting didn't make the actual visit longer.",
+            "Sitting improved patients' ratings.",
+            "The opposite: sitting made the visit feel longer.",
+            null
+          ],
+          "pearl": "Sit down: the visit feels longer and kinder, in the same time.",
+          "ref": "Swayden KJ, Anderson KK, Connelly LM, et al. Effect of sitting vs. standing on perception of provider time at bedside: a pilot study. Patient Educ Couns 2012;86:166–71."
+        }
+      ]
+    },
+    {
+      "id": "comm-game",
+      "kind": "game",
+      "title": "Appa's wishes",
+      "blurb": "A communication case over six months: the OPD, casualty at 2 am, the ICU handover, a family meeting with a daughter on video, bad news, comfort care, a death and a bereavement visit. You switch roles as the story moves, and the family speaks in Tamil and English. No monitor: watch the faces and listen to the room. 14 conversations.",
+      "src": "games/comm-appa.html",
+      "minutes": 20
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appa's wishes · Communication skills</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F9,#08151F);--ink:light-dark(#0C1F2C,#E6F1F4);--soft:light-dark(#557080,#93AEB9);--card:light-dark(#FFFFFF,#0F2230);--line:light-dark(#DCE7EA,#1E3646);--red:#e8251a;--ok:light-dark(#12805C,#3FD39A);--teal:light-dark(#0B6F7A,#2FB3BD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.notes h3{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:20px}
+.notes li{margin:6px 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.steps span.now{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.clock{float:right;font:600 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--soft)}
+.panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt:active:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,transparent);border-left:4px solid var(--red)}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok)}
+.fb:empty{display:none}
+.go{margin-top:14px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:16px;width:100%}
+.go.alt{background:transparent;color:var(--teal);border:1.5px solid var(--line);margin-top:10px}
+:root[data-theme=dark] .go:not(.alt){color:#04161D}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px}
+.big div{display:grid}
+.big b{font:800 30px/1 "Inter Tight",sans-serif}
+.big small{color:var(--soft);font-size:13px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ladder span{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.ladder span b{font:800 18px "Inter Tight",sans-serif;color:var(--teal)}
+.ladder i{color:var(--soft);font-style:normal}
+.keys{margin:10px 0 0;padding-left:20px}
+.keys li{margin:6px 0}
+.fine{font-size:12.5px;color:var(--soft);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.alarm,.n.warn b{animation:none}}
+.ladder span{font-size:13.5px}
+.pt{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);font-size:14.5px;line-height:1.5}
+.pt p{margin:4px 0 0}.pt-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.pt-new{padding-top:8px;margin-top:8px!important;border-top:1px dashed color-mix(in srgb,var(--teal) 35%,transparent)}
+.pt-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--teal);font-weight:600;font-size:13.5px}
+.game{display:grid;gap:16px;margin-top:16px}
+@media(min-width:920px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"room panel" "notes panel";align-items:start}.roomwrap{grid-area:room}.panel{grid-area:panel}.notes{grid-area:notes}}
+@media(min-width:920px){.roomwrap{position:sticky;top:12px}}
+.room{--glow:#5d7a8a33;background:linear-gradient(160deg,#1a2630,#0e171e);color:#e6eef2;border-radius:20px;padding:14px;box-shadow:0 0 0 1px #ffffff14,0 18px 40px -18px var(--glow),inset 0 0 60px -10px var(--glow);transition:box-shadow 1.2s}
+.room.pulse{box-shadow:0 0 0 2px var(--glow),0 18px 40px -10px var(--glow),inset 0 0 80px 0 var(--glow)}
+.rtop{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;font-size:12.5px;color:#a9bcc6}
+.role{background:#2fb3bd26;color:#8fe3ea;border:1px solid #2fb3bd55;padding:3px 10px;border-radius:99px;font-weight:600}
+.rbody{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+@media(max-width:420px){.rbody{grid-template-columns:110px minmax(0,1fr)}}
+#face svg{display:block;width:100%;height:auto}
+#face svg g{transition:transform .8s}
+.who{font:700 16px/1.25 "Inter Tight",Inter,sans-serif}.whoL{font-size:12.5px;color:#a9bcc6}
+.cap{margin-top:8px;font-style:italic;color:#d8e4ea;font-size:14.5px}
+.say{margin-top:10px;background:#ffffff12;border-radius:12px 12px 12px 4px;padding:8px 11px;font-size:14.5px;line-height:1.45}
+.say .ta{display:block;font-size:16px;font-family:"Noto Sans Tamil","Latha","Tamil Sangam MN",Inter,sans-serif}
+.say .en{display:block;color:#a9bcc6;font-size:13px;margin-top:3px}
+.rfoot{margin-top:10px;font-size:12px;color:#8aa0ab}
+.swap{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#E2A33C 18%,transparent);border-left:4px solid #E2A33C;font-size:14.5px}
+.find{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--teal) 10%,transparent);font-size:15px}
+.sc{color:var(--soft);font-weight:400}
+.tg{width:100%;max-width:340px;height:auto;color:var(--ink);margin:4px 0 8px}
+.snd{display:grid;place-items:center;width:30px;height:26px;padding:0;border:1px solid #ffffff33;border-radius:6px;background:#ffffff10;color:#cfe3dc}.snd .x{display:none}.snd.muted .x{display:block}.snd.muted .w{display:none}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Appa's wishes</h1>
+<p>A communication station: no monitor, no tests, no drugs to choose. One family, from the OPD to the ICU, and you choose what to say. Watch the room: the face and posture of the person in front of you, and the sound around you, tell you how it's going.</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap game">
+<section class="roomwrap">
+<div class="room" id="room" aria-live="polite">
+<div class="rtop"><span id="scene"></span><span style="display:flex;gap:8px;align-items:center"><span class="role" id="role"></span><button class="snd" id="snd" type="button" aria-label="Mute the room sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></span></div>
+<div class="rbody"><div id="face"></div><div><div class="who" id="who"></div><div class="whoL" id="whoL"></div><div class="cap" id="cap"></div><div class="say" id="say"></div></div></div>
+<div class="rfoot">The room: their face, their posture, and the sound around you. No numbers until the end.</div>
+</div>
+</section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<div class="notes">
+<h3>The story so far</h3>
+<ol id="log"></ol>
+</div>
+</div>
+<p class="wrap fine">A teaching simulation with a made-up family. Every option is medically acceptable; they differ only in how things are said. Tamil lines are shown with an English translation.</p>
+</main>
+<script>
+{
+const PEOPLE={
+ appa:{name:"Mr Raghavan (Appa)",line:"74, retired Tamil teacher",skin:"#B07A55",hair:"#D9D9D9",bald:1,glasses:1,shirt:"#E9E2D0",male:1},
+ karthik:{name:"Karthik, his son",line:"40, works in Chennai",skin:"#A87050",hair:"#1E1A18",shirt:"#3D5A80",male:1},
+ meera:{name:"Dr Meera, casualty MO",line:"end of a 14-hour night shift",skin:"#9C6B4E",hair:"#231B17",shirt:"#7FA7B3",coat:1},
+ priya:{name:"Priya, his daughter",line:"on a video call from New Jersey",skin:"#B47F5C",hair:"#2A1F1A",shirt:"#8E4E7A",screen:1},
+ amma:{name:"Mrs Kamala (Amma), his wife",line:"68",skin:"#A9744F",hair:"#9A9A9A",shirt:"#B5452F",sari:1,bindi:1},
+ selvi:{name:"Sister Selvi, ICU nurse",line:"looking after him tonight",skin:"#9A6849",hair:"#201915",shirt:"#E8EEF2",cap:1}};
+
+// open: how the person looks when the scene starts (0 angry … 4 at ease); each wrong choice makes it worse, the right words let your earned trust show. d: change in trust. The best option is ok:1. Every option is clinically acceptable; they differ only in how it is said.
+const STEPS=[
+{tag:"Raising it",open:3,scene:"Medicine OPD · six months earlier",role:"OPD consultant",who:"appa",
+ ctx:"Mr Raghavan comes for his three-monthly review. His lung disease (COPD with lung fibrosis) has slowly worsened; he was admitted twice last year. Today he is stable, alone, and chatting about his grandson.",
+ q:"You think it's time to talk about what he would want if he became very ill. How do you open the conversation?",
+ opts:[
+ {t:"Ask permission, then ask what would matter most to him if he got sicker",ok:1,d:10,fb:"Right. In practice: \"Can I ask you something we haven't talked about before? If your breathing got much worse one day, what would matter most to you?\" Then listen. Ask permission, then ask about his values, not about machines. A question about what matters most opens the door; he can tell you as much or as little as he wants."},
+ {t:"Ask him directly whether he'd want a ventilator, yes or no, for the record",d:-12,fb:"A yes/no question about one machine, with no context, is frightening and hard to answer. People decide well about goals (\"at home\", \"no suffering\"), and the treatments follow from those."},
+ {t:"Leave it for today: he's well, and the topic might frighten him",d:-6,fb:"Waiting for a crisis means the conversation happens at 2 am, with a breathless patient and a frightened family. The calm OPD visit is the best time; most patients are relieved to be asked."},
+ {t:"Explain honestly that his lungs won't recover, and ask him to decide about ICU",d:-10,fb:"Unrequested prognosis numbers, followed by a demand to decide, put him on the defensive. Ask what he understands and how much he wants to know first."}],
+ say_after:{ta:"எனக்கு மெஷின் எல்லாம் வேண்டாம் டாக்டர். நிம்மதியா போகணும்.",en:"I don't want all those machines, doctor. I want to go peacefully."},
+ find:"He tells you he watched his brother die on a ventilator: \"no machines, no tubes\". A mask is fine if it helps. Above all he wants to be comfortable, with his family near."},
+{tag:"Who knows?",open:2,say_after:{ta:"சரி, பெரிசா எழுதுங்க. என் கண் சரியில்ல.",en:"All right. Write it in big letters; my eyes are bad."},scene:"Medicine OPD · same visit",role:"OPD consultant",who:"appa",
+ say:{ta:"கார்த்திக்கிட்ட இப்போ சொல்ல வேண்டாம். அவன் பயந்துடுவான்.",en:"Don't tell Karthik now. He'll get scared."},
+ q:"He asks you not to tell his son. What do you do?",
+ opts:[
+ {t:"Respect it, explain why telling Karthik helps, and write his wishes down",ok:1,d:10,fb:"Right. In practice: Respect it, and explain why it helps: \"If you can't speak one day, Karthik will be asked. It's kinder to him if he already knows.\" Offer to talk with them together, write his wishes in the OPD book in his words, and mention that he can make a formal advance directive. His information is his. You don't override him, but you show him why sharing protects his son, and you make sure his words are recorded where any doctor will find them."},
+ {t:"Phone Karthik after the visit: in a crisis, families must already know",d:-14,fb:"That breaks his confidence. An adult with capacity decides who is told; your job is to encourage him, not to go around him."},
+ {t:"Agree, keep it between you, and leave it out of the notes for his privacy",d:-8,fb:"Then his wish is lost. When he can't speak, nobody will know it. Write it down, in his own words."},
+ {t:"Explain that a wish only counts if it's signed in front of a magistrate",d:-6,fb:"A formal advance directive is useful, but his recorded wishes still guide the team. Making it sound legalistic stops the conversation."}],
+ find:"Written in his OPD book: \"Does not want intubation or CPR. Mask ventilation acceptable. Wants comfort and family. Will tell son.\""},
+{tag:"2 am",open:0,say_after:{en:"He never told me this."},scene:"Casualty · five months later, 2 am",role:"Casualty medical officer",who:"karthik",
+ ctx:"Mr Raghavan is brought in very breathless. The team has started mask ventilation (NIV). His son Karthik arrived from Chennai an hour ago; his wife is beside him, clutching the OPD book.",
+ say:{en:"Why is he only on a mask? Put him on the ventilator! Do everything, I don't care about cost!"},
+ q:"Karthik is shouting at the foot of the trolley. What do you do first?",
+ opts:[
+ {t:"Step closer, lower your voice, and name his fear before explaining",ok:1,d:10,fb:"Right. In practice: Step closer, lower your voice, and acknowledge him: \"You're frightened for your father, and you came all this way tonight. Let me tell you what we're doing, and what he told us.\" Anger here is fear. Naming the emotion and lowering your own voice brings him down faster than any explanation."},
+ {t:"Ask him firmly but politely to calm down, so the team can work",d:-10,fb:"\"Calm down\" tells a frightened son his fear is the problem. It nearly always escalates."},
+ {t:"Tell him plainly that his father refused the ventilator, so it won't happen",d:-14,fb:"True, but delivered as a verdict, before he has understood anything, it sounds like the hospital has given up on his father."},
+ {t:"Ask security to take him outside until he's ready to talk calmly",d:-12,fb:"Security is for violence, not distress. He needs information and someone to listen."}],
+ find:"Karthik stops shouting. His mother hands you the OPD book. He reads it, and his face changes."},
+{tag:"Appa's voice",open:1,say_after:{ta:"அவர்கிட்டயே கேட்டதுக்கு நன்றி டாக்டர்.",en:"Thank you for asking him himself, doctor."},scene:"Casualty · 2:15 am",role:"Casualty medical officer",who:"amma",
+ say:{ta:"டாக்டர், அவருக்கு ஒண்ணும் ஆகாதுல்ல?",en:"Doctor, nothing will happen to him, right?"},
+ q:"Karthik says his father \"wasn't thinking straight\" when he said it. Appa is breathless on the mask but awake. How do you go on?",
+ opts:[
+ {t:"Ask Appa himself, in Tamil, with short yes/no questions; then offer a trial",ok:1,d:12,fb:"Right. In practice: Ask Appa himself, in Tamil, with short yes/no questions: \"அப்பா, இந்த மாஸ்க் ஓகேவா? தொண்டையில குழாய் வேண்டாமா?\" (Appa, is this mask okay? No tube in your throat?) Then suggest a trial: the mask in ICU for 48 hours, reviewed with the family. He can still answer, so he decides. Short questions in his own language respect his breathlessness. A time-limited trial gives Karthik something to hold on to without going against his father."},
+ {t:"Ask Karthik to decide, since his father is too breathless to talk",d:-12,fb:"Breathless isn't the same as lacking capacity. Asking the son puts an unfair weight on him, and bypasses a patient who can still nod."},
+ {t:"Explain that the OPD note is legally binding, so the decision is made",d:-10,fb:"An OPD note records his wishes; it isn't a court order. Using the law to end a conversation leaves the family feeling overruled, not heard."},
+ {t:"Agree to intubate if he worsens, to keep the family together tonight",d:-14,fb:"That goes against what the patient himself said, and he is awake and can still say it again."}],
+ find:"Appa nods at the mask. At \"tube\" he shakes his head and squeezes Karthik's hand: \"குழாய்... வேண்டாம்.\" (Tube... no.) Karthik, in tears, agrees to 48 hours on the mask in ICU, then a family meeting. Amma holds your hand: \"Thank you for asking him.\""},
+{tag:"Handover",open:1,scene:"Phone handover · 3 am",role:"ICU registrar",who:"meera",
+ ctx:"You are now the ICU registrar. The casualty MO calls to hand over.",
+ say:{en:"74-year-old man, COPD with fibrosis, type 2 respiratory failure, on NIV. Full code. Family is aware. Can you take him now? I have four more patients."},
+ q:"Something doesn't fit. How do you respond?",
+ opts:[
+ {t:"Accept him, but ask what exactly the family knows, and read the plan back",ok:1,d:10,fb:"Right. In practice: \"Thanks, I'll take him. Two quick checks: you said full code. Has he or the family said anything about intubation or CPR? And what exactly is the family aware of?\" Then read the plan back. \"Full code\" and \"family aware\" are labels, not information. One specific question, asked without blame, and a read-back, catch the gap."},
+ {t:"Accept him: the MO has four more patients, and the handover sounds clear",d:-12,fb:"You'd accept a handover that contradicts the patient's own wishes, and the ICU would plan to intubate a man who refused it."},
+ {t:"Refuse until the notes are complete; casualty often sends half a story",d:-12,fb:"Blame and a refusal delay a sick patient and make the next handover worse. Ask; don't accuse."},
+ {t:"Accept him, and read the full casualty notes carefully when he arrives",d:-6,fb:"The notes are often the last thing written on a busy night. The handover is your chance to ask."}],
+ say_after:{en:"Oh, sorry. Yes, no intubation, no CPR, it's in his OPD book. The son agreed to 48 hours on the mask. I didn't write it yet."},
+ find:"Read back and agreed: \"NIV ceiling of care: no intubation, no CPR. 48-hour trial, family meeting on day 2.\" Dr Meera: \"Thank you. I'm sorry, it's been a terrible night.\" You write it in the ICU notes before he arrives."},
+{tag:"Meeting",open:2,scene:"ICU · day 2, family meeting",role:"ICU registrar",who:"priya",
+ ctx:"Day 2. Karthik and Amma are here; his daughter Priya joins on video from New Jersey, where it's midnight.",
+ q:"How do you set up the meeting?",
+ opts:[
+ {t:"A quiet room, everyone introduced; ask what they understand first",ok:1,d:10,fb:"Right. In practice: A quiet room, phones on silent, Priya on the tablet facing everyone. Introduce yourself and the nurse, ask each person to say who they are, and start with: \"Before I update you, can you tell me what you understand so far?\" A private place, everyone introduced, and asking what they understand first: that tells you where to start, and lets the absent daughter catch up without being talked over."},
+ {t:"At the bedside on the ward round, so Appa can hear and take part",d:-8,fb:"The bedside, with other patients and staff around, isn't private, and he is too breathless to take part. Meet in a room and visit him afterwards."},
+ {t:"Start with the medical update, and let Priya ask her brother later",d:-10,fb:"Leaving out the family member who is furthest away is how families split. Include her, and ask before you tell."},
+ {t:"Ask Karthik to update Priya himself, so she hears it from family",d:-8,fb:"Second-hand news, passed on by a grieving brother, is how misunderstandings start. Hear her directly."}],
+ say_after:{en:"Why was I not told he was this sick? Why is my father not on a ventilator? In the US they would do everything!"},
+ find:"Priya is angry and crying. Karthik looks at the floor."},
+{tag:"Anger",open:0,scene:"ICU · day 2, family meeting",role:"ICU registrar",who:"priya",
+ say:{en:"You people just decided to let him die. Nobody asked me!"},
+ q:"What do you say to Priya?",
+ opts:[
+ {t:"Acknowledge her pain at being so far away, then read his own words",ok:1,d:12,fb:"Right. In practice: \"I can hear how hard this is, being so far away, and finding out like this. You should have been part of it.\" Pause. \"Can I tell you what your father told us himself?\" Then read his words from the OPD book. Name the emotion, legitimise it, and only then give information. His own words, read aloud, carry more weight than anything you could argue."},
+ {t:"Explain kindly that practice in India differs from that in the US",d:-12,fb:"That turns her grief into a cultural argument. She'll stop listening."},
+ {t:"Tell her that her brother agreed, and suggest she talks to him",d:-14,fb:"That makes Karthik the villain in front of his family, and makes the decision about who agreed rather than what Appa wanted."},
+ {t:"Agree that casualty should have called her, and apologise for them",d:-10,fb:"Blaming colleagues to the family destroys their trust in the whole hospital, including you. Take responsibility for what happens from now on."}],
+ say_after:{en:"He said that? He never told me. He only ever asked about my children."},
+ find:"Priya listens to her father's words twice. Karthik says quietly: \"He said it to me in casualty too. He squeezed my hand.\" The siblings look at each other for the first time."},
+{tag:"Colleague",open:2,say_after:{en:"Sorry, doctor, nobody told me about the plan. Thank you for telling me outside."},scene:"ICU · day 2, family meeting",role:"ICU registrar",who:"selvi",
+ say:{en:"Doctor, his CO₂ is still high. Shouldn't we just intubate him?"},
+ q:"In the middle of the meeting, the nurse says this in front of the family. What do you do?",
+ opts:[
+ {t:"Thank her, step outside briefly to talk, and come back with one plan",ok:1,d:10,fb:"Right. In practice: \"That's an important point, Sister. Let's talk for a minute outside.\" Step out, explain the agreed plan and listen to her concern; then come back together and say: \"We are one team, and the plan is the same.\" Her concern is genuine, and she may have missed the handover. Disagreements within the team are settled away from the family; you return with one message."},
+ {t:"Ask her politely to hold her questions until the meeting has ended",d:-12,fb:"Silencing her in front of the family, however politely, tells them the team is divided, and shuts out someone who may see things you don't."},
+ {t:"Carry on with the meeting, and talk to her about it afterwards",d:-8,fb:"The family heard her. If you ignore it, they'll wonder what you're hiding."},
+ {t:"Agree it's worth reconsidering, and discuss intubation with the family",d:-14,fb:"Reopening the plan in front of the family, against the patient's stated wishes, undoes everything you've just built."}],
+ find:"Outside, Sister Selvi says she hadn't been told about the ceiling of care. You apologise for the gap, update the nursing chart together, and go back in side by side."},
+{tag:"Bad news",open:2,scene:"ICU · day 3, morning",role:"ICU registrar",who:"karthik",
+ ctx:"After 48 hours on the mask, he is getting worse: more drowsy, more exhausted. The trial hasn't worked. The family is in the meeting room again; Priya is on video.",
+ q:"How do you begin?",
+ opts:[
+ {t:"Sit down, give a warning shot, say it in plain words, then pause",ok:1,d:12,fb:"Right. In practice: Sit down, wait until they're settled, and give a warning shot: \"I'm afraid I don't have good news.\" Pause. Then, in plain words: \"Despite two days on the mask, his breathing is getting weaker, and he's becoming more tired and drowsy.\" Then stop and wait. A warning shot gives them a second to brace. Plain words, then silence: the family will tell you what they need next."},
+ {t:"Give them the latest blood gas results, so they see exactly how he is",d:-10,fb:"Numbers and jargon hide the message. They'll nod, and leave not knowing their father is dying."},
+ {t:"Tell them gently that there's nothing more that can be done for him",d:-14,fb:"This is almost never true and is heard as abandonment. There is a lot more to do: for his comfort, his dignity and his family."},
+ {t:"Stay positive: tell them he's a fighter and needs a few more days",d:-10,fb:"False hope delays goodbyes. Honest news, delivered kindly, gives them time with him."}],
+ find:"Silence. Amma begins to cry quietly."},
+{tag:"Silence",open:1,say_after:{ta:"இப்போ என்ன ஆகும்னு சொல்லுங்க.",en:"Tell us what happens now."},scene:"ICU · day 3, morning",role:"ICU registrar",who:"amma",
+ say:{ta:"அவர் கஷ்டப்படக்கூடாது. அது போதும் எனக்கு.",en:"He shouldn't suffer. That's enough for me."},
+ q:"Amma is crying. What do you do?",
+ opts:[
+ {t:"Say nothing for a while; offer the tissues and stay seated",ok:1,d:12,fb:"Right. In practice: Say nothing for a while. Offer the tissues, stay seated, and let the silence be. Silence is not a gap to fill. Staying with her, without talking, tells her you aren't in a hurry and that her grief belongs here."},
+ {t:"Gently go on with the plan, so the meeting doesn't drag on for her",d:-10,fb:"Information given while someone is overwhelmed isn't heard. Wait until she looks up."},
+ {t:"Comfort her: \"Please don't cry, Amma. Be strong for him.\"",d:-10,fb:"Telling someone not to cry tells them their grief is a problem. Let her cry."},
+ {t:"Tell her you'll give her some time, and quietly leave the room",d:-6,fb:"Sometimes families want privacy, but leaving without saying when you'll come back can feel like being abandoned. Ask first, and give a time."}],
+ find:"After a minute, Amma wipes her eyes and looks at you: \"Tell us what happens now.\""},
+{tag:"Comfort",open:1,say_after:{en:"Thank you. I think Appa would have wanted this."},scene:"ICU · day 3, morning",role:"ICU registrar",who:"karthik",
+ say:{en:"If we stop now, are we killing him? Did I fail him by agreeing?"},
+ q:"How do you answer Karthik?",
+ opts:[
+ {t:"Tell him he didn't fail his father, reframe it as comfort, and recommend",ok:1,d:12,fb:"Right. In practice: \"You didn't fail him. You did exactly what he asked of you, and that took courage. We're not stopping care; we're changing its focus to his comfort.\" Then make a recommendation: keep the mask only while it helps, medicine for breathlessness, no CPR, open visiting. Relieve the guilt, reframe (comfort is active care) and recommend: the medical team carries the decision, so the family doesn't have to."},
+ {t:"Explain the options clearly, and ask the family to decide by this evening",d:-12,fb:"Handing the whole decision to a grieving son leaves him feeling he chose his father's death. Recommend a plan based on his father's wishes."},
+ {t:"Explain honestly that without a ventilator he will die; it's their choice",d:-14,fb:"Technically true, but it frames comfort care as killing. It's the worst message for a son who already feels guilty."},
+ {t:"Reassure him that he shouldn't think like that, and move on to the plan",d:-8,fb:"Brushing past his question leaves the guilt untouched. Answer it directly."}],
+ find:"Comfort-focused care agreed and documented: no CPR, the mask for comfort only, medicine for breathlessness, open visiting. Priya: \"Please keep the tablet near him. I want him to hear my voice.\""},
+{tag:"Last hours",open:2,say_after:{ta:"ரொம்ப நன்றி டாக்டர்.",en:"Thank you so much, doctor."},scene:"ICU · day 4, evening",role:"ICU registrar",who:"amma",
+ say:{ta:"உதட்டுல கொஞ்சம் துளசி தண்ணி வைக்கலாமா? சாமி பாட்டு பாடலாமா?",en:"Can we put a little tulsi water on his lips? Can we sing a prayer?"},
+ q:"He's now drowsy and comfortable. Amma asks this. What do you say?",
+ opts:[
+ {t:"Say yes, make space and time, and explain what they may see",ok:1,d:10,fb:"Right. In practice: \"Of course.\" Arrange a screen and a chair, relax visiting for the family, and explain gently what they may see: breathing that changes and pauses, cool hands. Tell them it's expected, and that he's comfortable. Rituals give families a role at the bedside. Explaining what dying looks like stops the changes from frightening them."},
+ {t:"Explain the ICU visiting rules: two visitors, for ten minutes",d:-12,fb:"Visiting rules exist for the unit's work, not for a dying patient's last hours. Bend them."},
+ {t:"Say yes, but ask them to finish before the doctors' round starts",d:-8,fb:"Rushing a prayer tells the family their father's last hours fit around your schedule."},
+ {t:"Explain that giving him water by mouth isn't safe any more",d:-6,fb:"A few drops on the lips are safe, and refusing them on technical grounds misses what the ritual means. Say yes, and show them how."}],
+ find:"The family sits around him. Amma sings softly; Priya's voice comes from the tablet."},
+{tag:"Telling",open:2,say_after:{en:"Can I see him?"},scene:"ICU · day 5, 4 am",role:"ICU registrar",who:"karthik",
+ ctx:"Mr Raghavan died peacefully at 3:50 am. Karthik had stepped out to the waiting area and didn't see it.",
+ q:"How do you tell Karthik?",
+ opts:[
+ {t:"In a quiet room, sitting down, say \"died\", then pause",ok:1,d:12,fb:"Right. In practice: Take him to a quiet room and sit down. \"Karthik, I'm sorry. Your father died a few minutes ago. He was peaceful, and your mother was holding his hand.\" Pause, then ask whether he'd like to see him. Use the word \"died\": euphemisms leave room for doubt. Details of a peaceful death are a gift the family remembers for years."},
+ {t:"In the corridor, gently: \"I'm so sorry, we lost him.\"",d:-10,fb:"\"Lost\" is ambiguous, and the corridor is public. Find a room, sit down and say \"died\"."},
+ {t:"Say \"We tried our best, I'm sorry\", then go back to the unit",d:-12,fb:"Leaving straight away feels like abandonment. Stay a few minutes: the questions come after the first shock."},
+ {t:"Ask the nurse to tell him while you write the death summary",d:-12,fb:"The family remembers who told them. It should be the doctor who looked after him."}],
+ find:"Karthik sits with his father for a long time, then thanks the team. Sister Selvi helps the family wash and dress him in his white veshti."},
+{tag:"Afterwards",open:1,say_after:{en:"He'd have liked that you remembered his words."},scene:"Medicine OPD · six weeks later",role:"OPD consultant",who:"karthik",
+ ctx:"Karthik comes to your OPD for his own blood pressure. At the end he says:",
+ say:{en:"Doctor, I keep thinking: maybe if we'd put him on the ventilator..."},
+ q:"What do you say?",
+ opts:[
+ {t:"Put the pen down, ask him to tell you more, and listen",ok:1,d:10,fb:"Right. In practice: Put the pen down and turn to him. \"That's a very common thought after losing a parent. Can you tell me more about it?\" Listen; remind him gently that he honoured his father's own wish; ask how he and his mother are coping, and how they're sleeping and eating; offer to see them again. Grief often comes as doubt. Listen first, reassure from the facts, and look after the family: bereavement is part of the care."},
+ {t:"Reassure him kindly: \"Don't dwell on it. It's over now.\"",d:-10,fb:"That closes the door on grief he is trying to share."},
+ {t:"Tell him his BP is fine, and book the next review",d:-12,fb:"He raised his father's death at the end of the visit, and that was his real reason for coming."},
+ {t:"Agree honestly that a ventilator might have given him more days",d:-14,fb:"That plants guilt that may stay with him for years, and ignores what his father wanted."}],
+ find:"Karthik is quiet for a while, then smiles for the first time. He asks if he can bring his mother to see you next week."}];
+const INTRO="Mr Raghavan, 74, a retired Tamil teacher with advanced COPD and lung fibrosis. You'll meet him and his family over six months: in the OPD, in casualty, in the ICU, and afterwards. You'll switch roles as the story moves.";
+
+const $=i=>document.getElementById(i);
+const inApp=window.parent!==window;
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const START=55,GAIN=5;
+const fresh=()=>({step:0,orders:STEPS.map(s=>shuffle(s.opts.length)),tried:STEPS.map(()=>[]),solved:false,w:0,trust:START,hist:[START],over:false,done:false,fb:null,reported:false,pulse:0});
+let S;
+const clamp=v=>Math.max(0,Math.min(100,v));
+const mood=t=>t>=80?4:t>=62?3:t>=45?2:t>=28?1:0;
+const CAP={
+ _:["Stands up, voice raised. Turns towards the door.","Arms crossed, looking away.","Listening, but guarded.","Nods slowly and leans in.","Calmer. Holds your gaze."],
+ appa:["Pulls back in the chair. Won't say more.","Looks away and goes quiet.","Polite, but guarded.","Nods, and starts to talk.","Relaxed. Talks freely, even jokes."],
+ meera:["Curt and defensive.","Sighs. In a hurry to hang up.","Listening.","Open, relieved to be asked.","Grateful. Thinks it through with you."],
+ priya:["Voice raised. Threatens to end the call.","Arms crossed, looking away from the camera.","Listening, but guarded.","Leans towards the camera, nodding.","Calmer. Wipes her eyes and listens."],
+ amma:["Sobbing; she can't look at you.","Crying quietly, looking down.","Listening, wiping her eyes.","Nods, and holds your hand.","Calmer. Looks at you with trust."],
+ selvi:["Tight-lipped. Turns back to the monitor.","Looks hurt; stops talking.","Listening.","Nods. Asks a question.","Relieved. Works with you."]};
+const ROOMC=["#3a1f22","#33262a","#26303a","#203a3a","#2c3a2a"];
+
+// A simple drawn portrait whose face and posture follow the trust score.
+function portrait(id,m,tears){const p=PEOPLE[id],W=240;
+ // Amma grieves rather than rages: brows lift in the middle, no crossed arms, no shouting mouth.
+ const sad=id==="amma"&&m<=1;
+ const brow=sad?[8]:[[-9,8],[-6,5],[0,0],[2,-1],[3,-2]][m],mouth=sad?-5:[-7,-4,0,4,7][m],lean=sad?-3:[-8,-4,0,4,8][m];
+ const ey=104,eyeH=m===0?2.2:m===1?2.8:3.4;
+ let s=`<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${p.name}: ${capFor(id,m)}"><rect width="${W}" height="${W}" rx="18" fill="${ROOMC[m]}"/>`;
+ if(p.screen)s+=`<rect x="14" y="14" width="212" height="212" rx="14" fill="#11161c" stroke="#55606b" stroke-width="5"/><circle cx="120" cy="22" r="2.5" fill="#55606b"/>`;
+ s+=`<g transform="translate(0 ${-lean*.4}) rotate(${m<=1&&!p.screen&&!sad?(m?-4:-7):0} 120 200)">`;
+ // body
+ s+=`<path d="M40 240 Q48 168 120 160 Q192 168 200 240Z" fill="${p.shirt}"/>`;
+ if(p.coat)s+=`<path d="M60 240 L90 168 L120 205 L150 168 L180 240Z" fill="#f4f6f8"/><path d="M104 172 L120 205 L136 172" fill="${p.shirt}"/>`;
+ if(p.sari)s+=`<path d="M70 240 Q100 175 170 166 L190 190 Q140 196 110 240Z" fill="#E2A33C" opacity=".9"/>`;
+ if(m<=1&&!p.screen&&!sad)s+=`<path d="M62 214 Q120 188 178 214 L178 232 Q120 208 62 232Z" fill="${p.skin}" stroke="#0003"/><path d="M62 214 Q120 196 178 214" stroke="${p.shirt}" stroke-width="10" fill="none" opacity=".8"/>`;
+ // neck and head
+ s+=`<rect x="106" y="138" width="28" height="30" rx="10" fill="${p.skin}"/><ellipse cx="120" cy="102" rx="44" ry="52" fill="${p.skin}"/>`;
+ if(p.bald)s+=`<path d="M78 92 Q76 120 84 128 M162 92 Q164 120 156 128" stroke="${p.hair}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+ else if(p.male)s+=`<path d="M76 98 Q74 50 120 48 Q168 48 164 98 Q160 70 120 68 Q86 68 76 98Z" fill="${p.hair}"/>`;
+ else s+=`<path d="M74 104 Q70 46 120 46 Q170 46 166 104 Q160 66 122 62 L120 74 L116 62 Q82 66 74 104Z" fill="${p.hair}"/><circle cx="120" cy="44" r="14" fill="${p.hair}"/>`;
+ if(p.cap)s+=`<path d="M86 60 Q120 36 154 60 L150 70 Q120 58 90 70Z" fill="#fff"/>`;
+ if(p.bindi)s+=`<circle cx="120" cy="84" r="3.2" fill="#B3261E"/>`;
+ // brows and eyes
+ s+=`<path d="M93 ${90+brow[0]*.0} L111 ${90-brow[0]*.6}" stroke="#2a1d17" stroke-width="3.4" stroke-linecap="round"/><path d="M129 ${90-brow[0]*.6} L147 ${90}" stroke="#2a1d17" stroke-width="3.4" stroke-linecap="round"/>`;
+ const look=m===1?-5:0;
+ s+=`<ellipse cx="${102+look}" cy="${ey}" rx="4" ry="${eyeH}" fill="#1b1410"/><ellipse cx="${138+look}" cy="${ey}" rx="4" ry="${eyeH}" fill="#1b1410"/>`;
+ if(p.glasses)s+=`<g stroke="#2d2d2d" stroke-width="2.4" fill="none"><circle cx="102" cy="${ey}" r="12"/><circle cx="138" cy="${ey}" r="12"/><path d="M114 ${ey} L126 ${ey}"/></g>`;
+ if(tears)s+=`<path d="M99 ${ey+7} q-3 9 0 12 q3 -3 0 -12Z M141 ${ey+7} q-3 9 0 12 q3 -3 0 -12Z" fill="#9fd3ff"/>`;
+ // nose and mouth
+ s+=`<path d="M120 108 Q116 122 122 124" stroke="#0004" stroke-width="2.4" fill="none"/>`;
+ s+=m===0&&!sad?`<ellipse cx="120" cy="134" rx="10" ry="6" fill="#4a1d18"/>`:`<path d="M104 ${134-mouth*.2} Q120 ${134+mouth} 136 ${134-mouth*.2}" stroke="#4a1d18" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+ if(p.male&&!p.bald&&id==="karthik")s+=`<path d="M96 126 Q120 150 144 126 Q140 148 120 152 Q100 148 96 126Z" fill="${p.hair}" opacity=".35"/>`;
+ s+=`</g></svg>`;return s}
+const capFor=(id,m)=>(CAP[id]||CAP._)[m];
+
+// The room's sound: a quiet ward hum; a low tension drone and corridor voices that rise as trust falls;
+// a soft chime when a choice lands well, a dull thud when it doesn't.
+const Room=(()=>{let ac=null,on=true,nodes=null,t=0;
+ try{on=localStorage.getItem("iceq.sound")!=="0"}catch(e){}
+ function noise(sec,brown){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);let last=0;
+  for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}return b}
+ function build(){const m=ac.createGain();m.gain.value=1;m.connect(ac.destination);
+  const hum=ac.createBufferSource();hum.buffer=noise(3,1);hum.loop=true;const hl=ac.createBiquadFilter();hl.type="lowpass";hl.frequency.value=320;const hg=ac.createGain();hg.gain.value=.05;hum.connect(hl);hl.connect(hg);hg.connect(m);hum.start();
+  const dg=ac.createGain();dg.gain.value=0;const dl=ac.createBiquadFilter();dl.type="lowpass";dl.frequency.value=380;dl.connect(dg);dg.connect(m);
+  [55,58.3,110.4].forEach((f,i)=>{const o=ac.createOscillator();o.type=i===2?"triangle":"sine";o.frequency.value=f;const g=ac.createGain();g.gain.value=i===2?.25:.5;o.connect(g);g.connect(dl);o.start()});
+  const mu=ac.createBufferSource();mu.buffer=noise(4,0);mu.loop=true;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.frequency.value=520;bp.Q.value=1.4;const mg=ac.createGain();mg.gain.value=0;
+  const lfo=ac.createOscillator();lfo.frequency.value=1.7;const lg=ac.createGain();lg.gain.value=0;lfo.connect(lg);lg.connect(mg.gain);lfo.start();
+  mu.connect(bp);bp.connect(mg);mg.connect(m);mu.start();nodes={m,dg,mg,lg}}
+ function apply(){if(!nodes)return;const n=ac.currentTime;
+  nodes.dg.gain.setTargetAtTime(.11*Math.pow(t,1.4),n,1.2);const v=Math.max(0,t-.45)/.55;nodes.mg.gain.setTargetAtTime(.05*v,n,1.5);nodes.lg.gain.setTargetAtTime(.04*v,n,1.5)}
+ function tone(f,d,g,type){if(!ready())return;const n=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type=type||"sine";o.frequency.value=f;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.02);a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a);a.connect(nodes.m);o.start(n);o.stop(n+d+.05)}
+ const ready=()=>ac&&on&&nodes&&ac.state==="running"&&!document.hidden;
+ function start(){if(!on)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();build();apply()}if(ac.state!=="running")ac.resume()}catch(e){ac=null}}
+ function paint(){const b=$("snd");if(!b)return;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"Mute the room sound":"Turn the room sound on")}
+ document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+ return{start,paint,
+  toggle(){on=!on;try{localStorage.setItem("iceq.sound",on?"1":"0")}catch(e){}if(on)start();else if(ac)ac.suspend();paint()},
+  set(trust){t=Math.max(0,Math.min(1,(72-trust)/62));apply()},
+  good(){tone(660,1.1,.05);setTimeout(()=>tone(990,1.2,.035),110)},
+  bad(){tone(72,.45,.16);tone(110,.3,.05,"triangle")}}})();
+document.addEventListener("pointerdown",Room.start,true);
+
+const cur=()=>STEPS[S.step];
+// What the room shows: the mood the scene opens with, worse with each wrong choice, until the right words let earned trust show.
+const level=()=>S.over?0:S.solved?mood(S.trust):Math.max(0,Math.min(cur().open??2,mood(S.trust))-S.tried[S.step].length);
+const feel=()=>[8,30,50,70,90][level()];
+function renderRoom(){const s=cur(),m=level(),p=PEOPLE[s.who];
+ const tears=!p.male&&s.who!=="meera"&&s.who!=="selvi"&&(m<=1||(s.tag==="Silence"&&!S.solved));
+ $("scene").textContent=s.scene;$("role").textContent="You: "+s.role;
+ $("face").innerHTML=portrait(s.who,m,tears);
+ $("who").textContent=p.name;$("whoL").textContent=p.line;
+ $("cap").textContent=S.over?"Gets up: \"I want to speak to a different doctor.\"":capFor(s.who,m);
+ const say=S.solved?s.say_after:s.say;
+ $("say").innerHTML=say?`${say.ta?`<span class="ta" lang="ta">${say.ta}</span><span class="en">${say.en}</span>`:`<span class="en1">“${say.en}”</span>`}`:"";
+ $("say").hidden=!say;
+ $("room").style.setProperty("--glow",["#e8251a55","#e8851a40","#5d7a8a33","#2fb3bd40","#3fd39a55"][m]);
+ $("room").classList.toggle("pulse",!!S.pulse);
+ Room.set(feel())}
+
+function renderLog(){let h=`<li>${INTRO}</li>`;
+ STEPS.forEach((s,i)=>{if(i<S.step||(i===S.step&&S.solved))h+=`<li><b>${s.tag}</b> <span class="sc">(${s.scene})</span>: ${s.find}</li>`});
+ $("log").innerHTML=h}
+
+function renderPanel(){const p=$("panel");
+ if(S.over||S.done)return debrief(p);
+ const s=cur(),o=S.orders[S.step],tr=S.tried[S.step],prev=S.step?STEPS[S.step-1]:null;
+ const roleNew=prev&&prev.role!==s.role;
+ p.innerHTML=`<div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ ${roleNew?`<div class="swap">Role change: you are now the <b>${s.role}</b>.</div>`:""}
+ ${s.ctx?`<div class="pt"><span class="pt-h">${s.scene}</span><p>${s.ctx}</p></div>`:""}
+ <h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<div class="find">${s.find}</div><button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
+ p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+ if(S.solved)$("next").onclick=next}
+
+function report(){if(S.reported||!inApp)return;S.reported=true;
+ const first=STEPS.filter((s,i)=>S.tried[i].length===1).length;
+ window.parent.postMessage({type:"iceq-result",firstTry:first,total:STEPS.length,wrong:S.w,survived:!S.over},"*")}
+
+function graph(){const h=S.hist,w=300,H=90,x=i=>8+i*(w-16)/Math.max(1,h.length-1),y=v=>H-6-(v/100)*(H-12);
+ return`<svg class="tg" viewBox="0 0 ${w} ${H}" role="img" aria-label="Trust from ${h[0]} to ${h[h.length-1]}"><line x1="8" x2="${w-8}" y1="${y(50)}" y2="${y(50)}" stroke="currentColor" opacity=".2" stroke-dasharray="3 4"/><polyline fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" points="${h.map((v,i)=>x(i)+","+y(v)).join(" ")}"/><circle cx="${x(h.length-1)}" cy="${y(h[h.length-1])}" r="4" fill="var(--teal)"/></svg>`}
+
+function debrief(p){const first=STEPS.filter((s,i)=>S.tried[i].length===1).length,t=Math.round(S.trust);
+ const grade=S.over?"Trust broken":t>=85&&S.w<=2?"The family trusted you":t>=60?"Good, with some bumps":"Review the conversations";
+ p.innerHTML=`<h2>${grade}</h2>
+ <p>${S.over?"The family asked for a different doctor. Every conversation is recoverable: try again and watch the room.":"Here's how the room responded to you, from the OPD to the last conversation."}</p>
+ <div class="big"><div><b>${t}</b><small>final trust (started at ${START})</small></div><div><b>${first}/${STEPS.length}</b><small>best words first time</small></div><div><b>${S.w}</b><small>${S.w===1?"misstep":"missteps"}</small></div></div>
+ ${graph()}
+ <div class="rows">${STEPS.map((s,i)=>`<div class="row"><span>${s.tag} <small class="sc">· ${s.role}</small></span><b style="color:${S.tried[i].length===1?"var(--ok)":S.tried[i].length?"var(--red)":"var(--soft)"}">${S.tried[i].length===0?"not reached":S.tried[i].length===1?"first try":S.tried[i].length+" tries"}</b></div>`).join("")}</div>
+ <h3>The words that work</h3>
+ <ul class="keys">
+ <li><b>Ask before you tell</b>: "What do you understand so far?" "Can I ask you something?"</li>
+ <li><b>Name the emotion</b> before giving facts: "You're frightened for your father." Anger is usually fear.</li>
+ <li><b>Values first, machines later</b>: "What matters most to you?" Write the answer in the patient's own words.</li>
+ <li><b>Handover</b>: labels such as "full code" or "family aware" hide information. Ask what exactly, and read it back.</li>
+ <li><b>One team</b>: settle disagreements away from the family; never blame a colleague to them.</li>
+ <li><b>Bad news</b>: warning shot, plain words, then silence. Say "died", not "lost".</li>
+ <li><b>Recommend</b>: don't hand a grieving family the whole decision. "We're changing the focus to comfort", never "nothing more can be done".</li>
+ </ul>
+ <button class="go" id="again">Play again</button>${inApp?`<button class="go alt" id="exit">Back to set</button>`:""}`;
+ $("again").onclick=()=>{S=fresh();all();window.scrollTo({top:0,behavior:"smooth"})};
+ if(inApp)$("exit").onclick=()=>window.parent.postMessage({type:"iceq-close"},"*");
+ report()}
+
+function pick(j){const s=cur(),x=s.opts[j];S.tried[S.step].push(j);
+ S.trust=clamp(S.trust+(x.ok?GAIN:x.d));S.hist.push(S.trust);
+ if(x.ok){S.solved=true;S.fb={c:"good",t:x.fb};Room.good()}
+ else{S.w++;S.fb={c:"bad",t:x.fb};Room.bad();if(S.trust<=8)S.over=true}
+ S.pulse=1;all();setTimeout(()=>{S.pulse=0;$("room").classList.remove("pulse")},700);
+ if(S.over)window.scrollTo({top:0,behavior:"smooth"});
+ else{const f=document.querySelector(S.solved?".find":".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
+function all(){renderRoom();renderLog();renderPanel()}
+$("snd").onclick=Room.toggle;Room.paint();
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
+S=fresh();all();
+
+}
+</script>
+</body>
+</html>

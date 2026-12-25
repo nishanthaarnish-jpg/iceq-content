@@ -30,23 +30,30 @@
       "needs": 1
     },
     {
+      "id": "comm",
+      "status": "live",
+      "rev": "d7da5b241f",
+      "file": "sets/comm.json",
+      "needs": 1
+    },
+    {
       "id": "coming-1",
       "status": "live",
-      "rev": "b7936404d2",
+      "rev": "cba626bfa6",
       "file": "sets/coming-1.json",
       "needs": 1
     },
     {
       "id": "coming-2",
       "status": "live",
-      "rev": "e7db0a41b6",
+      "rev": "967ebd1c65",
       "file": "sets/coming-2.json",
       "needs": 1
     },
     {
       "id": "coming-3",
       "status": "live",
-      "rev": "88a9f4f400",
+      "rev": "044b376d66",
       "file": "sets/coming-3.json",
       "needs": 1
     }
