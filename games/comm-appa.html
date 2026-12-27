@@ -357,7 +357,7 @@ function renderPanel(){const p=$("panel");
  if(S.over||S.done)return debrief(p);
  const s=cur(),o=S.orders[S.step],tr=S.tried[S.step],prev=S.step?STEPS[S.step-1]:null;
  const roleNew=prev&&prev.role!==s.role;
- p.innerHTML=`<div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ p.innerHTML=`<div class="steps">${STEPS.map((x,i)=>{const d=i<S.step||(i===S.step&&S.solved);return `<span class="${d?"done":i===S.step?"now":""}">${d?x.tag:i+1}</span>`}).join("")}</div>
  ${roleNew?`<div class="swap">Role change: you are now the <b>${s.role}</b>.</div>`:""}
  ${s.ctx?`<div class="pt"><span class="pt-h">${s.scene}</span><p>${s.ctx}</p></div>`:""}
  <h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>

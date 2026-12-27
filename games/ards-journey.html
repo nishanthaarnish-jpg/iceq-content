@@ -307,7 +307,7 @@ function patientCard(){const prev=S.step>0?STEPS[S.step-1]:null;
 function renderPanel(){const p=$("panel");
  if(S.over||S.done)return debrief(p);
  const s=STEPS[S.step],o=S.orders[S.step],tr=S.tried[S.step];
- p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>`<span class="${i<S.step||(i===S.step&&S.solved)?"done":i===S.step?"now":""}">${x.tag}</span>`).join("")}</div>
+ p.innerHTML=`<span class="clock">${mmss(S.t)}</span><div class="steps">${STEPS.map((x,i)=>{const d=i<S.step||(i===S.step&&S.solved);return `<span class="${d?"done":i===S.step?"now":""}">${d?x.tag:i+1}</span>`}).join("")}</div>
  ${patientCard()}<h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
  <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
  p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
