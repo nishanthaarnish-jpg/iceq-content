@@ -30,7 +30,8 @@ h1{font-size:clamp(24px,4.4vw,40px);font-weight:800}
 .panel h2{font-size:clamp(19px,2.6vw,26px);margin:4px 0 14px;line-height:1.3}
 .opts{display:grid;gap:10px}
 button{font:inherit;cursor:pointer}
-.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15.5px;line-height:1.4}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:-1px}
 .opt:active:not(:disabled){border-color:var(--teal)}
 .opt:focus-visible,.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .opt.bad{border-color:var(--red);opacity:.65;text-decoration:line-through;text-decoration-thickness:1px}
@@ -360,7 +361,7 @@ function renderPanel(){const p=$("panel");
  p.innerHTML=`<div class="steps">${STEPS.map((x,i)=>{const d=i<S.step||(i===S.step&&S.solved);return `<span class="${d?"done":i===S.step?"now":""}">${d?x.tag:i+1}</span>`}).join("")}</div>
  ${roleNew?`<div class="swap">Role change: you are now the <b>${s.role}</b>.</div>`:""}
  ${s.ctx?`<div class="pt"><span class="pt-h">${s.scene}</span><p>${s.ctx}</p></div>`:""}
- <h2>${s.q}</h2><div class="opts">${o.map(j=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}>${x.t}</button>`}).join("")}</div>
+ <h2>${s.q}</h2><div class="opts">${o.map((j,n)=>{const x=s.opts[j];const c=tr.includes(j)?(x.ok?"good":"bad"):"";return`<button class="opt ${c}" data-j="${j}" ${S.solved||tr.includes(j)?"disabled":""}><span class="k">${"ABCDE"[n]}</span><span>${x.t}</span></button>`}).join("")}</div>
  <div class="fb ${S.fb?S.fb.c:""}">${S.fb?S.fb.t:""}</div>${S.solved?`<div class="find">${s.find}</div><button class="go" id="next">${S.step===STEPS.length-1?"See debrief":"Continue"}</button>`:""}`;
  p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
  if(S.solved)$("next").onclick=next}
@@ -402,10 +403,17 @@ function pick(j){const s=cur(),x=s.opts[j];S.tried[S.step].push(j);
  if(S.over)window.scrollTo({top:0,behavior:"smooth"});
  else{const f=document.querySelector(S.solved?".find":".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
 function next(){if(S.step===STEPS.length-1)S.done=true;else{S.step++;S.solved=false;S.fb=null}all();window.scrollTo({top:0,behavior:"smooth"})}
-function all(){renderRoom();renderLog();renderPanel()}
+function all(){persist();renderRoom();renderLog();renderPanel()}
 $("snd").onclick=Room.toggle;Room.paint();
-addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme});
-S=fresh();all();
+// Progress is kept by the app (this page runs sandboxed): send the state after every move, take it back on reopening.
+// A case not yet started sends nothing, so opening a case never wipes a saved one; a finished case clears it.
+function persist(){if(!inApp)return;const blank=S.step===0&&!S.solved&&!S.tried[0].length;if(blank&&!S.done&&!S.over)return;
+ window.parent.postMessage({type:"iceq-save",state:S.done||S.over?null:JSON.parse(JSON.stringify(S)),step:S.step+1,total:STEPS.length},"*")}
+function restore(st){if(!st||!Array.isArray(st.orders)||st.orders.length!==STEPS.length||!Array.isArray(st.tried)||st.tried.length!==STEPS.length)return;
+ if(!STEPS.every((s,i)=>st.orders[i].length===s.opts.length))return;if(st.step<0||st.step>=STEPS.length||st.done||st.over)return;
+ S={...fresh(),...st,reported:false};all()}
+addEventListener("message",e=>{const d=e.data||{};if(d.type==="iceq-theme")document.documentElement.dataset.theme=d.theme;if(d.type==="iceq-restore"&&e.source===window.parent)restore(d.state)});
+S=fresh();all();if(inApp)window.parent.postMessage({type:"iceq-ready"},"*");
 
 }
 </script>

@@ -4,35 +4,35 @@
     {
       "id": "op-poisoning",
       "status": "live",
-      "rev": "1951ac0f40",
+      "rev": "919f11fe76",
       "file": "sets/op-poisoning.json",
       "needs": 1
     },
     {
       "id": "pneumothorax",
       "status": "live",
-      "rev": "d4a2ecab66",
+      "rev": "6181be3cac",
       "file": "sets/pneumothorax.json",
       "needs": 1
     },
     {
       "id": "ards",
       "status": "live",
-      "rev": "f173ce948d",
+      "rev": "58f88fe0ee",
       "file": "sets/ards.json",
       "needs": 1
     },
     {
       "id": "puo",
       "status": "live",
-      "rev": "870c391dc0",
+      "rev": "8d39771d12",
       "file": "sets/puo.json",
       "needs": 1
     },
     {
       "id": "comm",
       "status": "live",
-      "rev": "ed2386917a",
+      "rev": "d922a2bb3f",
       "file": "sets/comm.json",
       "needs": 1
     },
