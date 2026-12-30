@@ -46,7 +46,7 @@ main{padding:16px 16px 140px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(10,34,56,.08)}
 .bar .in{max-width:760px;margin:0 auto;position:relative}
 .ask{font-size:14px;color:var(--soft);margin:0 0 6px;font-weight:600}
-form{display:flex;gap:8px}
+.form{display:flex;gap:8px}
 input{flex:1;font:16px Inter,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus{outline:2px solid var(--brand);outline-offset:1px}
 button{font:600 15px Inter,sans-serif;border-radius:12px;border:0;padding:0 16px;min-height:44px;cursor:pointer}
@@ -65,7 +65,7 @@ button{font:600 15px Inter,sans-serif;border-radius:12px;border:0;padding:0 16px
 .hopt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.7}
 .hopt small{display:block;color:var(--red);font-size:14px;margin-top:4px}
 .hopt.bad{border-color:var(--red);opacity:.85;cursor:default}
-body.over .ask,body.over form,body.over #needhelp,body.over #hint{display:none}
+body.over .ask,body.over .form,body.over #needhelp,body.over #hint{display:none}
 body.over .tools{margin-top:0}
 .latest{max-height:30vh;overflow:auto;margin-bottom:10px;padding:2px 2px 0}
 .latest .msg{margin:0;animation:none}
@@ -97,7 +97,7 @@ body.over .latest{display:none}
   <div class="latest" id="latest" hidden></div>
   <div class="help" id="help" hidden></div>
   <p class="ask">What would you like to do now?</p>
-  <form id="f" autocomplete="off"><input id="q" placeholder="Type a test, a question, an examination or a plan" aria-label="What would you like to do now?"><button class="go">Do it</button></form>
+  <div class="form" id="f"><input id="q" autocomplete="off" enterkeyhint="send" placeholder="Type a test, a question, an examination or a plan" aria-label="What would you like to do now?"><button class="go" type="button">Do it</button></div>
   <div class="tools"><button class="sec" id="needhelp" type="button">I need help</button><button class="sec" id="hint" type="button">Consultant's hint</button><button class="sec" id="reset" type="button">Start again</button><small id="stat"></small></div>
 </div></div>
 
@@ -740,7 +740,10 @@ function run(text) {
   draw();
 }
 
-$("f").onsubmit = (e) => { e.preventDefault(); const t = $("q").value.trim(); if (!t || S.done) return; $("q").value = ""; $("sugg").hidden = true; run(t); };
+// No <form>: in the app a downloaded game runs sandboxed, and the sandbox blocks form submission.
+const submit = () => { const t = $("q").value.trim(); if (!t || S.done) return; $("q").value = ""; $("sugg").hidden = true; run(t); };
+$("f").querySelector(".go").onclick = submit;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } });
 $("hint").onclick = () => {
   const h = V[S.v].hints; const t = h[Math.min(S.hi, h.length - 1)];
   S.hi++; S.hints++; S.log.push({q: "", r: [{cls: "r-hint", tag: "Consultant's hint", tx: t}]}); draw();
