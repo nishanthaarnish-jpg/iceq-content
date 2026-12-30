@@ -111,7 +111,7 @@ body.over .latest{display:none}
   <div class="latest" id="latest" hidden></div>
   <div class="help" id="help" hidden></div>
   <p class="ask">What would you like to do now?</p>
-  <div class="form" id="f"><input id="q" autocomplete="off" enterkeyhint="send" placeholder="Type a test, a question, an examination or a plan" aria-label="What would you like to do now?"><button class="go" type="button">Do it</button></div>
+  <div class="form" id="f"><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" placeholder="Type a test, a question, an examination or a plan" aria-label="What would you like to do now?"><button class="go" type="button">Do it</button></div>
   <div class="tools"><button class="sec" id="needhelp" type="button">I need help</button><button class="sec" id="hint" type="button">Consultant's hint</button><button class="sec" id="reset" type="button">Start again</button><small id="stat"></small></div>
 </div></div>
 
@@ -125,7 +125,7 @@ const CAT = [
  {id:"hx_travel",k:"hx",n:"Travel",s:["travel","travelled","trip","outstation"]},
  {id:"hx_contact",k:"hx",n:"Sick contacts",s:["contact","contacts","sick contacts","anyone else","family members ill","tb contact"]},
  {id:"hx_resp",k:"hx",n:"Cough and breathing",s:["cough","sputum","breathlessness","dyspnoea","dyspnea","haemoptysis","hemoptysis","sore throat","cold"]},
- {id:"hx_uri",k:"hx",n:"Urinary symptoms",s:["urinary","burning micturition","dysuria","frequency","urine symptoms","prostate symptoms","flow of urine"]},
+ {id:"hx_uri",k:"hx",n:"Urinary and scrotal symptoms",s:["urinary","burning micturition","dysuria","frequency","urine symptoms","prostate symptoms","flow of urine","pain in the scrotum","pain in scrotum","scrotal pain","scrotal ache","scrotal swelling","pain in the testis","testicular pain","pain in the testicle","ask about the scrotum","scrotal symptoms","genital symptoms"]},
  {id:"hx_gi",k:"hx",n:"Bowel and abdomen",s:["diarrhoea","diarrhea","vomiting","abdominal pain","stools","bowel"]},
  {id:"hx_wt",k:"hx",n:"Weight and appetite",s:["weight loss","weight","appetite","night sweats","sweats"]},
  {id:"hx_rash",k:"hx",n:"Rash, joints, headache",s:["rash","joint pain","joints","arthralgia","headache","myalgia","body ache"]},
@@ -457,7 +457,7 @@ const V = [
    hx_wt:{t:"ok",r:["Weight 65 kg, down 4 kg in a year. Drenching night sweats. Poor appetite."]},
    hx_rash:{t:"ok",r:["No rash or joint pain. No headache, jaw pain on chewing, or visual symptoms."]},
    ex_all:{t:"ok",r:["Temp 38.5 °C, pulse 100/min, BP 122/76. Pallor. Weight 65 kg.","No nodes, clubbing, or stigmata of endocarditis. Chest clear. No murmur.","Abdomen: no organs felt. Spine and joints normal. Skin normal. Temporal arteries normal.","Genitalia: testes normal in size, no definite swelling. Prostate as before."]},
-   ex_gu:{t:"ok",r:["Testes normal in size, no definite swelling. Prostate mildly enlarged, smooth."]},
+   ex_gu:{t:"ok",r:["Testes normal in size, no definite swelling. Prostate mildly enlarged, smooth."],after:{when:"pet",t:"ok",r:["Examined again knowing where to look: the lower pole of the left epididymis is firm and slightly irregular, minimally tender. Left vas not beaded. Testis normal. Small left hydrocele."],note:"Knowing where to look changes what you feel."}},
    esr:{t:"ok",r:["ESR 94 mm in the first hour."]}, crp:{t:"ok",r:["CRP 66 mg/L."]},
    cbc:{t:"ok",r:["Hb 10.6 g/dL. TLC 8,100/µL. Platelets 3.8 lakh/µL."]},
    echo:{t:"ok",r:["Transthoracic echo: good windows. Mild concentric LVH. Native valves normal. No vegetation, abscess or new regurgitation. LVEF 60%."],note:"In a prolonged fever with a high ESR, endocarditis must be ruled out. With no murmur, negative cultures taken before any antibiotic and no embolic or immune signs, the Duke criteria are not met, and a good-quality normal TTE makes it unlikely."},
@@ -469,9 +469,11 @@ const V = [
    temporal:{t:"not",r:[],note:"Giant-cell arteritis is a real cause of PUO at his age with a high ESR, but he has no headache, jaw claudication, visual symptoms or temporal artery signs. Keep it in mind; PET-CT also shows large-vessel inflammation."},
    bm:{t:"not",r:[],note:"No cytopenias and no organomegaly. Let PET-CT guide whether a marrow is needed."},
    pet:{t:"ok",r:["FDG PET-CT: intense FDG uptake in an enlarged left epididymis (SUVmax 9.8). No abnormal uptake in the lungs, lymph nodes, liver, spleen, bone marrow, large vessels or prostate."],note:"In a fever over 3 weeks with a negative first-line workup and CT, PET-CT finds the cause, or the place to biopsy, in about half of patients. Here it points to a site nobody had looked at closely."},
-   usgscr:{t:"not",r:[],note:"No scrotal symptoms and a normal examination: not indicated before PET-CT."},
+   usgscr:{t:"not",r:[],note:"No scrotal symptoms and a normal examination: not indicated before PET-CT.",after:{when:"pet",...{t:"ok",r:["Ultrasound scrotum with Doppler: enlarged, heterogeneous, hypoechoic tail of the left epididymis (1.8 cm) with increased vascularity. Small left hydrocele. Both testes normal."],note:"A good next step to plan the biopsy. An epididymal lesion is rarely malignant; a testicular one would be treated very differently."}}},
+   biopsy:{t:"not",r:[],note:"Biopsy of what? Nothing yet shows where to take tissue. Find the place first.",after:{when:"pet",t:"ok",r:["Ultrasound-guided biopsy of the left epididymal lesion done. Tissue sent for histopathology, ZN stain for AFB, Xpert MTB/RIF Ultra and mycobacterial culture."],note:"Right: the PET-CT showed where to take tissue. Always send it for microbiology as well as histology: granulomas alone cannot separate TB from fungal infection or sarcoidosis."}},
+   hx_uri:{t:"ok",r:["No burning or frequency. Nocturia once, as for years."],after:{when:"pet",t:"ok",r:["Asked directly about the scrotum: an occasional dull ache on the left for a few weeks, which he thought was nothing. No burning. Nocturia once, as before."],note:"Older men often do not mention scrotal symptoms unless asked directly."}},
    ct:{t:"low",r:["Repeat CECT: no change from day 7."],note:"It was normal two weeks ago. A different test is needed, not the same one again."},
-   tumour:{t:"no",r:[],note:"Tumour markers are not screening tests for fever. Image first."},
+   tumour:{t:"no",r:[],note:"Tumour markers are not screening tests for fever. Image first.",after:{when:"pet",t:"low",r:["AFP, β-hCG and LDH: normal."],note:"Reasonable if a testicular tumour is possible. The lesion is epididymal, with a normal testis, which makes a germ-cell tumour unlikely."}},
    counsel:{t:"ok",r:["You tell his wife honestly: cancer is one of the possibilities you are looking for, and so are infections such as TB. The next scan should show where to look."],note:"Answer the fear she voiced. Name what you are looking for, and what happens next."},
    abx:{t:"no",bad:1,r:["No."],note:"Three weeks without a source or positive culture: antibiotics will not fix this, and would muddy the next tests."},
    steroid:{t:"no",bad:1,r:["No."],note:"Steroids could settle the fever and hide TB or lymphoma for months."},
@@ -480,6 +482,7 @@ const V = [
   notnow:"Not now. Nothing points here.",
   need:[["echo"],["pet"]], last:"review",
   reviewOk:"Plan: review with the PET-CT findings to decide where to take tissue.",
+  reviewOkIf:[["biopsy","Plan: review with the biopsy reports."]],
   reviewMissing:"Three weeks of fever with a negative workup: one dangerous infection must still be ruled out, and the next step in imaging is still to come.",
   hints:["Prolonged fever, a high ESR, an older man, negative cultures. Which heart infection must be ruled out, and with what?","CT is normal and the fever has passed 3 weeks. Which scan looks at the whole body for inflammation?","Autoimmune tests can wait: nothing in the history or examination points that way."],
   help:{
@@ -501,7 +504,7 @@ const V = [
   },
  },
  {
-  title:"Visit 5 · OPD", when:"Day 25 · after the PET-CT",
+  title:"Visit 5 · OPD", when:"Day 25 · after the PET-CT", skipIfDone:true,
   story:"The PET-CT shows intense uptake in an enlarged left epididymis. He still has evening fever. On direct questioning he mentions an occasional dull ache in the left scrotum, which he thought was nothing.",
   fam:"His son: \"A test on the testis, doctor? Is that really needed at his age?\"",
   carry:true,
@@ -642,11 +645,14 @@ function parse(text) {
 
 /* ---------- answering ---------- */
 function answer(id) {
-  const vis = V[S.v], c = BY[id], r = vis.res[id];
+  const vis = V[S.v], c = BY[id];
   if (id === "review") return review();
-  const first = !S.got.includes(id + "@" + S.v);
+  // An answer can change within a visit once another step is done ("after": e.g. once the PET-CT shows where to look).
+  let r = vis.res[id], gk = id + "@" + S.v;
+  if (r && r.after && S.got.includes(r.after.when + "@" + S.v)) { r = r.after; gk += "+"; }
+  const first = !S.got.includes(gk);
   if (r) {
-    if (first) S.got.push(id + "@" + S.v);
+    if (first) S.got.push(gk);
     if (first && (r.t === "ok" || r.t === "low")) (S.ok = S.ok || []).push(id + "@" + S.v);
     if (c.k === "t" && (r.t === "ok" || r.t === "low") && first) { S.tests.push(c.n); S.cost += c.c || 0; if (r.t === "low") S.wasted++; }
     if (r.bad && first) S.bad++;
@@ -667,11 +673,18 @@ const needDone = (vis) => vis.need.filter((g) => !g.some((id) => S.got.includes(
 function review() {
   const vis = V[S.v], miss = needDone(vis);
   if (miss.length) return {cls: "r-not", tag: "Review / follow up · Not yet", tx: vis.reviewMissing, note: miss.length === 1 ? "One essential step is still missing." : miss.length + " essential steps are still missing."};
-  const out = {cls: "r-sys", tag: "Visit complete", tx: vis.reviewOk};
-  S.notes.push({v: S.v, k: "plan", x: vis.reviewOk});
+  const okIf = (vis.reviewOkIf || []).find(([id]) => (S.ok || []).includes(id + "@" + S.v)), okTx = okIf ? okIf[1] : vis.reviewOk;
+  const out = {cls: "r-sys", tag: "Visit complete", tx: okTx};
+  S.notes.push({v: S.v, k: "plan", x: okTx});
   S.mcq = null; S.miss = 0;
-  if (S.v + 1 < V.length) { S.v++; S.hi = 0; out.note = "Moving on to " + V[S.v].title + "."; S.trans = {from: S.v - 1, ok: vis.reviewOk}; }
-  else { S.done = true; out.note = "Case complete. See the diagnosis and your score at the top."; S.trans = {from: S.v, ok: vis.reviewOk, end: true}; }
+  const from = S.v;
+  if (S.v + 1 < V.length) {
+    S.v++; S.hi = 0;
+    // A visit whose essentials were already done earlier (e.g. the biopsy taken at the PET-CT visit) is skipped.
+    while (V[S.v].skipIfDone && S.v + 1 < V.length && !needDone(V[S.v]).length) S.v++;
+    out.note = "Moving on to " + V[S.v].title + "."; S.trans = {from, ok: okTx};
+  }
+  else { S.done = true; out.note = "Case complete. See the diagnosis and your score at the top."; S.trans = {from, ok: okTx, end: true}; }
   return out;
 }
 
