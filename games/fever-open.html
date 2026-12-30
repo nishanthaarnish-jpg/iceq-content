@@ -741,9 +741,19 @@ function run(text) {
 }
 
 // No <form>: in the app a downloaded game runs sandboxed, and the sandbox blocks form submission.
-const submit = () => { const t = $("q").value.trim(); if (!t || S.done) return; $("q").value = ""; $("sugg").hidden = true; run(t); };
-$("f").querySelector(".go").onclick = submit;
-$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } });
+// Android keyboards send Enter in different ways (often flagged as still composing), so every one is caught;
+// the box is emptied on the first, so a second never sends twice.
+const submit = () => {
+  const t = $("q").value.trim(); if (!t || S.done) return;
+  $("q").value = ""; $("sugg").hidden = true;
+  try { run(t); } catch (err) { S.log.push({q: t, r: [{cls: "r-no", tag: "Something went wrong", tx: "Please try other words, or tap I need help. (" + (err && err.message || err) + ")"}]}); draw(); }
+  $("q").blur(); // close the keyboard so the reply above the box is in view
+};
+$("f").querySelector(".go").addEventListener("click", (e) => { e.preventDefault(); submit(); });
+const isEnter = (e) => e.key === "Enter" || e.keyCode === 13 || e.which === 13;
+$("q").addEventListener("keydown", (e) => { if (isEnter(e)) { e.preventDefault(); submit(); } });
+$("q").addEventListener("keyup", (e) => { if (isEnter(e)) submit(); });
+$("q").addEventListener("beforeinput", (e) => { if (e.inputType === "insertLineBreak") { e.preventDefault(); submit(); } });
 $("hint").onclick = () => {
   const h = V[S.v].hints; const t = h[Math.min(S.hi, h.length - 1)];
   S.hi++; S.hints++; S.log.push({q: "", r: [{cls: "r-hint", tag: "Consultant's hint", tx: t}]}); draw();
