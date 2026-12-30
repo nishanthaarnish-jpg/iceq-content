@@ -67,6 +67,19 @@ button{font:600 15px Inter,sans-serif;border-radius:12px;border:0;padding:0 16px
 .hopt.bad{border-color:var(--red);opacity:.85;cursor:default}
 body.over .ask,body.over .form,body.over #needhelp,body.over #hint{display:none}
 body.over .tools{margin-top:0}
+.trans{position:fixed;inset:0;z-index:40;background:rgba(5,18,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.trans[hidden]{display:none}
+.trans .sheet{background:var(--card);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:calc(100vh - 24px);overflow:auto;padding:18px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.trans .done{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 13%,transparent);font-size:15px}
+.trans .done b{color:var(--ok)}
+.trans .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.trans .next{margin:16px 0 4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.trans h2{font:700 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0}
+.trans .when{color:var(--soft);font-size:14px;margin:2px 0 8px}
+.trans .story{margin:8px 0 0}
+.trans .go{width:100%;margin-top:16px;min-height:50px;font-size:16px}
+.ask b{color:var(--ink)}
 .latest{max-height:30vh;overflow:auto;margin-bottom:10px;padding:2px 2px 0}
 .latest .msg{margin:0;animation:none}
 body.over .latest{display:none}
@@ -92,6 +105,7 @@ body.over .latest{display:none}
     <ul><li>Several things at once: <i>CBC, ESR, urine routine</i></li><li>History: <i>ask about travel</i>, or <i>take a full history</i></li><li>Examination: <i>examine the abdomen</i>, or <i>full examination</i></li><li>Treatment and plans: <i>start paracetamol</i>, <i>admit</i>, <i>review tomorrow</i></li><li>Stuck? Type <i>help</i> or tap <b>I need help</b> for options. They also appear after two wrong tries in a row.</li></ul>
   </section>
 </main>
+<div class="trans" id="trans" hidden role="dialog" aria-modal="true" aria-labelledby="trh"></div>
 <div class="bar"><div class="in">
   <div class="sugg" id="sugg" hidden></div>
   <div class="latest" id="latest" hidden></div>
@@ -656,8 +670,8 @@ function review() {
   const out = {cls: "r-sys", tag: "Visit complete", tx: vis.reviewOk};
   S.notes.push({v: S.v, k: "plan", x: vis.reviewOk});
   S.mcq = null; S.miss = 0;
-  if (S.v + 1 < V.length) { S.v++; S.hi = 0; out.note = "Moving on to " + V[S.v].title + "."; }
-  else { S.done = true; out.note = "Case complete. See the diagnosis and your score at the top."; }
+  if (S.v + 1 < V.length) { S.v++; S.hi = 0; out.note = "Moving on to " + V[S.v].title + "."; S.trans = {from: S.v - 1, ok: vis.reviewOk}; }
+  else { S.done = true; out.note = "Case complete. See the diagnosis and your score at the top."; S.trans = {from: S.v, ok: vis.reviewOk, end: true}; }
   return out;
 }
 
@@ -686,9 +700,10 @@ function pickHelp(i) {
 
 /* ---------- drawing ---------- */
 const msgHtml = (m) => `<div class="msg">${m.q ? `<div class="youw"><span class="you">${esc(m.q)}</span></div>` : ""}${m.r.map((r) => `<div class="rep ${r.cls}"><div class="tag">${esc(r.tag)}</div>${r.tx ? `<div class="tx">${esc(r.tx)}</div>` : ""}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</div>`).join("")}</div>`;
+const storyOf = (vis) => vis.story + (vis.storyIf || []).filter(([id, v]) => (S.ok || []).includes(id + "@" + v)).map(([, , t]) => " " + t).join("");
 function draw() {
   const vis = V[S.v];
-  $("visit").innerHTML = `<div class="visit"><b>${esc(vis.title)}</b><span>${esc(vis.when)}</span></div><p class="story">${esc(vis.story + (vis.storyIf || []).filter(([id, v]) => (S.ok || []).includes(id + "@" + v)).map(([, , t]) => " " + t).join(""))}</p><p class="fam">${esc(vis.fam)}</p>` +
+  $("visit").innerHTML = `<div class="visit"><b>${esc(vis.title)}</b><span>${esc(vis.when)}</span></div><p class="story">${esc(storyOf(vis))}</p><p class="fam">${esc(vis.fam)}</p>` +
     (S.done ? `<h3 style="margin:16px 0 4px">Diagnosis: tuberculosis of the left epididymis</h3>
       <p style="margin:0 0 6px">Fever of unknown origin in a 65-year-old, solved step by step.</p>
       <ul style="margin:0;padding-left:18px">${DEBRIEF.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -707,7 +722,9 @@ function draw() {
   $("feed").innerHTML = S.log.length ? S.log.slice().reverse().map(msgHtml).join("") : `<p class="empty" style="color:var(--soft);margin:0">Type below. For example, start with what you would ask him.</p>`;
   // The latest request and its replies stay in view just above the box; an automatic "stuck" notice gives way to what went wrong.
   const lastQ = [...S.log].reverse().find((m) => m.q), last = S.mcq && lastQ ? lastQ : S.log[S.log.length - 1], lt = $("latest");
-  if (last && !S.done) { lt.hidden = false; lt.innerHTML = msgHtml(last); lt.scrollTop = 0; } else lt.hidden = true;
+  if (S.done) lt.hidden = true;
+  else if (S.v > 0 && S.log.length <= (S.from || 0)) { lt.hidden = false; lt.innerHTML = `<div class="msg"><div class="rep r-sys"><div class="tag">${esc(vis.title)} has started</div><div class="tx">The story is at the top of the page. Start with what you would ask, check or order.</div></div></div>`; }
+  else if (last) { lt.hidden = false; lt.innerHTML = msgHtml(last); lt.scrollTop = 0; } else lt.hidden = true;
   $("stat").textContent = `${S.tests.length} tests · ₹${S.cost.toLocaleString("en-IN")} · ${S.hints} hints · ${S.helps} helps`;
   const m = S.mcq, box = $("help");
   if (m && !S.done) {
@@ -719,6 +736,17 @@ function draw() {
     $("hclose").onclick = () => { S.mcq = null; draw(); $("q").focus(); };
   } else box.hidden = true;
   $("q").disabled = S.done; $("hint").disabled = S.done; $("needhelp").disabled = S.done;
+  document.querySelector(".ask").innerHTML = `<b>${esc(vis.title)}</b> · ${esc(vis.when.split("·").pop().trim())}: what will you do now?`;
+  const tr = $("trans");
+  if (S.trans) {
+    const t = S.trans, nv = V[S.v];
+    tr.hidden = false;
+    tr.innerHTML = `<div class="sheet"><div class="done"><span class="tick">✓</span><div><b>${esc(V[t.from].title)} done.</b> ${esc(t.ok)}</div></div>` +
+      (t.end ? `<p class="next">Case solved</p><h2 id="trh">Diagnosis: tuberculosis of the left epididymis</h2><p class="story">See the teaching points and your score.</p><button type="button" class="go" id="trgo">See the diagnosis and score</button>`
+             : `<p class="next">Next</p><h2 id="trh">${esc(nv.title)}</h2><p class="when">${esc(nv.when)}</p><p class="story">${esc(storyOf(nv))}</p>${nv.fam ? `<p class="fam">${esc(nv.fam)}</p>` : ""}<button type="button" class="go" id="trgo">Start ${esc(nv.title.split("·")[0].trim().toLowerCase())}</button>`) + `</div>`;
+    $("trgo").onclick = () => { S.trans = null; S.from = S.log.length; draw(); window.scrollTo({top: 0, behavior: "smooth"}); };
+    setTimeout(() => { const g = $("trgo"); if (g) g.focus({preventScroll: true}); }, 50);
+  } else { tr.hidden = true; tr.innerHTML = ""; }
   document.body.classList.toggle("over", S.done);
   afterDraw();
 }
