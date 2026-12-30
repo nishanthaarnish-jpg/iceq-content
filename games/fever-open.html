@@ -264,7 +264,7 @@ const V = [
    admit:{t:"no",r:["Not needed."],note:"He is well, with stable vital signs and no warning signs. Treat at home with a clear review plan."},
   },
   notnow:"Not now. Day 1 of fever in a well adult with normal vital signs and no warning signs: most such fevers are viral and settle. Tests in the first 48 hours are often normal or misleading. Review after 48 hours and test if the fever persists.",
-  need:[["pcm"],["counsel"]], last:"review",
+  need:[["pcm"],["counsel"]], hintFor:[null,"pcm",null], last:"review",
   reviewOk:"Plan: paracetamol, fluids, warning signs explained, review in 2 to 3 days or earlier if worse.",
   reviewMissing:"Before you send him home, a careful clinician would still do something more for him and his family.",
   help:{
@@ -356,7 +356,7 @@ const V = [
    admit:{t:"no",r:["Not needed yet."],note:"He is stable and can be reviewed in OPD with the reports. Admit if he deteriorates or cannot be followed up."},
   },
   notnow:"Not now. Nothing in the history or examination points here yet.",
-  need:[["cbc"],["esr","crp"],["urine"],["bcult"],["cxr"]], last:"review",
+  need:[["cbc"],["esr","crp"],["urine"],["bcult"],["cxr"]], hintFor:[null,"bcult","esr"], last:"review",
   reviewOk:"Plan: reports and cultures awaited; review in 2 days with the results, or earlier if worse.",
   reviewMissing:"Before you see him again with reports, some first-line tests are still missing for a fever now in its fourth day.",
   help:{
@@ -425,7 +425,7 @@ const V = [
    att:{t:"no",bad:1,r:["No."],note:"An empirical trial of anti-TB treatment is a last resort, after imaging and tissue."},
   },
   notnow:"Not now. Nothing in the history or examination points here yet.",
-  need:[["ex_all"],["ct"]], last:"review",
+  need:[["ex_all"],["ct"]], hintFor:["ex_all","ct",null], last:"review",
   reviewOk:"Plan: fever chart at home; review in 2 weeks with the CT report, or sooner if worse.",
   reviewMissing:"Before the next review, the fever needs a fresh look at the patient and a next step in imaging.",
   hints:["Cultures are negative and the fever persists. Before ordering more tests, look at the patient again: all of him.","The chest X-ray and ultrasound are normal. Which imaging looks at the chest and abdomen in more detail?","Antibiotics, steroids and anti-TB treatment all wait for a diagnosis."],
@@ -480,7 +480,7 @@ const V = [
    att:{t:"no",bad:1,r:["Not yet."],note:"A therapeutic trial of anti-TB treatment is for when everything, including PET-CT and biopsy, has failed. Tissue gives the diagnosis and drug resistance."},
   },
   notnow:"Not now. Nothing points here.",
-  need:[["echo"],["pet"]], last:"review",
+  need:[["echo"],["pet"]], hintFor:["echo","pet",null], last:"review",
   reviewOk:"Plan: review with the PET-CT findings to decide where to take tissue.",
   reviewOkIf:[["biopsy","Plan: review with the biopsy reports."]],
   reviewMissing:"Three weeks of fever with a negative workup: one dangerous infection must still be ruled out, and the next step in imaging is still to come.",
@@ -525,7 +525,7 @@ const V = [
    counsel:{t:"ok",r:["You explain to the son: the scan found one inflamed spot, the needle sample will tell what it is, and the result decides the treatment. It is a small procedure."]},
   },
   notnow:"Not now. The PET-CT has shown where to look.",
-  need:[["biopsy"]], last:"review",
+  need:[["biopsy"]], hintFor:["biopsy","biopsy"], last:"review",
   reviewOk:"Plan: review with the biopsy reports.",
   reviewMissing:"The PET-CT has shown where the problem is. What is still needed before any treatment?",
   hints:["The PET-CT points to one place. What does that place need before any treatment?","Tissue goes for more than histology."],
@@ -564,7 +564,7 @@ const V = [
    orchid:{t:"no",bad:1,r:["No."],note:"Surgery is only for an abscess or a mass that does not respond to treatment."},
   },
   notnow:"Not needed now.",
-  need:[["att"],["notify"],["counsel"]], last:"review",
+  need:[["att"],["notify"],["counsel"]], hintFor:["att","notify","counsel"], last:"review",
   reviewOk:"Plan: review in 2 weeks on treatment, with liver tests, side effects and adherence checked; the fever should settle within weeks.",
   reviewMissing:"The diagnosis is made. Before he leaves: treatment, a legal duty, and the family's question.",
   hints:["Tissue Xpert positive, rifampicin resistance not detected: what does he need, for how long?","TB in India carries one more duty for the doctor.","His son asked a question. Answer it."],
@@ -774,6 +774,8 @@ function run(text) {
     if (ids.includes("review")) r.push(answer("review"));
   }
   S.log.push({q: text, r});
+  // Help options left open close once the player types the step they were about (or the visit moves on).
+  if (S.mcq && (S.mcq.v !== S.v || S.done || (S.mcq.key !== "review" && !needDone(V[S.v]).some((g) => g.includes(S.mcq.key))))) S.mcq = null;
   // Two unhelpful requests in a row (not understood, not now, declined, not given, or review too early) bring up options.
   const good = r.some((x) => x.cls === "r-ok" || x.cls === "r-sys" || x.cls === "r-low");
   S.miss = good ? 0 : S.miss + 1;
@@ -796,8 +798,13 @@ $("q").addEventListener("keydown", (e) => { if (isEnter(e)) { e.preventDefault()
 $("q").addEventListener("keyup", (e) => { if (isEnter(e)) submit(); });
 $("q").addEventListener("beforeinput", (e) => { if (e.inputType === "insertLineBreak") { e.preventDefault(); submit(); } });
 $("hint").onclick = () => {
-  const h = V[S.v].hints; const t = h[Math.min(S.hi, h.length - 1)];
-  S.hi++; S.hints++; S.log.push({q: "", r: [{cls: "r-hint", tag: "Consultant's hint", tx: t}]}); draw();
+  // Hints skip steps already done; with every essential done, the hint is to plan the follow-up.
+  const vis = V[S.v], h = vis.hints, fr = vis.hintFor || [], miss = needDone(vis);
+  const open = (i) => !fr[i] || miss.some((g) => g.includes(fr[i]));
+  let i = S.hi; while (i < h.length && !open(i)) i++;
+  if (i >= h.length) { i = h.findIndex((_, k) => fr[k] && open(k)); }
+  const t = !miss.length ? "Everything essential for this visit is done. Plan the follow-up: type review, or say when you will see him again." : i >= 0 ? h[i] : h[h.length - 1];
+  S.hi = (i >= 0 ? i : S.hi) + 1; S.hints++; S.log.push({q: "", r: [{cls: "r-hint", tag: "Consultant's hint", tx: t}]}); draw();
 };
 $("needhelp").onclick = () => { if (S.done) return; if (!S.mcq) openHelp(false); draw(); };
 $("reset").onclick = () => { S = fresh(); draw(); };
