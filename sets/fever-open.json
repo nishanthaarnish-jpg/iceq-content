@@ -1,0 +1,28 @@
+{
+  "id": "fever-open",
+  "short": "Open case",
+  "number": "06",
+  "title": "The long fever: an open case",
+  "subtitle": "Type what you would do, from day 1 to the diagnosis",
+  "tag": "Internal medicine",
+  "minutes": 30,
+  "accent": "#0F7A89",
+  "summary": "A new kind of case: nothing is offered. A 65-year-old with fever comes back to your OPD over several weeks. Ask the history, examine, order tests and treat by typing what you would do; you get results only for what you ask for, and the family keeps asking for antibiotics.",
+  "objectives": [
+    "Decide when a fever needs tests, and when it needs only time and a review plan",
+    "Hold antibiotics when there is no source, and explain why to a worried family",
+    "Use ESR, CRP and procalcitonin for what they can and cannot tell you",
+    "Work up a prolonged fever step by step: examination, CT, echo and PET-CT",
+    "Take tissue from the right place, send it for the right tests, and treat what it shows"
+  ],
+  "modules": [
+    {
+      "id": "fever-open-game",
+      "kind": "game",
+      "title": "OPD 5: the fever that kept coming back",
+      "blurb": "An open case over six OPD visits. Type history, examination, tests and plans; results come only when you ask. Stuck? Tap I need help.",
+      "src": "games/fever-open.html",
+      "minutes": 30
+    }
+  ]
+}

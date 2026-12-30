@@ -37,6 +37,13 @@
       "needs": 1
     },
     {
+      "id": "fever-open",
+      "status": "draft",
+      "rev": "ea2ceb9f80",
+      "file": "sets/fever-open.json",
+      "needs": 2
+    },
+    {
       "id": "coming-1",
       "status": "live",
       "rev": "cba626bfa6",

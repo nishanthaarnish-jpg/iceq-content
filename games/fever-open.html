@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD 5: the fever that kept coming back</title>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f9,#081521);--card:light-dark(#fff,#0f2232);--ink:light-dark(#0b1d2b,#e8f1f4);--soft:light-dark(#4f6573,#9db4c0);--line:light-dark(#dbe6ea,#1f3647);--brand:light-dark(#0f7a89,#3cc6d6);--brand-soft:light-dark(#dcf1f3,#123a45);--navy:#0a2238;--ok:light-dark(#127a4a,#4fd18e);--amber:light-dark(#9a5b00,#ffc46b);--amber-bg:light-dark(#fff4e0,#3a2a10);--red:light-dark(#b3261e,#ff8a80);--red-bg:light-dark(#fdecea,#3b1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:22px 16px 26px}
+header.app{padding:14px 16px 16px}header.app h1{font-size:clamp(22px,5.5vw,30px)}header.app p{font-size:15px}
+header .in,main{max-width:760px;margin:0 auto}
+header small{color:#8fd3de;font-weight:600}
+h1{font:700 clamp(28px,6vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:6px 0 8px}
+header p{margin:0;color:#cfe3ea;max-width:60ch}
+.draft{display:inline-block;margin-top:12px;font-size:13px;background:#ffd84a;color:#0a2238;border-radius:6px;padding:2px 8px;font-weight:600}
+main{padding:16px 16px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.visit{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.visit b{font:700 20px/1.2 "Inter Tight",Inter,sans-serif}
+.visit span{color:var(--soft);font-size:14px}
+.story{margin:10px 0 0}
+.fam{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber-bg);font-size:15px}
+.notes h2,.feed h2{font-size:15px;margin:0 0 8px;color:var(--soft);font-weight:600}
+.notes ul{margin:0;padding-left:18px;font-size:15px}
+.notes li{margin:3px 0}
+.notes .empty{color:var(--soft);font-size:15px;margin:0}
+.msg{margin:0 0 12px}
+.you{display:inline-block;background:var(--brand-soft);color:var(--ink);border-radius:12px 12px 4px 12px;padding:6px 12px;font-weight:500;margin-left:auto}
+.youw{display:flex;justify-content:flex-end;margin-bottom:6px}
+.rep{border-left:4px solid var(--line);padding:4px 0 4px 12px;margin:6px 0}
+.rep .tag{font-size:13px;font-weight:700}
+.rep .tx{white-space:pre-line}
+.rep .note{font-size:14.5px;color:var(--soft);margin-top:4px}
+.r-ok{border-color:var(--brand)}.r-ok .tag{color:var(--brand)}
+.r-low{border-color:var(--soft)}.r-low .tag{color:var(--soft)}
+.r-not{border-color:var(--amber)}.r-not .tag{color:var(--amber)}
+.r-no{border-color:var(--red)}.r-no .tag{color:var(--red)}
+.r-hint{border-color:#ffd84a}.r-hint .tag{color:var(--amber)}
+.r-sys{border-color:var(--ok)}.r-sys .tag{color:var(--ok)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(10,34,56,.08)}
+.bar .in{max-width:760px;margin:0 auto;position:relative}
+.ask{font-size:14px;color:var(--soft);margin:0 0 6px;font-weight:600}
+form{display:flex;gap:8px}
+input{flex:1;font:16px Inter,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--brand);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;border-radius:12px;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.go{background:var(--brand);color:#fff}
+.sec{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
+.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.tools .sec{min-height:36px;padding:0 12px;font-size:14px}
+.tools small{color:var(--soft);font-size:13px;flex:1 1 200px}
+.sugg{position:absolute;left:0;right:0;bottom:100%;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(10,34,56,.15)}
+.sugg button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border-radius:0;font-weight:500;border-bottom:1px solid var(--line)}
+.sugg button:last-child{border-bottom:0}
+.sugg button:focus,.sugg button:hover{background:var(--brand-soft)}
+.help{max-height:44vh;overflow:auto;margin-bottom:10px;padding:12px;border-radius:14px;background:var(--amber-bg);border:1px solid var(--line)}
+.hq{margin:0 0 8px;font-weight:600}
+.hopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);margin-top:6px;padding:10px 12px;font-weight:500}
+.hopt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.7}
+.hopt small{display:block;color:var(--red);font-size:14px;margin-top:4px}
+.hopt.bad{border-color:var(--red);opacity:.85;cursor:default}
+body.over .ask,body.over form,body.over #needhelp,body.over #hint{display:none}
+body.over .tools{margin-top:0}
+.latest{max-height:30vh;overflow:auto;margin-bottom:10px;padding:2px 2px 0}
+.latest .msg{margin:0;animation:none}
+body.over .latest{display:none}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.score div{background:var(--bg);border-radius:12px;padding:10px}
+.score b{display:block;font:700 26px/1.1 "Inter Tight",Inter,sans-serif}
+.score small{color:var(--soft)}
+.how{font-size:15px}
+.how ul{margin:6px 0 0;padding-left:18px}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="app"><div class="in">
+  <h1>OPD 5: the fever that kept coming back</h1>
+  <p>Nothing is offered. Type what you would do: ask, examine, order tests, treat. You get only what you ask for.</p>
+</div></header>
+<main>
+  <section class="card" id="visit"></section>
+  <section class="card notes"><h2>Case notes</h2><div id="notes"></div></section>
+  <section class="card feed"><h2>Your requests</h2><div id="feed"></div></section>
+  <section class="card how"><b>How to type</b>
+    <ul><li>Several things at once: <i>CBC, ESR, urine routine</i></li><li>History: <i>ask about travel</i>, or <i>take a full history</i></li><li>Examination: <i>examine the abdomen</i>, or <i>full examination</i></li><li>Treatment and plans: <i>start paracetamol</i>, <i>admit</i>, <i>review tomorrow</i></li><li>Stuck? Type <i>help</i> or tap <b>I need help</b> for options. They also appear after two wrong tries in a row.</li></ul>
+  </section>
+</main>
+<div class="bar"><div class="in">
+  <div class="sugg" id="sugg" hidden></div>
+  <div class="latest" id="latest" hidden></div>
+  <div class="help" id="help" hidden></div>
+  <p class="ask">What would you like to do now?</p>
+  <form id="f" autocomplete="off"><input id="q" placeholder="Type a test, a question, an examination or a plan" aria-label="What would you like to do now?"><button class="go">Do it</button></form>
+  <div class="tools"><button class="sec" id="needhelp" type="button">I need help</button><button class="sec" id="hint" type="button">Consultant's hint</button><button class="sec" id="reset" type="button">Start again</button><small id="stat"></small></div>
+</div></div>
+
+<script>
+{
+/* ---------- catalogue: everything a player might type, with synonyms. k: hx history, ex examination, t test, rx treatment, act plan ---------- */
+const CAT = [
+ // history
+ {id:"hx_all",k:"hx",n:"Full history",s:["history","full history","take history","take a history","detailed history","take a full history"]},
+ {id:"hx_fever",k:"hx",n:"Fever pattern",s:["fever pattern","pattern of fever","how high","chills","rigors","evening rise","grade of fever"]},
+ {id:"hx_travel",k:"hx",n:"Travel",s:["travel","travelled","trip","outstation"]},
+ {id:"hx_contact",k:"hx",n:"Sick contacts",s:["contact","contacts","sick contacts","anyone else","family members ill","tb contact"]},
+ {id:"hx_resp",k:"hx",n:"Cough and breathing",s:["cough","sputum","breathlessness","dyspnoea","dyspnea","haemoptysis","hemoptysis","sore throat","cold"]},
+ {id:"hx_uri",k:"hx",n:"Urinary symptoms",s:["urinary","burning micturition","dysuria","frequency","urine symptoms","prostate symptoms","flow of urine"]},
+ {id:"hx_gi",k:"hx",n:"Bowel and abdomen",s:["diarrhoea","diarrhea","vomiting","abdominal pain","stools","bowel"]},
+ {id:"hx_wt",k:"hx",n:"Weight and appetite",s:["weight loss","weight","appetite","night sweats","sweats"]},
+ {id:"hx_rash",k:"hx",n:"Rash, joints, headache",s:["rash","joint pain","joints","arthralgia","headache","myalgia","body ache"]},
+ {id:"hx_pmh",k:"hx",n:"Past illnesses and medicines",s:["past history","past illness","comorbidities","diabetes","hypertension","medications","medicines","drugs","drug history","tb in the past","past tb"]},
+ {id:"hx_exp",k:"hx",n:"Exposures",s:["animal","pets","farm","fields","rat","exposure","insect bite","mite"]},
+ {id:"hx_old",k:"hx",n:"Previous reports",s:["previous reports","old reports","health check","previous blood test","master health check"]},
+ // examination
+ {id:"ex_all",k:"ex",n:"Full examination",s:["full examination","examine him","examine the patient","general examination","head to toe","examination","examine"]},
+ {id:"ex_vit",k:"ex",n:"Vitals",s:["vitals","temperature","pulse","blood pressure","bp","heart rate","spo2","saturation","respiratory rate"]},
+ {id:"ex_chest",k:"ex",n:"Chest",s:["examine chest","examine the chest","chest examination","auscultate","respiratory examination","listen to the chest","lungs"]},
+ {id:"ex_cvs",k:"ex",n:"Heart",s:["cvs","heart sounds","murmur","examine heart","examine the heart","cardiac examination"]},
+ {id:"ex_abd",k:"ex",n:"Abdomen",s:["abdomen","abdominal examination","examine abdomen","examine the abdomen","liver","spleen","hepatosplenomegaly","organomegaly"]},
+ {id:"ex_nodes",k:"ex",n:"Lymph nodes",s:["lymph nodes","nodes","lymphadenopathy","glands"]},
+ {id:"ex_skin",k:"ex",n:"Skin and eschar",s:["skin","eschar","rash on examination","look for eschar"]},
+ {id:"ex_throat",k:"ex",n:"Throat and teeth",s:["throat","tonsils","oral cavity","teeth","dental"]},
+ {id:"ex_cns",k:"ex",n:"Nervous system",s:["neck stiffness","meningism","cns","neurological examination","neuro exam"]},
+ {id:"ex_gu",k:"ex",n:"Genitalia and prostate",s:["genitalia","genital examination","scrotum","testes","testis","epididymis","pr examination","per rectal","digital rectal","dre","prostate examination"]},
+ {id:"ex_joint",k:"ex",n:"Joints and spine",s:["joint examination","spine","spinal tenderness","joints examination"]},
+ // tests
+ {id:"cbc",k:"t",c:300,n:"CBC",s:["cbc","complete blood count","haemogram","hemogram","fbc","blood count","full blood count"]},
+ {id:"esr",k:"t",c:100,n:"ESR",s:["esr","sedimentation rate"]},
+ {id:"crp",k:"t",c:500,n:"CRP",s:["crp","c-reactive protein","c reactive protein"]},
+ {id:"pct",k:"t",c:2000,n:"Procalcitonin",s:["procalcitonin","pct","procal"]},
+ {id:"smear",k:"t",c:150,n:"Peripheral smear",s:["peripheral smear","smear","pbs","peripheral blood smear"]},
+ {id:"mal",k:"t",c:400,n:"Malaria test",s:["malaria","mp","malarial parasite","malaria rdt","malaria antigen","qbc"]},
+ {id:"ns1",k:"t",c:600,n:"Dengue NS1",s:["ns1","dengue ns1","dengue antigen"]},
+ {id:"denigm",k:"t",c:700,n:"Dengue IgM",s:["dengue igm","dengue serology","dengue antibody"]},
+ {id:"scrub",k:"t",c:900,n:"Scrub typhus IgM",s:["scrub","scrub typhus","scrub igm","orientia","weil felix","weil-felix"]},
+ {id:"lepto",k:"t",c:900,n:"Leptospira IgM",s:["lepto","leptospira","leptospirosis"]},
+ {id:"widal",k:"t",c:250,n:"Widal",s:["widal","typhidot","typhoid test"]},
+ {id:"lft",k:"t",c:600,n:"Liver function tests",s:["lft","liver function","liver function tests","bilirubin","sgot","sgpt","alt","ast"]},
+ {id:"rft",k:"t",c:500,n:"Renal function and electrolytes",s:["rft","renal function","kft","creatinine","urea","electrolytes","sodium","potassium"]},
+ {id:"sugar",k:"t",c:100,n:"Blood sugar",s:["blood sugar","rbs","fbs","glucose","sugar"]},
+ {id:"hba1c",k:"t",c:500,n:"HbA1c",s:["hba1c","glycated"]},
+ {id:"urine",k:"t",c:150,n:"Urine routine",s:["urine routine","urine r/e","urine analysis","urinalysis","urine re","urine examination","urine test","urine"]},
+ {id:"ucult",k:"t",c:600,n:"Urine culture",s:["urine culture","urine c/s","urine culture and sensitivity"]},
+ {id:"bcult",k:"t",c:1200,n:"Blood cultures",s:["blood culture","blood cultures","blood c/s","culture"]},
+ {id:"cxr",k:"t",c:400,n:"Chest X-ray",s:["chest x-ray","chest xray","cxr","chest x ray","chest radiograph","x-ray chest","xray chest","x ray chest"]},
+ {id:"ecg",k:"t",c:300,n:"ECG",s:["ecg","ekg","electrocardiogram"]},
+ {id:"usg",k:"t",c:1500,n:"Ultrasound abdomen",s:["usg","ultrasound","ultrasound abdomen","usg abdomen","sonography","scan abdomen"]},
+ {id:"echo",k:"t",c:2000,n:"Transthoracic echo",s:["echo","echocardiogram","echocardiography","2d echo","tte","transthoracic echo","transthoracic"]},
+ {id:"tee",k:"t",c:6000,n:"Transoesophageal echo",s:["tee","toe","transoesophageal","transesophageal","trans oesophageal","trans esophageal"]},
+ {id:"uafb",k:"t",c:2500,n:"Urine for AFB / Xpert",s:["urine afb","urine for afb","urine xpert","urine genexpert","urine gene xpert","urine cbnaat","early morning urine","early morning urine for afb","urine tb","urine for tb","urine mycobacterial culture"]},
+ {id:"usgscr",k:"t",c:1500,n:"Ultrasound scrotum",s:["usg scrotum","scrotal ultrasound","ultrasound of scrotum","ultrasound scrotum","scrotal usg","scrotal doppler","doppler scrotum","testicular ultrasound","ultrasound of the scrotum","usg of scrotum"]},
+ {id:"temporal",k:"t",c:6000,n:"Temporal artery biopsy",s:["temporal artery biopsy","temporal artery","tab","gca","giant cell arteritis","temporal artery ultrasound"]},
+ {id:"ctu",k:"t",c:6000,n:"CT urography",s:["ct urography","ctu","ivu","ivp","urography","ct kub"]},
+ {id:"eye",k:"t",c:300,n:"Vision and colour vision",s:["visual acuity","colour vision","color vision","eye examination","ophthalmology","ishihara","vision"]},
+ {id:"orchid",k:"t",c:30000,n:"Orchidectomy",s:["orchidectomy","orchiectomy","remove the testis","excision","surgery","epididymectomy"]},
+ {id:"hiv",k:"t",c:400,n:"HIV test",s:["hiv","retro","elisa hiv"]},
+ {id:"hbv",k:"t",c:500,n:"Hepatitis B and C",s:["hbsag","hepatitis b","hcv","hepatitis c","anti hcv"]},
+ {id:"tft",k:"t",c:500,n:"Thyroid tests",s:["tft","thyroid","tsh","t3","t4"]},
+ {id:"ana",k:"t",c:1200,n:"ANA",s:["ana","antinuclear","dsdna","ds dna","ana profile"]},
+ {id:"rf",k:"t",c:500,n:"Rheumatoid factor",s:["rheumatoid factor","ra factor","rf","anti ccp","anticcp"]},
+ {id:"anca",k:"t",c:2500,n:"ANCA",s:["anca","vasculitis screen"]},
+ {id:"ldh",k:"t",c:400,n:"LDH",s:["ldh","lactate dehydrogenase"]},
+ {id:"ferritin",k:"t",c:700,n:"Ferritin",s:["ferritin"]},
+ {id:"igra",k:"t",c:2500,n:"IGRA or Mantoux",s:["igra","quantiferon","mantoux","tuberculin","tst","ppd"]},
+ {id:"sputum",k:"t",c:2500,n:"Sputum AFB or Xpert",s:["sputum","sputum afb","afb","cbnaat","genexpert","gene xpert","xpert","truenat"]},
+ {id:"psa",k:"t",c:700,n:"PSA",s:["psa","prostate specific antigen"]},
+ {id:"tumour",k:"t",c:3000,n:"Tumour markers",s:["tumour markers","tumor markers","cea","ca 19-9","ca 125","afp","hcg","beta hcg","b-hcg","bhcg"]},
+ {id:"ct",k:"t",c:6000,n:"CT scan",s:["ct","cect","ct chest","ct abdomen","contrast ct","ct scan","hrct"]},
+ {id:"pet",k:"t",c:20000,n:"PET-CT",s:["pet","pet-ct","pet ct","fdg pet"]},
+ {id:"mri",k:"t",c:8000,n:"MRI",s:["mri","mri brain","mri spine"]},
+ {id:"ctbrain",k:"t",c:3000,n:"CT brain",s:["ct brain","ct head"]},
+ {id:"lp",k:"t",c:1500,n:"Lumbar puncture",s:["lumbar puncture","lp","csf"]},
+ {id:"bm",k:"t",c:6000,n:"Bone marrow",s:["bone marrow","marrow","bm biopsy","bmb"]},
+ {id:"biopsy",k:"t",c:8000,n:"Biopsy",s:["biopsy","fnac","tissue","guided biopsy","epididymal biopsy","ultrasound guided biopsy","usg guided biopsy","us guided biopsy","image guided biopsy","biopsy of epididymis","biopsy of the lesion","biopsy the lesion","biopsy of the epididymis","core biopsy","histopathology","hpe"]},
+ {id:"lipid",k:"t",c:600,n:"Lipid profile",s:["lipid","lipid profile","cholesterol"]},
+ {id:"vitd",k:"t",c:1500,n:"Vitamin D or B12",s:["vitamin d","vit d","b12","vitamin b12"]},
+ // treatment and plans
+ {id:"pcm",k:"rx",n:"Paracetamol",s:["paracetamol","pcm","dolo","crocin","acetaminophen","antipyretic","antipyretics","calpol","symptomatic","symptomatic treatment","symptomatic management","fever medicine","tablet for fever","tab dolo","dolo 650","dolo-650"]},
+ {id:"nsaid",k:"rx",n:"NSAID",s:["ibuprofen","diclofenac","nsaid","aceclofenac","naproxen","mefenamic"]},
+ {id:"fluids",k:"rx",n:"Oral fluids and rest",s:["oral fluids","fluids","rest","hydration","ors","plenty of water","tepid sponging","sponging"]},
+ {id:"iv",k:"rx",n:"IV fluids / drip",s:["iv fluids","drip","ns","normal saline","ringer"]},
+ {id:"abx",k:"rx",n:"Antibiotics",s:["antibiotic","antibiotics","amoxicillin","augmentin","amoxiclav","azithromycin","azithro","ceftriaxone","cefixime","cefuroxime","cefpodoxime","doxycycline","doxy","ciprofloxacin","cipro","levofloxacin","ofloxacin","piperacillin","meropenem","injection","antibiotic injection","iv antibiotics"]},
+ {id:"steroid",k:"rx",n:"Steroids",s:["steroid","steroids","prednisolone","dexamethasone","hydrocortisone","methylprednisolone"]},
+ {id:"att",k:"rx",n:"Anti-TB treatment",s:["att","anti tb","antitubercular","anti-tubercular","akt","hrze","tb treatment","empirical att","isoniazid","rifampicin","pyrazinamide","ethambutol","fdc","4fdc","start att","dots","pyridoxine"]},
+ {id:"notify",k:"act",n:"Notify",s:["notify","notification","nikshay","ni-kshay","ni kshay","notifiable"]},
+ {id:"counsel",k:"act",n:"Explain and give warning signs",s:["counsel","explain","reassure","warning signs","red flags","danger signs","educate","tell the family","talk to the family","talk to the son","talk to the daughter","talk to the wife","explain to the wife","tell the wife","reassure the wife","explain to his wife","talk to his wife","answer the son","reassure the son","answer the family","reassure the family","advice","advise","counselling","counseling","reassurance","explain to the son","explain to the family","explain to the daughter","no antibiotics needed","no antibiotic needed","antibiotics not needed","antibiotic not needed"]},
+ {id:"admit",k:"act",n:"Admit",s:["admit","admission","hospitalise","hospitalize","ward"]},
+ {id:"refer",k:"act",n:"Refer",s:["refer","referral","second opinion"]},
+ {id:"review",k:"act",n:"Review / follow up",s:["review","follow up","follow-up","come back","revisit","see him again","send home","discharge","next visit","recall","wait and watch","watch and wait","watchful waiting","observe","observation","reassess","re-assess","after 48 hours","48 hours","after 2 days","after 3 days","2 days","3 days","2 to 3 days","sos","home","fever chart","temperature chart"]},
+];
+const BY = Object.fromEntries(CAT.map(c=>[c.id,c]));
+
+/* History answers that stay the same from visit 3 on (the visit can override any of them). */
+const COMMON_HX = () => ({
+ hx_all:{t:"ok",r:["Evening fever with sweats, poor appetite, weight loss. No cough, breathlessness, urinary burning, diarrhoea, rash, joint pain or headache. No travel."]},
+ hx_fever:{t:"ok",r:["Fever every evening, 100–102 °F, with sweats."]},
+ hx_travel:{t:"ok",r:["No travel."]}, hx_contact:{t:"ok",r:["No known TB contact. No one else ill."]},
+ hx_resp:{t:"ok",r:["No cough, sputum or breathlessness."]},
+ hx_uri:{t:"ok",r:["No burning or frequency. Nocturia once, as for years."]},
+ hx_gi:{t:"ok",r:["No abdominal pain, vomiting or diarrhoea."]},
+ hx_rash:{t:"ok",r:["No rash or joint pain. No headache, jaw pain on chewing, or visual symptoms."]},
+ hx_pmh:{t:"ok",r:["Hypertensive on amlodipine. Not diabetic. No past TB. No antibiotics taken so far."]},
+ hx_exp:{t:"ok",r:["No animal or field exposure."]},
+ hx_old:{t:"ok",r:["Last year's health check: Hb 13.6 g/dL, ESR 18 mm/h."]},
+ hx_wt:{t:"ok",r:["Losing weight slowly, with night sweats."]},
+});
+/* ---------- the visits (draft content for the demo) ---------- */
+const V = [
+ {
+  title:"Visit 1 · OPD", when:"Monday, September · day 1 of fever",
+  story:"Mr R, 65, a retired bank officer, comes with fever since last night. He has taken one paracetamol at home.",
+  fam:"His son: \"Doctor, please give a strong antibiotic. Last time our family doctor gave an injection and the fever went in one day.\"",
+  res:{
+   hx_all:{t:"ok",r:["Fever since last night, 101 °F, with mild chills and body ache.","No cough, cold, sore throat, urinary symptoms, diarrhoea, rash or headache.","No travel. Lives in town. No one else at home is ill.","Hypertensive for 10 years on amlodipine 5 mg. Not diabetic.","Appetite and weight unchanged."]},
+   hx_fever:{t:"ok",r:["Fever since last night, 101 °F, with mild chills."]},
+   hx_travel:{t:"ok",r:["No travel in the past 3 months."]},
+   hx_contact:{t:"ok",r:["No one at home or among friends is ill. No known TB contact."]},
+   hx_resp:{t:"ok",r:["No cough, cold, sore throat or breathlessness."]},
+   hx_uri:{t:"ok",r:["No burning or frequency. Gets up once at night to pass urine (for a few years)."]},
+   hx_gi:{t:"ok",r:["No vomiting, diarrhoea or abdominal pain."]},
+   hx_wt:{t:"ok",r:["Appetite and weight unchanged. No night sweats."]},
+   hx_rash:{t:"ok",r:["Body ache. No rash, joint pain or severe headache."]},
+   hx_pmh:{t:"ok",r:["Hypertensive for 10 years on amlodipine 5 mg. Not diabetic. No past TB. No recent procedures."]},
+   hx_exp:{t:"ok",r:["No animal contact, farm or field work, or insect bites that he noticed."]},
+   hx_old:{t:"ok",r:["Brings last year's health check: Hb 13.6 g/dL, ESR 18 mm/h, normal kidney and liver tests."]},
+   ex_all:{t:"ok",r:["Temp 38.4 °C, pulse 96/min, BP 130/80, RR 16/min, SpO₂ 98% on air. Looks well.","No pallor, jaundice, nodes or rash. No eschar.","Throat normal. Chest clear. Heart sounds normal, no murmur.","Abdomen soft, no liver or spleen felt. No neck stiffness."]},
+   ex_vit:{t:"ok",r:["Temp 38.4 °C, pulse 96/min, BP 130/80, RR 16/min, SpO₂ 98% on air."]},
+   ex_chest:{t:"ok",r:["Chest clear."]}, ex_cvs:{t:"ok",r:["Heart sounds normal, no murmur."]},
+   ex_abd:{t:"ok",r:["Abdomen soft, no tenderness, no liver or spleen felt."]},
+   ex_nodes:{t:"ok",r:["No lymph nodes felt."]}, ex_skin:{t:"ok",r:["No rash. No eschar, including the groin, axillae and waistline."]},
+   ex_throat:{t:"ok",r:["Throat and teeth normal."]}, ex_cns:{t:"ok",r:["No neck stiffness. Alert and oriented."]},
+   ex_gu:{t:"ok",r:["Genitalia normal. Prostate mildly enlarged, smooth, not tender."]},
+   ex_joint:{t:"ok",r:["Joints and spine normal."]},
+   ns1:{t:"ok",r:["Dengue NS1 antigen: negative."],note:"Allowed today because it is dengue season: NS1 is most useful in the first 5 days. A negative NS1 does not exclude dengue."},
+   mal:{t:"low",r:["Malaria antigen test: negative."],note:"Reasonable where malaria is common. He has no travel and lives in a low-transmission town, so it could also have waited."},
+   pcm:{t:"ok",r:["Paracetamol 650 mg up to four times a day for fever."]},
+   fluids:{t:"ok",r:["Oral fluids and rest advised."]},
+   counsel:{t:"ok",r:["You explain to him and his son: most fevers like this are viral and settle in a few days; you will not give an antibiotic today, and why.","Warning signs to come back at once: breathlessness, confusion, fainting, bleeding, vomiting everything, very little urine, or fever above 104 °F."],note:"Staying firm with a worried family is part of the treatment. Say what you are doing, why not the antibiotic, and exactly when you will see him again."},
+   abx:{t:"no",bad:1,r:["Not today."],note:"Day 1, a well patient, and no source: an antibiotic will not help a viral fever, can cause side effects, and can mask a bacterial infection later (cultures turn negative and the picture gets muddied). Explain this to the son instead of giving in."},
+   iv:{t:"no",bad:1,r:["Not needed."],note:"He is drinking well with normal vital signs. A drip does not bring the fever down faster."},
+   steroid:{t:"no",bad:1,r:["No."],note:"Steroids hide fever and can worsen an infection that has not yet been found."},
+   nsaid:{t:"low",r:["Prefer paracetamol."],note:"In a 65-year-old on an antihypertensive, NSAIDs risk the kidneys and stomach, and they are unsafe if this turns out to be dengue."},
+   admit:{t:"no",r:["Not needed."],note:"He is well, with stable vital signs and no warning signs. Treat at home with a clear review plan."},
+  },
+  notnow:"Not now. Day 1 of fever in a well adult with normal vital signs and no warning signs: most such fevers are viral and settle. Tests in the first 48 hours are often normal or misleading. Review after 48 hours and test if the fever persists.",
+  need:[["pcm"],["counsel"]], last:"review",
+  reviewOk:"Plan: paracetamol, fluids, warning signs explained, review in 2 to 3 days or earlier if worse.",
+  reviewMissing:"Before you send him home, a careful clinician would still do something more for him and his family.",
+  help:{
+   pcm:{q:"He looks well on day 1 of fever. What will you give him?",apply:["pcm","fluids"],o:[
+    ["Paracetamol, oral fluids and rest",1,""],
+    ["Amoxicillin-clavulanate for five days",0,"No source and day 1 of a fever that is most likely viral: an antibiotic adds side effects and can mask an infection later."],
+    ["One injection of ceftriaxone, as the son asks",0,"Giving in to the family is not a reason. A single dose treats nothing and can make later cultures negative."],
+    ["Ibuprofen 400 mg three times a day",0,"At 65, on an antihypertensive, NSAIDs risk the kidneys and stomach, and they are unsafe if this turns out to be dengue."]]},
+   counsel:{q:"His son insists on an antibiotic. What do you do?",apply:["counsel"],o:[
+    ["Explain why not, and give clear warning signs",1,""],
+    ["Give a short course to keep the family happy",0,"It treats the family's worry, not the patient, and can hide the cause if the fever persists."],
+    ["Order a full set of tests to show that something is being done",0,"Tests in the first 48 hours are often normal or misleading, and they don't answer the family's real worry."],
+    ["Refer him to another physician for a second opinion",0,"Nothing here needs a referral. A clear explanation and a review plan do."]]},
+   review:{q:"Everything is explained. What is the plan now?",apply:["review"],o:[
+    ["Review in 2 to 3 days, sooner if warning signs appear",1,""],
+    ["Admit him for observation",0,"He is well with stable vital signs: home care with a clear review plan is enough."],
+    ["Review only if the fever lasts two weeks",0,"Too long: a fever beyond 48 to 72 hours needs a first-line workup."],
+    ["No follow-up is needed",0,"Without a review plan, a persisting fever can be missed, or treated elsewhere with blind antibiotics."]]},
+  },
+  hints:["Day 1 of fever, and he looks well. Does he need any tests today?","What will you give him for the fever, and what will you tell his son about the antibiotic?","When will you see him again, and what should bring him back sooner?"],
+ },
+ {
+  title:"Visit 2 · OPD", when:"Thursday · day 4 of fever",
+  story:"Still febrile: 101–102 °F every evening, with chills. Less appetite. Paracetamol brings the fever down for a few hours. No new symptoms.",
+  fam:"His daughter, a nurse in Chennai, on the phone: \"Four days, and you have done nothing! At least start ceftriaxone, or admit him for IV antibiotics.\"",
+  res:{
+   hx_all:{t:"ok",r:["Evening fever 101–102 °F with chills for 4 days. Less appetite.","Still no cough, urinary burning, diarrhoea, rash or headache. No travel."]},
+   hx_fever:{t:"ok",r:["Evening fever 101–102 °F with chills. Settles with paracetamol for a few hours."]},
+   hx_travel:{t:"ok",r:["No travel."]}, hx_contact:{t:"ok",r:["No one else ill."]},
+   hx_resp:{t:"ok",r:["No cough or breathlessness."]},
+   hx_uri:{t:"ok",r:["No burning. Still up once at night to pass urine, as before."]},
+   hx_gi:{t:"ok",r:["No vomiting, diarrhoea or abdominal pain."]},
+   hx_wt:{t:"ok",r:["Eating less for 4 days. Weight 68 kg (it was 69 kg last year). Some sweating with the fever."]},
+   hx_rash:{t:"ok",r:["Body ache. No rash or joint pain."]},
+   hx_pmh:{t:"ok",r:["Hypertensive on amlodipine. Not diabetic. No past TB."]},
+   hx_exp:{t:"ok",r:["No animal or field exposure."]},
+   hx_old:{t:"ok",r:["Last year's health check: Hb 13.6 g/dL, ESR 18 mm/h."]},
+   ex_all:{t:"ok",r:["Temp 38.6 °C, pulse 100/min, BP 126/78, RR 18/min, SpO₂ 97%. Looks tired, not toxic.","No pallor, jaundice, nodes, rash or eschar. Chest clear. No murmur.","Abdomen soft, no organs felt. No neck stiffness."]},
+   ex_vit:{t:"ok",r:["Temp 38.6 °C, pulse 100/min, BP 126/78, RR 18/min, SpO₂ 97%."]},
+   ex_chest:{t:"ok",r:["Chest clear."]}, ex_cvs:{t:"ok",r:["No murmur."]},
+   ex_abd:{t:"ok",r:["Soft, no tenderness, no liver or spleen felt."]},
+   ex_nodes:{t:"ok",r:["No nodes."]}, ex_skin:{t:"ok",r:["No rash, no eschar."]},
+   ex_throat:{t:"ok",r:["Normal."]}, ex_cns:{t:"ok",r:["No neck stiffness."]},
+   ex_gu:{t:"ok",r:["Genitalia normal. Prostate mildly enlarged, smooth, not tender."]},
+   ex_joint:{t:"ok",r:["Normal."]},
+   cbc:{t:"ok",r:["Hb 11.4 g/dL (normocytic). TLC 8,900/µL (N 68%, L 24%). Platelets 3.4 lakh/µL."],note:"His Hb was 13.6 last year: a new, mild anaemia is a clue to ongoing inflammation."},
+   esr:{t:"ok",r:["ESR 82 mm in the first hour."],note:"ESR is sensitive to inflammation but not specific: it rises with age, anaemia and low albumin. For a man, a rough upper limit is age ÷ 2 (about 33 at 65). A value above 100 usually means serious disease: infection (TB, endocarditis, osteomyelitis), cancer (myeloma, lymphoma) or vasculitis. It also stays high for weeks, so it is a poor guide to day-to-day change."},
+   crp:{t:"ok",r:["CRP 68 mg/L."],note:"CRP rises within 6–8 hours and falls quickly once inflammation settles, so it tracks change better than ESR. It does not tell you whether the cause is bacterial."},
+   pct:{t:"low",r:["Procalcitonin 0.12 ng/mL."],note:"Low. But a low PCT does not rule out bacterial infection: it can be low early on, in localised infections and abscesses, in TB, and with intracellular organisms. Never withhold antibiotics from a septic patient because PCT is low. Its best-proven use is deciding when to stop antibiotics. Here it costs ₹2,000 and does not change today's plan."},
+   smear:{t:"ok",r:["Normocytic normochromic red cells. No malaria parasites. No abnormal cells."]},
+   mal:{t:"ok",r:["Malaria antigen: negative."]},
+   ns1:{t:"low",r:["Dengue NS1: negative."],note:"By day 4–5 NS1 starts to fall. Dengue IgM becomes useful from day 5."},
+   denigm:{t:"low",r:["Dengue IgM: negative."],note:"Day 4 is early: IgM may not be positive until day 5–7. Repeat if dengue is still a concern."},
+   scrub:{t:"ok",r:["Scrub typhus IgM ELISA: negative."],note:"Reasonable in an Indian undifferentiated fever. IgM may still be negative before day 5–7, so look hard for an eschar."},
+   lepto:{t:"low",r:["Leptospira IgM: negative."],note:"Low yield without water, field or animal exposure."},
+   widal:{t:"no",r:["Not ordered."],note:"Widal is unreliable where typhoid is common (false positives from past infection and vaccination). For typhoid, send blood cultures."},
+   lft:{t:"ok",r:["Bilirubin 0.8 mg/dL, AST 32, ALT 28, ALP 148 U/L (mildly high), albumin 3.5 g/dL."]},
+   rft:{t:"ok",r:["Urea 28, creatinine 1.0 mg/dL, Na 136, K 4.2."]},
+   sugar:{t:"ok",r:["Random blood sugar 118 mg/dL."]},
+   hba1c:{t:"low",r:["HbA1c 5.6%."],note:"Not diabetic. Fine to check once, but it does not help the fever."},
+   urine:{t:"ok",r:["Protein trace. Sugar nil. Pus cells 10–12/hpf. RBC 2–3/hpf. Nitrite negative. Leucocyte esterase positive. No casts."],note:"Pus cells without nitrites and without urinary symptoms: send a urine culture before any antibiotic."},
+   ucult:{t:"ok",r:["Urine culture sent. Result in 48–72 hours."]},
+   bcult:{t:"ok",r:["Two sets of blood cultures sent from two sites, before any antibiotic. Results in 48–72 hours."]},
+   cxr:{t:"ok",r:["Chest X-ray PA view: lungs clear. No consolidation, effusion or hilar lymph nodes. Normal heart size."]},
+   ecg:{t:"low",r:["ECG: sinus rhythm, 100/min. No other changes."]},
+   usg:{t:"low",r:["Ultrasound abdomen: liver, spleen and kidneys normal. No collection. Prostate mildly enlarged (28 g). Bladder normal."],note:"Reasonable, though nothing yet points to the abdomen."},
+   hiv:{t:"ok",r:["HIV: non-reactive (tested with consent)."],note:"Every prolonged fever workup should include HIV."},
+   hbv:{t:"low",r:["HBsAg and anti-HCV: negative."]},
+   tft:{t:"low",r:["TSH 2.1 mIU/L."]},
+   ferritin:{t:"low",r:["Ferritin 420 ng/mL."],note:"Raised, as an acute-phase reactant. Non-specific."},
+   ldh:{t:"low",r:["LDH 230 U/L (normal)."]},
+   echo:{t:"not",r:[],note:"Not yet. No murmur, and cultures are pending. Echo comes if cultures grow a typical organism, a murmur appears, or the fever persists."},
+   ana:{t:"not",r:[],note:"Not yet. No joint, skin or kidney features. Autoimmune tests come later if the fever persists and the first workup is negative."},
+   rf:{t:"not",r:[],note:"Not yet. No joint features."},
+   anca:{t:"not",r:[],note:"Not yet. Nothing points to vasculitis."},
+   igra:{t:"not",r:[],note:"Neither IGRA nor Mantoux tells latent from active TB. In an Indian adult a positive result means little, and a negative one does not exclude TB. Not a test to diagnose active TB."},
+   sputum:{t:"no",r:["No sputum to send."],note:"He has no cough."},
+   psa:{t:"not",r:[],note:"Not now. PSA rises with prostatitis and fever, and it does not explain a fever."},
+   ct:{t:"not",r:[],note:"Not yet. The basic tests come back only today. Cross-sectional imaging comes if the fever persists and the first-line workup is negative, or if something points to an organ."},
+   pet:{t:"not",r:[],note:"Too early. PET-CT has a place in a prolonged fever once the basic workup is negative, not on day 4."},
+   pcm:{t:"ok",r:["Continue paracetamol."]},
+   fluids:{t:"ok",r:["Fluids and rest."]},
+   counsel:{t:"ok",r:["You call his daughter back: he is stable, the tests are sent, the cultures must go before any antibiotic, and you will see him with the reports.","You give the warning signs again."],note:"Staying firm with a medically trained relative is harder. Give her the plan and the reason, and a time to review."},
+   abx:{t:"no",bad:1,r:["Not yet."],note:"He is stable with no source. Send cultures first and wait for the first results. Start at once if he becomes unwell (low BP, confusion, rising lactate) or a source appears. Blind antibiotics in an unexplained fever often delay the diagnosis: cultures turn negative and the fever is 'partly treated'."},
+   iv:{t:"no",bad:1,r:["Not needed."],note:"He is drinking and his vital signs are stable."},
+   steroid:{t:"no",bad:1,r:["No."],note:"Steroids can hide the cause of the fever (TB, lymphoma) and delay the diagnosis."},
+   att:{t:"no",bad:1,r:["No."],note:"Empirical anti-TB treatment without a diagnosis is a last resort, never at day 4."},
+   nsaid:{t:"low",r:["Prefer paracetamol."]},
+   admit:{t:"no",r:["Not needed yet."],note:"He is stable and can be reviewed in OPD with the reports. Admit if he deteriorates or cannot be followed up."},
+  },
+  notnow:"Not now. Nothing in the history or examination points here yet.",
+  need:[["cbc"],["esr","crp"],["urine"],["bcult"],["cxr"]], last:"review",
+  reviewOk:"Plan: reports and cultures awaited; review in 2 days with the results, or earlier if worse.",
+  reviewMissing:"Before you see him again with reports, some first-line tests are still missing for a fever now in its fourth day.",
+  help:{
+   cbc:{q:"Day 4 of fever. Which first-line test is still missing?",apply:["cbc"],o:[
+    ["Complete blood count",1,""],
+    ["PET-CT",0,"Far too early: PET-CT comes after a negative basic workup in a prolonged fever."],
+    ["Widal test",0,"Unreliable where typhoid is common. Blood cultures answer the typhoid question."],
+    ["Antinuclear antibody",0,"Nothing points to an autoimmune disease yet."]]},
+   esr:{q:"Which test tells you whether inflammation is going on?",apply:["esr","crp"],o:[
+    ["ESR and CRP",1,""],
+    ["Mantoux test",0,"It shows exposure to TB, not active disease, and not inflammation."],
+    ["Tumour markers",0,"Not screening tests, and nothing points to a cancer yet."],
+    ["Serum ferritin alone",0,"Ferritin rises with inflammation but also with many other things. ESR and CRP are the first-line markers."]]},
+   urine:{q:"Which first-line test of a fever is still missing?",apply:["urine"],o:[
+    ["Prostate-specific antigen",0,"PSA rises with fever and prostatitis, and it does not explain a fever."],
+    ["Urine routine examination",1,""],
+    ["Contrast CT of the abdomen",0,"Too early: imaging comes if the first-line workup is negative or something points to the abdomen."],
+    ["Leptospira IgM",0,"Low yield without water, field or animal exposure."]]},
+   bcult:{q:"Which sample must go before any antibiotic is considered?",apply:["bcult"],o:[
+    ["Widal test",0,"Unreliable. It does not replace a culture."],
+    ["Echocardiogram",0,"Not a sample, and not yet indicated without a murmur or positive cultures."],
+    ["Two sets of blood cultures",1,""],
+    ["Interferon-gamma release assay",0,"It cannot tell latent from active TB, and it is not urgent."]]},
+   cxr:{q:"Which first-line imaging is still missing?",apply:["cxr"],o:[
+    ["HRCT chest",0,"Not a first-line test in a fever without chest signs."],
+    ["Sputum for AFB",0,"He has no cough and no sputum to send."],
+    ["PET-CT",0,"Far too early on day 4."],
+    ["Chest X-ray",1,""]]},
+   review:{q:"The first-line tests are sent. What now?",apply:["review"],o:[
+    ["Start ceftriaxone while waiting for the reports",0,"He is stable with no source: blind antibiotics now can make the cultures negative and delay the diagnosis."],
+    ["Admit him for IV antibiotics, as his daughter asks",0,"He is stable. Admission and IV antibiotics are for a sick patient or a found source."],
+    ["Review in 2 days with the reports, sooner if worse",1,""],
+    ["Start empirical anti-TB treatment",0,"Never without a diagnosis at this stage."]]},
+  },
+  hints:["The fever has lasted beyond 48–72 hours. A first-line workup is now due: think blood, urine and chest.","Which samples must go before any antibiotic is even considered?","Which simple test shows that inflammation is going on?"],
+ },
+ {
+  title:"Visit 3 · OPD", when:"Day 7 of fever",
+  story:"Still febrile, 101 °F most evenings, now with sweating at night. He feels weak. Blood cultures (both sets): no growth after 5 days.",
+  storyIf:[["ucult",1,"Urine culture: no growth."]],
+  fam:"His daughter, on the phone again: \"A full week now. Everyone at home keeps asking what is wrong with Father.\"",
+  res:{
+   ...COMMON_HX(1),
+   hx_wt:{t:"ok",r:["Weight 67 kg, down 2 kg in a year (1 kg this week). New sweating at night."]},
+   ex_all:{t:"ok",r:["Head to toe: temp 38.3 °C, pulse 98/min, BP 124/78. Mild pallor. Weight 67 kg.","No lymph nodes in the neck, axillae or groins. No clubbing.","No splinter haemorrhages, Osler nodes or Janeway lesions. Fundi: no Roth spots. One carious molar, no abscess.","Chest clear. Heart sounds normal, no murmur.","Abdomen soft, no liver or spleen felt, no tenderness. Spine and joints: no tenderness.","Skin: no rash or eschar. Temporal arteries: normal pulsation, not tender.","Genitalia: both testes normal in size. Prostate mildly enlarged, smooth, not tender."],note:"In a fever that persists, examine again from head to toe at every visit: new signs appear late, and the first look is rarely complete."},
+   ex_gu:{t:"ok",r:["Both testes normal in size. No definite swelling. Prostate mildly enlarged, smooth, not tender."]},
+   esr:{t:"ok",r:["ESR 90 mm in the first hour."],note:"Still high a week later. ESR changes slowly, so a persisting value matters more than its exact number."},
+   crp:{t:"ok",r:["CRP 70 mg/L."],note:"Persistently raised: inflammation is ongoing, and nothing has been treated."},
+   cbc:{t:"ok",r:["Hb 11.0 g/dL. TLC 8,400/µL. Platelets 3.6 lakh/µL."]},
+   bcult:{t:"low",r:["Third set of blood cultures sent. No growth after 5 days."],note:"Two sets taken before any antibiotic, both negative, make a bacteraemia unlikely. A third set adds little unless endocarditis is suspected."},
+   ucult:{t:"ok",r:["Urine culture: no growth."],note:"Pus cells with a sterile culture is sterile pyuria. Causes include a partly treated infection, stones, interstitial nephritis, and tuberculosis of the urinary tract."},
+   uafb:{t:"ok",r:["Early-morning urine × 3: no AFB seen. Urine Xpert MTB/RIF: not detected. Mycobacterial culture: result in 6–8 weeks."],note:"Good thinking with sterile pyuria. But urine smear is insensitive, and urine Xpert misses many cases of urinary-tract TB: a negative result does not exclude it."},
+   ct:{t:"ok",r:["CECT thorax and abdomen: lungs clear. No mediastinal, hilar or abdominal lymph nodes. Liver, spleen, kidneys and adrenals normal. No collection or abscess. Prostate mildly enlarged. No bone lesions."],note:"A normal CT does not end the search, it narrows it. CT of the abdomen also does not show the scrotum."},
+   echo:{t:"ok",r:["Transthoracic echo: good windows. Mild concentric LVH. Native valves structurally normal. No vegetation, abscess or new regurgitation. LVEF 60%."],note:"Reasonable to do now. With no murmur, negative cultures taken before any antibiotic, and no embolic or immune signs, the Duke criteria are not met, and a good-quality normal TTE makes endocarditis unlikely."},
+   tee:{t:"not",r:[],note:"TEE is for a prosthetic valve or device, poor TTE windows, a high suspicion despite a normal TTE, or a suspected complication such as a root abscess. None applies here."},
+   ana:{t:"low",r:["ANA by immunofluorescence: positive, 1:80, speckled pattern."],note:"A low-titre ANA is common in healthy older adults and in chronic infection. Without joint, skin, kidney or blood features, it does not suggest lupus. Ordering autoimmune tests without a clinical pointer mostly produces results like this one, and they can mislead."},
+   rf:{t:"low",r:["Rheumatoid factor: negative."],note:"No joint features: low yield."},
+   anca:{t:"not",r:[],note:"No kidney, lung, skin or nerve features of vasculitis."},
+   usgscr:{t:"not",r:[],note:"No scrotal symptoms and a normal examination: not indicated yet."},
+   pet:{t:"not",r:[],note:"Not yet. The fever is one week old: finish the first-line workup and CT first."},
+   bm:{t:"not",r:[],note:"No cytopenias, no organomegaly: bone marrow is low yield now."},
+   temporal:{t:"not",r:[],note:"No headache, jaw claudication or visual symptoms, and normal temporal arteries."},
+   counsel:{t:"ok",r:["You explain to the daughter: the serious common causes have been ruled out, the inflammation is real, and the search goes on step by step. He is stable at home."]},
+   abx:{t:"no",bad:1,r:["No."],note:"Cultures are negative and there is still no source. Antibiotics now would only cloud the picture, and he has done well without them."},
+   steroid:{t:"no",bad:1,r:["No."],note:"Steroids can mask TB or lymphoma and delay the diagnosis for months."},
+   att:{t:"no",bad:1,r:["No."],note:"An empirical trial of anti-TB treatment is a last resort, after imaging and tissue."},
+  },
+  notnow:"Not now. Nothing in the history or examination points here yet.",
+  need:[["ex_all"],["ct"]], last:"review",
+  reviewOk:"Plan: fever chart at home; review in 2 weeks with the CT report, or sooner if worse.",
+  reviewMissing:"Before the next review, the fever needs a fresh look at the patient and a next step in imaging.",
+  hints:["Cultures are negative and the fever persists. Before ordering more tests, look at the patient again: all of him.","The chest X-ray and ultrasound are normal. Which imaging looks at the chest and abdomen in more detail?","Antibiotics, steroids and anti-TB treatment all wait for a diagnosis."],
+  help:{
+   ex_all:{q:"The fever persists and the first workup is negative. What do you do before ordering more tests?",apply:["ex_all"],o:[
+    ["Examine him again, from head to toe",1,""],
+    ["Start empirical doxycycline",0,"There is no source, and cultures are negative. Treat a diagnosis, not a number."],
+    ["Repeat all of the first-line blood tests",0,"They were done 3 days ago. A careful examination comes first."],
+    ["Order a PET-CT straight away",0,"Too early: examine again and complete the first-line imaging first."]]},
+   ct:{q:"Examination still finds no source. Which imaging comes next?",apply:["ct"],o:[
+    ["Contrast CT of the thorax and abdomen",1,""],
+    ["PET-CT",0,"PET-CT comes once a fever passes 3 weeks with a negative workup including CT."],
+    ["MRI of the whole spine",0,"No back pain or spinal tenderness."],
+    ["A repeat chest X-ray",0,"It was normal 3 days ago, and nothing has changed in the chest."]]},
+   review:{q:"CT and examination are done. What is the plan?",apply:["review"],o:[
+    ["Start prednisolone to settle the fever",0,"Steroids could mask TB or lymphoma for months."],
+    ["Fever chart at home, review in 2 weeks, sooner if worse",1,""],
+    ["Admit for empirical IV antibiotics",0,"He is stable, and cultures are negative."],
+    ["Start empirical anti-TB treatment",0,"A last resort, after imaging and tissue."]]},
+  },
+ },
+ {
+  title:"Visit 4 · OPD", when:"Day 22 of fever",
+  story:"Three weeks of fever now: every evening, with drenching night sweats. Weight 65 kg (69 kg a year ago). Poor appetite. Still nothing points to an organ.",
+  fam:"His wife, quietly: \"He has lost so much weight. Is it cancer, doctor?\"",
+  carry:true,
+  res:{
+   ...COMMON_HX(2),
+   hx_wt:{t:"ok",r:["Weight 65 kg, down 4 kg in a year. Drenching night sweats. Poor appetite."]},
+   hx_rash:{t:"ok",r:["No rash or joint pain. No headache, jaw pain on chewing, or visual symptoms."]},
+   ex_all:{t:"ok",r:["Temp 38.5 °C, pulse 100/min, BP 122/76. Pallor. Weight 65 kg.","No nodes, clubbing, or stigmata of endocarditis. Chest clear. No murmur.","Abdomen: no organs felt. Spine and joints normal. Skin normal. Temporal arteries normal.","Genitalia: testes normal in size, no definite swelling. Prostate as before."]},
+   ex_gu:{t:"ok",r:["Testes normal in size, no definite swelling. Prostate mildly enlarged, smooth."]},
+   esr:{t:"ok",r:["ESR 94 mm in the first hour."]}, crp:{t:"ok",r:["CRP 66 mg/L."]},
+   cbc:{t:"ok",r:["Hb 10.6 g/dL. TLC 8,100/µL. Platelets 3.8 lakh/µL."]},
+   echo:{t:"ok",r:["Transthoracic echo: good windows. Mild concentric LVH. Native valves normal. No vegetation, abscess or new regurgitation. LVEF 60%."],note:"In a prolonged fever with a high ESR, endocarditis must be ruled out. With no murmur, negative cultures taken before any antibiotic and no embolic or immune signs, the Duke criteria are not met, and a good-quality normal TTE makes it unlikely."},
+   tee:{t:"not",r:[],note:"TEE is for a prosthetic valve or device, poor TTE windows, a high suspicion despite a normal TTE, or a suspected root abscess. None applies here."},
+   bcult:{t:"low",r:["Third set of blood cultures: no growth after 5 days."]},
+   ana:{t:"low",r:["ANA by immunofluorescence: positive, 1:80, speckled pattern."],note:"Low titre, and no joint, skin, kidney or blood features: not lupus. In this patient, autoimmune disease is low on the list, so autoimmune tests come after imaging, not before."},
+   rf:{t:"low",r:["Rheumatoid factor: negative."]},
+   anca:{t:"not",r:[],note:"No kidney, lung, skin or nerve features of vasculitis."},
+   temporal:{t:"not",r:[],note:"Giant-cell arteritis is a real cause of PUO at his age with a high ESR, but he has no headache, jaw claudication, visual symptoms or temporal artery signs. Keep it in mind; PET-CT also shows large-vessel inflammation."},
+   bm:{t:"not",r:[],note:"No cytopenias and no organomegaly. Let PET-CT guide whether a marrow is needed."},
+   pet:{t:"ok",r:["FDG PET-CT: intense FDG uptake in an enlarged left epididymis (SUVmax 9.8). No abnormal uptake in the lungs, lymph nodes, liver, spleen, bone marrow, large vessels or prostate."],note:"In a fever over 3 weeks with a negative first-line workup and CT, PET-CT finds the cause, or the place to biopsy, in about half of patients. Here it points to a site nobody had looked at closely."},
+   usgscr:{t:"not",r:[],note:"No scrotal symptoms and a normal examination: not indicated before PET-CT."},
+   ct:{t:"low",r:["Repeat CECT: no change from day 7."],note:"It was normal two weeks ago. A different test is needed, not the same one again."},
+   tumour:{t:"no",r:[],note:"Tumour markers are not screening tests for fever. Image first."},
+   counsel:{t:"ok",r:["You tell his wife honestly: cancer is one of the possibilities you are looking for, and so are infections such as TB. The next scan should show where to look."],note:"Answer the fear she voiced. Name what you are looking for, and what happens next."},
+   abx:{t:"no",bad:1,r:["No."],note:"Three weeks without a source or positive culture: antibiotics will not fix this, and would muddy the next tests."},
+   steroid:{t:"no",bad:1,r:["No."],note:"Steroids could settle the fever and hide TB or lymphoma for months."},
+   att:{t:"no",bad:1,r:["Not yet."],note:"A therapeutic trial of anti-TB treatment is for when everything, including PET-CT and biopsy, has failed. Tissue gives the diagnosis and drug resistance."},
+  },
+  notnow:"Not now. Nothing points here.",
+  need:[["echo"],["pet"]], last:"review",
+  reviewOk:"Plan: review with the PET-CT findings to decide where to take tissue.",
+  reviewMissing:"Three weeks of fever with a negative workup: one dangerous infection must still be ruled out, and the next step in imaging is still to come.",
+  hints:["Prolonged fever, a high ESR, an older man, negative cultures. Which heart infection must be ruled out, and with what?","CT is normal and the fever has passed 3 weeks. Which scan looks at the whole body for inflammation?","Autoimmune tests can wait: nothing in the history or examination points that way."],
+  help:{
+   echo:{q:"Prolonged fever, high ESR, negative cultures. Which infection must be ruled out, and how?",apply:["echo"],o:[
+    ["Myocarditis, with a cardiac MRI",0,"Nothing points to myocarditis."],
+    ["Endocarditis, with a transthoracic echo",1,""],
+    ["Pericarditis, with a repeat chest X-ray",0,"No chest pain or rub, and the X-ray was normal."],
+    ["Endocarditis, going straight to a TEE",0,"TTE first. TEE is for prosthetic valves, poor windows or a high suspicion despite a normal TTE."]]},
+   pet:{q:"Fever beyond 3 weeks; cultures, CT and echo negative. What is the next best test?",apply:["pet"],o:[
+    ["Bone marrow biopsy",0,"No cytopenias or organomegaly. Let PET-CT show whether marrow is involved."],
+    ["A full autoimmune panel: ANA, ANCA and RF",0,"Nothing points to autoimmune disease, so these mostly give misleading low-titre results."],
+    ["FDG PET-CT",1,""],
+    ["A trial of anti-TB treatment",0,"A last resort, after PET-CT and tissue."]]},
+   review:{q:"The echo is normal and the PET-CT is done. What now?",apply:["review"],o:[
+    ["Review with the PET-CT findings to plan a biopsy",1,""],
+    ["Start empirical antibiotics while waiting",0,"There is still no bacterial source."],
+    ["Start steroids for the weight loss and sweats",0,"Steroids could hide the cause for months."],
+    ["Repeat the CT abdomen in a month",0,"The PET-CT has already shown where to look."]]},
+  },
+ },
+ {
+  title:"Visit 5 · OPD", when:"Day 25 · after the PET-CT",
+  story:"The PET-CT shows intense uptake in an enlarged left epididymis. He still has evening fever. On direct questioning he mentions an occasional dull ache in the left scrotum, which he thought was nothing.",
+  fam:"His son: \"A test on the testis, doctor? Is that really needed at his age?\"",
+  carry:true,
+  res:{
+   ...COMMON_HX(3),
+   hx_uri:{t:"ok",r:["An occasional dull ache in the left scrotum for a few weeks. No burning. Nocturia once, as before."]},
+   ex_all:{t:"ok",r:["Temp 38.2 °C. Pallor. Chest clear. No murmur. Abdomen normal.","Genitalia, examined again knowing where to look: the lower pole of the left epididymis is firm and slightly irregular, minimally tender. Left vas not beaded. Testis normal. Small left hydrocele."],note:"Knowing where to look changes what you feel."},
+   ex_gu:{t:"ok",r:["Lower pole of the left epididymis firm and slightly irregular, minimally tender. Left vas not beaded. Testis normal. Small left hydrocele."],note:"Knowing where to look changes what you feel. Ask about scrotal symptoms directly: older men often do not mention them."},
+   usgscr:{t:"ok",r:["Ultrasound scrotum with Doppler: enlarged, heterogeneous, hypoechoic tail of the left epididymis (1.8 cm) with increased vascularity. Small left hydrocele. Both testes normal."],note:"A good next step to plan the biopsy. An epididymal lesion is rarely malignant; a testicular one would be treated very differently."},
+   tumour:{t:"low",r:["AFP, β-hCG and LDH: normal."],note:"Reasonable if a testicular tumour is possible. The lesion is epididymal, with a normal testis, which makes a germ-cell tumour unlikely."},
+   biopsy:{t:"ok",r:["Ultrasound-guided biopsy of the left epididymal lesion done. Tissue sent for histopathology, ZN stain for AFB, Xpert MTB/RIF Ultra and mycobacterial culture."],note:"Always send tissue for microbiology as well as histology: granulomas alone cannot separate TB from fungal infection or sarcoidosis, and Xpert gives rifampicin resistance within hours."},
+   orchid:{t:"no",bad:1,r:["No."],note:"Removing the testis is too much for a diagnosis. Image-guided sampling comes first."},
+   sputum:{t:"no",r:["No sputum: he has no cough."],note:"Send the biopsy tissue for Xpert instead."},
+   uafb:{t:"low",r:["Early-morning urine × 3: no AFB seen. Urine Xpert: not detected."],note:"A negative urine test does not exclude genitourinary TB: tissue is the answer."},
+   abx:{t:"no",bad:1,r:["No."],note:"A bacterial epididymitis does not cause three weeks of fever with sterile urine and few local symptoms."},
+   att:{t:"no",bad:1,r:["Not yet."],note:"Get tissue first: it confirms the diagnosis, shows rifampicin resistance, and grows the organism for full drug testing."},
+   steroid:{t:"no",bad:1,r:["No."]},
+   counsel:{t:"ok",r:["You explain to the son: the scan found one inflamed spot, the needle sample will tell what it is, and the result decides the treatment. It is a small procedure."]},
+  },
+  notnow:"Not now. The PET-CT has shown where to look.",
+  need:[["biopsy"]], last:"review",
+  reviewOk:"Plan: review with the biopsy reports.",
+  reviewMissing:"The PET-CT has shown where the problem is. What is still needed before any treatment?",
+  hints:["The PET-CT points to one place. What does that place need before any treatment?","Tissue goes for more than histology."],
+  help:{
+   biopsy:{q:"PET-CT shows intense uptake in the left epididymis. What now?",apply:["biopsy"],o:[
+    ["Left orchidectomy",0,"Too much for a diagnosis: sample the lesion first."],
+    ["Start anti-TB treatment without tissue",0,"Tissue confirms the diagnosis and gives drug resistance."],
+    ["Ultrasound-guided biopsy, with tissue for histology and microbiology",1,""],
+    ["Two weeks of ciprofloxacin for epididymitis",0,"Three weeks of fever with sterile urine is not a simple bacterial epididymitis."]]},
+   review:{q:"The biopsy is done. What next?",apply:["review"],o:[
+    ["Start steroids until the report comes",0,"They could worsen an infection."],
+    ["Start ciprofloxacin while waiting",0,"There is no bacterial source to treat."],
+    ["Repeat the PET-CT in a week",0,"It has already done its job."],
+    ["Review with the biopsy reports",1,""]]},
+  },
+ },
+ {
+  title:"Visit 6 · OPD", when:"Biopsy reports",
+  story:"Histopathology: epithelioid granulomas with Langhans giant cells and caseous necrosis. ZN stain: no AFB seen. Xpert MTB/RIF Ultra on the tissue: MTB detected (low), rifampicin resistance not detected. Mycobacterial culture: pending.",
+  fam:"His son: \"TB? But he has no cough. Will the grandchildren catch it from him?\"",
+  carry:true,
+  res:{
+   ...COMMON_HX(4),
+   att:{t:"ok",r:["Started daily anti-TB treatment: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid, rifampicin and ethambutol, as fixed-dose combination tablets for his weight band (4 tablets daily at 55–69 kg). Pyridoxine added."],note:"Drug-sensitive genitourinary TB is treated for 6 months, like pulmonary TB. Check baseline liver tests, creatinine, blood sugar, and visual acuity and colour vision (for ethambutol)."},
+   notify:{t:"ok",r:["Case notified on Ni-kshay."],note:"TB is a notifiable disease in India. Notification also links him to free drugs, treatment support and nutrition support."},
+   counsel:{t:"ok",r:["You explain to the family: this is TB of the epididymis. With a clear chest X-ray and CT and no cough, he is not infectious to the grandchildren.","Everyone at home is screened for cough, fever and weight loss. Treatment lasts 6 months, every day, without breaks; the fever should settle within a few weeks."],note:"Reassure and screen: extrapulmonary TB without lung disease is not spread by breathing, but household contacts are still checked for symptoms."},
+   lft:{t:"ok",r:["Baseline liver tests: normal."]}, rft:{t:"ok",r:["Baseline creatinine 1.0 mg/dL."]},
+   sugar:{t:"ok",r:["Random blood sugar 112 mg/dL."]},
+   eye:{t:"ok",r:["Visual acuity 6/6 both eyes. Colour vision normal."],note:"A baseline before ethambutol."},
+   hiv:{t:"ok",r:["HIV: non-reactive (repeated with consent)."],note:"Already done on day 4. Every person with TB should know their HIV status."},
+   ctu:{t:"low",r:["CT urography: kidneys, ureters and bladder normal. No calcification, cavity or stricture."],note:"Reasonable: genitourinary TB can involve the kidneys and ureters too. His earlier CT and normal kidney function make that unlikely."},
+   uafb:{t:"low",r:["Mycobacterial urine culture: pending."]},
+   sputum:{t:"no",r:["No sputum: he has no cough."]},
+   steroid:{t:"no",bad:1,r:["No."],note:"Steroids are not part of treating epididymal TB."},
+   abx:{t:"no",bad:1,r:["No."],note:"Other antibiotics add nothing. Fluoroquinolones also have activity against TB, and using them alone can breed resistance."},
+   orchid:{t:"no",bad:1,r:["No."],note:"Surgery is only for an abscess or a mass that does not respond to treatment."},
+  },
+  notnow:"Not needed now.",
+  need:[["att"],["notify"],["counsel"]], last:"review",
+  reviewOk:"Plan: review in 2 weeks on treatment, with liver tests, side effects and adherence checked; the fever should settle within weeks.",
+  reviewMissing:"The diagnosis is made. Before he leaves: treatment, a legal duty, and the family's question.",
+  hints:["Tissue Xpert positive, rifampicin resistance not detected: what does he need, for how long?","TB in India carries one more duty for the doctor.","His son asked a question. Answer it."],
+  help:{
+   att:{q:"Caseating granulomas; Xpert detects MTB, rifampicin resistance not detected. Treatment?",apply:["att"],o:[
+    ["9 months of isoniazid, rifampicin and ethambutol",0,"Genitourinary TB is treated for 6 months, with 4 drugs in the first 2 months."],
+    ["Isoniazid alone for 6 months",0,"Single-drug treatment of active TB breeds resistance."],
+    ["Wait for the culture before treating",0,"Xpert has confirmed TB and shown no rifampicin resistance. Start now; culture guides later changes."],
+    ["2 months HRZE, then 4 months HRE",1,""]]},
+   notify:{q:"Treatment has started. What else must the doctor do?",apply:["notify"],o:[
+    ["Notify the case (Ni-kshay)",1,""],
+    ["Isolate him at home for two months",0,"Epididymal TB with clear lungs is not spread by breathing."],
+    ["Inform his former employer",0,"Not required, and a breach of confidentiality."],
+    ["Nothing more",0,"TB is notifiable in India."]]},
+   counsel:{q:"His son asks if the grandchildren can catch it. What do you say?",apply:["counsel"],o:[
+    ["Keep the children away from him for two months",0,"Not needed: he is not infectious from this site."],
+    ["Everyone at home needs anti-TB treatment",0,"Contacts are screened, not all treated."],
+    ["Not infectious from this site; screen the household for symptoms",1,""],
+    ["No one at home needs any screening",0,"Household contacts are still checked for symptoms."]]},
+   review:{q:"Treatment is started. When will you see him again?",apply:["review"],o:[
+    ["In 2 weeks, to check side effects, liver tests and adherence",1,""],
+    ["Only at the end of 6 months",0,"Too long: side effects and adherence need early checks."],
+    ["When the culture result comes in 6–8 weeks",0,"Review on treatment comes much earlier."],
+    ["Only if the fever does not settle",0,"Every patient on anti-TB treatment needs planned reviews."]]},
+  },
+ },
+];
+
+const DEBRIEF = [
+ "Day 1 of a fever in a well adult: no tests, no antibiotics, clear warning signs, and a review in 48 to 72 hours.",
+ "Holding antibiotics kept the cultures clean: negative cultures taken before any antibiotic really mean something.",
+ "ESR and CRP prove inflammation but not its cause. A new anaemia and a persisting high ESR are clues, not answers.",
+ "A low procalcitonin does not rule out bacterial infection; TB and localised infections often keep it low.",
+ "Sterile pyuria is a clue to urinary or genital TB, but a negative urine Xpert does not exclude it.",
+ "Examine from head to toe at every visit, including the scrotum, and ask directly about symptoms older men do not mention.",
+ "Rule out endocarditis with a transthoracic echo; TEE only for prosthetic valves, poor windows or high suspicion.",
+ "Autoimmune tests without a clinical pointer give low-titre results that mislead.",
+ "After a negative first-line workup and CT, PET-CT finds the cause or a biopsy site in about half of patients with PUO.",
+ "Tissue for histology and microbiology: Xpert confirms TB and shows rifampicin resistance within hours.",
+ "Treat drug-sensitive genitourinary TB for 6 months (2HRZE/4HRE), notify the case, and screen the household.",
+];
+
+/* ---------- state ---------- */
+const fresh = () => ({v:0, log:[], notes:[], got:[], tests:[], cost:0, wasted:0, bad:0, hints:0, hi:0, done:false, miss:0, helps:0, mcq:null});
+let S = fresh();
+let afterDraw = () => {}; // the IceQ app version saves progress and reports the score here
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- understanding what was typed ---------- */
+const norm = (s) => " " + s.toLowerCase().replace(/[^a-z0-9+/\- ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+const SYN = CAT.flatMap((c) => c.s.map((s) => ({id: c.id, s: norm(s).trim()}))).sort((a, b) => b.s.length - a.s.length);
+function parse(text) {
+  const t = norm(text);
+  const used = new Array(t.length).fill(false), hits = [];
+  for (const {id, s} of SYN) {
+    let i = t.indexOf(" " + s + " ");
+    while (i >= 0) {
+      const a = i + 1, b = a + s.length;
+      if (!used.slice(a, b).some(Boolean)) { for (let k = a; k < b; k++) used[k] = true; hits.push({id, a, s}); }
+      i = t.indexOf(" " + s + " ", i + 1);
+    }
+  }
+  // A bare "examine" or "history" means everything, unless the same request names something specific.
+  const bare = {ex_all: ["examine", "examination"], hx_all: ["history"]};
+  const kept = hits.filter((h) => !(bare[h.id] && bare[h.id].includes(h.s) && hits.some((o) => o.id !== h.id && BY[o.id].k === BY[h.id].k)));
+  // A body part named inside a test ("CT abdomen", "biopsy of the epididymis") is not a request to examine it,
+  // and "AFB" or "Xpert" with urine or a biopsy is not a sputum test; "ultrasound" with "biopsy" means guidance.
+  const has = (id) => kept.some((h) => h.id === id), anyTest = kept.some((h) => BY[h.id].k === "t");
+  const kept2 = kept.filter((h) => {
+    if (BY[h.id].k === "ex" && anyTest && !/exam|palpat|feel|look/.test(h.s)) return false;
+    if (h.id === "sputum" && (has("uafb") || has("biopsy"))) return false;
+    if (h.id === "usg" && has("biopsy")) return false;
+    return true;
+  });
+  return [...new Set(kept2.sort((x, y) => x.a - y.a).map((h) => h.id))];
+}
+
+/* ---------- answering ---------- */
+function answer(id) {
+  const vis = V[S.v], c = BY[id], r = vis.res[id];
+  if (id === "review") return review();
+  const first = !S.got.includes(id + "@" + S.v);
+  if (r) {
+    if (first) S.got.push(id + "@" + S.v);
+    if (first && (r.t === "ok" || r.t === "low")) (S.ok = S.ok || []).push(id + "@" + S.v);
+    if (c.k === "t" && (r.t === "ok" || r.t === "low") && first) { S.tests.push(c.n); S.cost += c.c || 0; if (r.t === "low") S.wasted++; }
+    if (r.bad && first) S.bad++;
+    if ((r.t === "ok" || r.t === "low") && first && (c.k === "t" || c.k === "hx" || c.k === "ex")) r.r.forEach((x) => S.notes.push({v: S.v, k: c.k, x: (c.k === "t" ? c.n + ": " : "") + x}));
+    const tag = {ok: c.k === "t" ? "Result" : c.k === "hx" ? "He says" : c.k === "ex" ? "On examination" : "Done", low: "Done, but low yield", not: "Not now", no: c.k === "rx" ? "Not given" : "Declined"}[r.t];
+    return {cls: "r-" + r.t, tag: c.n + " · " + tag, tx: r.r.join("\n"), note: r.note || ""};
+  }
+  if (c.k === "hx") return {cls: "r-ok", tag: c.n + " · He says", tx: "Nothing unusual there."};
+  if (c.k === "ex") return {cls: "r-ok", tag: c.n + " · On examination", tx: "Normal."};
+  if (c.k === "t") {
+    if (S.v === 0) { if (first) { S.got.push(id + "@" + S.v); S.wasted++; } return {cls: "r-not", tag: c.n + " · Not now", tx: "", note: vis.notnow}; }
+    if (first) { S.got.push(id + "@" + S.v); S.wasted++; }
+    return {cls: "r-no", tag: c.n + " · Declined", tx: "", note: "Not indicated: nothing in the history, examination or results so far points to this."};
+  }
+  return {cls: "r-no", tag: c.n + " · Not now", tx: "", note: "Not at this stage."};
+}
+const needDone = (vis) => vis.need.filter((g) => !g.some((id) => S.got.includes(id + "@" + S.v) || (vis.carry && (S.ok || []).some((x) => x.split("@")[0] === id && +x.split("@")[1] >= 2))));
+function review() {
+  const vis = V[S.v], miss = needDone(vis);
+  if (miss.length) return {cls: "r-not", tag: "Review / follow up · Not yet", tx: vis.reviewMissing, note: miss.length === 1 ? "One essential step is still missing." : miss.length + " essential steps are still missing."};
+  const out = {cls: "r-sys", tag: "Visit complete", tx: vis.reviewOk};
+  S.notes.push({v: S.v, k: "plan", x: vis.reviewOk});
+  S.mcq = null; S.miss = 0;
+  if (S.v + 1 < V.length) { S.v++; S.hi = 0; out.note = "Moving on to " + V[S.v].title + "."; }
+  else { S.done = true; out.note = "Case complete. See the diagnosis and your score at the top."; }
+  return out;
+}
+
+/* ---------- "I need help": options for the next missing step ---------- */
+function nextStep() {
+  const vis = V[S.v], miss = needDone(vis);
+  return miss.length ? miss[0][0] : "review";
+}
+function openHelp(auto) {
+  const key = nextStep(), h = V[S.v].help[key];
+  const order = h.o.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  S.mcq = {v: S.v, key, order, tried: []};
+  S.helps++; S.miss = 0;
+  S.log.push({q: "", r: [{cls: "r-hint", tag: auto ? "Stuck? Here are some options" : "Help", tx: "Choose one of the options just below."}]});
+}
+function pickHelp(i) {
+  const m = S.mcq, h = V[m.v].help[m.key], o = h.o[i];
+  if (!o[1]) { if (!m.tried.includes(i)) m.tried.push(i); draw(); return; }
+  S.mcq = null;
+  const r = h.apply.filter((id) => id !== "review").map(answer);
+  if (h.apply.includes("review") || (m.key !== "review" && false)) r.push(answer("review"));
+  S.log.push({q: o[0] + " (from help)", r});
+  draw();
+}
+
+/* ---------- drawing ---------- */
+const msgHtml = (m) => `<div class="msg">${m.q ? `<div class="youw"><span class="you">${esc(m.q)}</span></div>` : ""}${m.r.map((r) => `<div class="rep ${r.cls}"><div class="tag">${esc(r.tag)}</div>${r.tx ? `<div class="tx">${esc(r.tx)}</div>` : ""}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</div>`).join("")}</div>`;
+function draw() {
+  const vis = V[S.v];
+  $("visit").innerHTML = `<div class="visit"><b>${esc(vis.title)}</b><span>${esc(vis.when)}</span></div><p class="story">${esc(vis.story + (vis.storyIf || []).filter(([id, v]) => (S.ok || []).includes(id + "@" + v)).map(([, , t]) => " " + t).join(""))}</p><p class="fam">${esc(vis.fam)}</p>` +
+    (S.done ? `<h3 style="margin:16px 0 4px">Diagnosis: tuberculosis of the left epididymis</h3>
+      <p style="margin:0 0 6px">Fever of unknown origin in a 65-year-old, solved step by step.</p>
+      <ul style="margin:0;padding-left:18px">${DEBRIEF.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <h3 style="margin:16px 0 0">Your score</h3><div class="score">
+      <div><b>${S.tests.length}</b><small>tests with results</small></div>
+      <div><b>₹${S.cost.toLocaleString("en-IN")}</b><small>cost of tests</small></div>
+      <div><b>${S.wasted}</b><small>low-yield, premature or declined</small></div>
+      <div><b>${S.bad}</b><small>unsafe or unneeded treatments</small></div>
+      <div><b>${S.hints}</b><small>hints used</small></div>
+      <div><b>${S.helps}</b><small>times help was opened</small></div></div>` : "");
+  const grp = (k) => ({hx: "History", ex: "Examination", t: "Results", plan: "Plan"}[k]);
+  $("notes").innerHTML = S.notes.length ? V.slice(0, S.v + 1).map((v, i) => {
+    const n = S.notes.filter((x) => x.v === i); if (!n.length) return "";
+    return `<p style="margin:10px 0 4px;font-weight:600">${esc(v.title)}</p>` + ["hx", "ex", "t", "plan"].map((k) => { const m = n.filter((x) => x.k === k); return m.length ? `<p style="margin:6px 0 2px;color:var(--soft);font-size:14px">${grp(k)}</p><ul>${m.map((x) => `<li>${esc(x.x)}</li>`).join("")}</ul>` : ""; }).join("");
+  }).join("") : `<p class="empty">Only what you ask for appears here.</p>`;
+  $("feed").innerHTML = S.log.length ? S.log.slice().reverse().map(msgHtml).join("") : `<p class="empty" style="color:var(--soft);margin:0">Type below. For example, start with what you would ask him.</p>`;
+  // The latest request and its replies stay in view just above the box; an automatic "stuck" notice gives way to what went wrong.
+  const lastQ = [...S.log].reverse().find((m) => m.q), last = S.mcq && lastQ ? lastQ : S.log[S.log.length - 1], lt = $("latest");
+  if (last && !S.done) { lt.hidden = false; lt.innerHTML = msgHtml(last); lt.scrollTop = 0; } else lt.hidden = true;
+  $("stat").textContent = `${S.tests.length} tests · ₹${S.cost.toLocaleString("en-IN")} · ${S.hints} hints · ${S.helps} helps`;
+  const m = S.mcq, box = $("help");
+  if (m && !S.done) {
+    const h = V[m.v].help[m.key];
+    box.hidden = false;
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><p class="hq">${esc(h.q)}</p><button type="button" class="sec" id="hclose" style="min-height:36px;padding:0 10px;font-size:14px">Close</button></div>${m.order.map((i, n) => { const o = h.o[i], bad = m.tried.includes(i);
+      return `<button type="button" class="hopt ${bad ? "bad" : ""}" data-i="${i}" ${bad ? "disabled" : ""}><span class="k">${"ABCD"[n]}</span><span>${esc(o[0])}${bad ? `<small>${esc(o[2])}</small>` : ""}</span></button>`; }).join("")}`;
+    box.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => pickHelp(+b.dataset.i)));
+    $("hclose").onclick = () => { S.mcq = null; draw(); $("q").focus(); };
+  } else box.hidden = true;
+  $("q").disabled = S.done; $("hint").disabled = S.done; $("needhelp").disabled = S.done;
+  document.body.classList.toggle("over", S.done);
+  afterDraw();
+}
+
+function run(text) {
+  const ids = parse(text);
+  let r;
+  if (/\b(help|stuck|hint please|give options|options)\b/i.test(text) && !ids.length) { S.log.push({q: text, r: []}); openHelp(false); draw(); return; }
+  if (!ids.length) r = [{cls: "r-low", tag: "Not understood", tx: "Not sure what you mean. Try naming the test, the examination, the question or the treatment, e.g. \"examine the abdomen\"."}];
+  else {
+    const rest = ids.filter((i) => i !== "review"); r = rest.map(answer);
+    if (ids.includes("review")) r.push(answer("review"));
+  }
+  S.log.push({q: text, r});
+  // Two unhelpful requests in a row (not understood, not now, declined, not given, or review too early) bring up options.
+  const good = r.some((x) => x.cls === "r-ok" || x.cls === "r-sys" || x.cls === "r-low");
+  S.miss = good ? 0 : S.miss + 1;
+  if (S.miss >= 2 && !S.mcq && !S.done) openHelp(true);
+  draw();
+}
+
+$("f").onsubmit = (e) => { e.preventDefault(); const t = $("q").value.trim(); if (!t || S.done) return; $("q").value = ""; $("sugg").hidden = true; run(t); };
+$("hint").onclick = () => {
+  const h = V[S.v].hints; const t = h[Math.min(S.hi, h.length - 1)];
+  S.hi++; S.hints++; S.log.push({q: "", r: [{cls: "r-hint", tag: "Consultant's hint", tx: t}]}); draw();
+};
+$("needhelp").onclick = () => { if (S.done) return; if (!S.mcq) openHelp(false); draw(); };
+$("reset").onclick = () => { S = fresh(); draw(); };
+
+/* suggestions from the WHOLE list, only to help spelling: they never narrow to the right answer */
+$("q").addEventListener("input", () => {
+  const t = $("q").value.split(/,|;|\band\b/).pop().trim().toLowerCase(), box = $("sugg");
+  if (t.length < 2) { box.hidden = true; return; }
+  const m = CAT.filter((c) => c.n.toLowerCase().includes(t) || c.s.some((s) => s.startsWith(t))).slice(0, 5);
+  if (!m.length) { box.hidden = true; return; }
+  box.innerHTML = m.map((c) => `<button type="button" data-n="${esc(c.n)}">${esc(c.n)}</button>`).join(""); box.hidden = false;
+  box.querySelectorAll("button").forEach((b) => (b.onclick = () => { const v = $("q").value, cut = Math.max(v.lastIndexOf(","), v.lastIndexOf(";")); $("q").value = (cut >= 0 ? v.slice(0, cut + 1) + " " : "") + b.dataset.n + ", "; box.hidden = true; $("q").focus(); }));
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".bar")) $("sugg").hidden = true; });
+
+const barRO = new ResizeObserver(() => { document.querySelector("main").style.paddingBottom = (document.querySelector(".bar").offsetHeight + 24) + "px"; });
+barRO.observe(document.querySelector(".bar"));
+// IceQ app: the app keeps progress (this page runs sandboxed) and records the score.
+const inApp = window.parent !== window;
+const TOTAL = V.reduce((n, v) => n + v.need.length + 1, 0); // every essential step, plus each visit's plan
+const post = (m) => { if (inApp) window.parent.postMessage(m, "*"); };
+afterDraw = () => {
+  if (S.log.length || S.done) post({type: "iceq-save", state: S.done ? null : JSON.parse(JSON.stringify(S)), step: S.v + 1, total: V.length});
+  if (S.done && !S.reported) { S.reported = true; post({type: "iceq-result", firstTry: Math.max(0, TOTAL - S.helps), total: TOTAL, wrong: S.wasted + S.bad, survived: true}); }
+  let ex = $("exit");
+  if (S.done && inApp && !ex) { ex = document.createElement("button"); ex.id = "exit"; ex.type = "button"; ex.className = "go"; ex.textContent = "Back to set"; ex.onclick = () => post({type: "iceq-close"}); document.querySelector(".tools").prepend(ex); }
+  if (!S.done && ex) ex.remove();
+};
+$("reset").onclick = () => { S = fresh(); post({type: "iceq-save", state: null}); draw(); window.scrollTo({top: 0}); };
+addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type === "iceq-theme") document.documentElement.dataset.theme = d.theme;
+  if (d.type === "iceq-restore" && e.source === window.parent && d.state && typeof d.state.v === "number" && d.state.v < V.length && !d.state.done) { S = {...fresh(), ...d.state}; draw(); }
+});
+draw();
+post({type: "iceq-ready"});
+}
+</script>
+</body>
+</html>
