@@ -38,7 +38,7 @@
     },
     {
       "id": "fever-open",
-      "status": "draft",
+      "status": "live",
       "rev": "663e3a0e09",
       "file": "sets/fever-open.json",
       "needs": 2
@@ -46,21 +46,21 @@
     {
       "id": "coming-1",
       "status": "live",
-      "rev": "cba626bfa6",
+      "rev": "d6f858a889",
       "file": "sets/coming-1.json",
       "needs": 1
     },
     {
       "id": "coming-2",
       "status": "live",
-      "rev": "967ebd1c65",
+      "rev": "8c78b54f63",
       "file": "sets/coming-2.json",
       "needs": 1
     },
     {
       "id": "coming-3",
       "status": "live",
-      "rev": "044b376d66",
+      "rev": "989fee482e",
       "file": "sets/coming-3.json",
       "needs": 1
     }
