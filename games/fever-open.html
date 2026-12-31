@@ -80,8 +80,15 @@ body.over .tools{margin-top:0}
 .trans .story{margin:8px 0 0}
 .trans .go{width:100%;margin-top:16px;min-height:50px;font-size:16px}
 .ask b{color:var(--ink)}
-.latest{max-height:30vh;overflow:auto;margin-bottom:10px;padding:2px 2px 0}
+.latest{max-height:30vh;overflow:auto;margin-bottom:10px;padding:10px 12px 8px;border-radius:14px;background:light-dark(#e6f6f8,#123a45);border:2px solid var(--brand);box-shadow:0 4px 14px rgba(15,122,137,.18)}
 .latest .msg{margin:0;animation:none}
+.latest .rep{background:var(--card);border-radius:0 10px 10px 0;padding:6px 10px 6px 12px}
+.latest .you{background:var(--card)}
+.latest .lab{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand)}
+.latest .lab i{width:8px;height:8px;border-radius:50%;background:var(--brand);font-style:normal}
+.latest.fresh{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(60,198,214,.75);transform:scale(.98)}15%{transform:none}100%{box-shadow:0 0 0 14px rgba(60,198,214,0)}}
+@media (prefers-reduced-motion:reduce){.latest.fresh{animation:none}}
 body.over .latest{display:none}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
 .score div{background:var(--bg);border-radius:12px;padding:10px}
@@ -549,10 +556,10 @@ const V = [
   carry:true,
   res:{
    ...COMMON_HX(4),
-   att:{t:"ok",r:["Started daily anti-TB treatment: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid, rifampicin and ethambutol, as fixed-dose combination tablets for his weight band (4 tablets daily at 55–69 kg). Pyridoxine added."],note:"Drug-sensitive genitourinary TB is treated for 6 months, like pulmonary TB. Check baseline liver tests, creatinine, blood sugar, and visual acuity and colour vision (for ethambutol)."},
+   att:{t:"not",r:["Not yet. Get baseline liver function tests first."],note:"Isoniazid, rifampicin and pyrazinamide can all injure the liver, and he is 65. A baseline LFT before the first dose is a must: without it, a later rise cannot be judged.",after:{when:"lft",t:"ok",r:["Started daily anti-TB treatment: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then 4 months of isoniazid, rifampicin and ethambutol, as fixed-dose combination tablets for his weight band (4 tablets daily at 55–69 kg). Pyridoxine added."],note:"Drug-sensitive genitourinary TB is treated for 6 months, like pulmonary TB. Baseline creatinine, blood sugar, and visual acuity and colour vision (for ethambutol) are also worth checking."}},
    notify:{t:"ok",r:["Case notified on Ni-kshay."],note:"TB is a notifiable disease in India. Notification also links him to free drugs, treatment support and nutrition support."},
    counsel:{t:"ok",r:["You explain to the family: this is TB of the epididymis. With a clear chest X-ray and CT and no cough, he is not infectious to the grandchildren.","Everyone at home is screened for cough, fever and weight loss. Treatment lasts 6 months, every day, without breaks; the fever should settle within a few weeks."],note:"Reassure and screen: extrapulmonary TB without lung disease is not spread by breathing, but household contacts are still checked for symptoms."},
-   lft:{t:"ok",r:["Baseline liver tests: normal."]}, rft:{t:"ok",r:["Baseline creatinine 1.0 mg/dL."]},
+   lft:{t:"ok",r:["Baseline liver function tests: bilirubin 0.7 mg/dL, AST 30, ALT 26 U/L, ALP 152 U/L (mildly high, as before), albumin 3.4 g/dL. Safe to start anti-TB treatment."],note:"A baseline LFT is mandatory before starting anti-TB treatment. Repeat it if he gets nausea, vomiting, jaundice or abdominal pain, and routinely in the early weeks given his age."}, rft:{t:"ok",r:["Baseline creatinine 1.0 mg/dL."]},
    sugar:{t:"ok",r:["Random blood sugar 112 mg/dL."]},
    eye:{t:"ok",r:["Visual acuity 6/6 both eyes. Colour vision normal."],note:"A baseline before ethambutol."},
    hiv:{t:"ok",r:["HIV: non-reactive (repeated with consent)."],note:"Already done on day 4. Every person with TB should know their HIV status."},
@@ -564,11 +571,16 @@ const V = [
    orchid:{t:"no",bad:1,r:["No."],note:"Surgery is only for an abscess or a mass that does not respond to treatment."},
   },
   notnow:"Not needed now.",
-  need:[["att"],["notify"],["counsel"]], hintFor:["att","notify","counsel"], last:"review",
+  need:[["lft"],["att"],["notify"],["counsel"]], fresh:["lft"], hintFor:["lft","att","notify","counsel"], last:"review",
   reviewOk:"Plan: review in 2 weeks on treatment, with liver tests, side effects and adherence checked; the fever should settle within weeks.",
-  reviewMissing:"The diagnosis is made. Before he leaves: treatment, a legal duty, and the family's question.",
-  hints:["Tissue Xpert positive, rifampicin resistance not detected: what does he need, for how long?","TB in India carries one more duty for the doctor.","His son asked a question. Answer it."],
+  reviewMissing:"The diagnosis is made. Before he leaves: a baseline test, treatment, a legal duty, and the family's question.",
+  hints:["Before the first dose of anti-TB drugs, one baseline blood test is a must.","Tissue Xpert positive, rifampicin resistance not detected: what does he need, for how long?","TB in India carries one more duty for the doctor.","His son asked a question. Answer it."],
   help:{
+   lft:{q:"You plan to start anti-TB treatment. Which test must be done before the first dose?",apply:["lft"],o:[
+    ["Serum uric acid",0,"Pyrazinamide raises it, but a baseline is not essential unless he has gout."],
+    ["Liver function tests",1,""],
+    ["Serum electrolytes",0,"Not needed before standard anti-TB treatment."],
+    ["Chest X-ray again",0,"Already clear on day 4 and on the CT."]]},
    att:{q:"Caseating granulomas; Xpert detects MTB, rifampicin resistance not detected. Treatment?",apply:["att"],o:[
     ["9 months of isoniazid, rifampicin and ethambutol",0,"Genitourinary TB is treated for 6 months, with 4 drugs in the first 2 months."],
     ["Isoniazid alone for 6 months",0,"Single-drug treatment of active TB breeds resistance."],
@@ -669,7 +681,7 @@ function answer(id) {
   }
   return {cls: "r-no", tag: c.n + " · Not now", tx: "", note: "Not at this stage."};
 }
-const needDone = (vis) => vis.need.filter((g) => !g.some((id) => S.got.includes(id + "@" + S.v) || (vis.carry && (S.ok || []).some((x) => x.split("@")[0] === id && +x.split("@")[1] >= 2))));
+const needDone = (vis) => vis.need.filter((g) => !g.some((id) => (S.ok || []).includes(id + "@" + S.v) || (vis.carry && !(vis.fresh || []).includes(id) && (S.ok || []).some((x) => x.split("@")[0] === id && +x.split("@")[1] >= 2))));
 function review() {
   const vis = V[S.v], miss = needDone(vis);
   if (miss.length) return {cls: "r-not", tag: "Review / follow up · Not yet", tx: vis.reviewMissing, note: miss.length === 1 ? "One essential step is still missing." : miss.length + " essential steps are still missing."};
@@ -712,6 +724,7 @@ function pickHelp(i) {
 }
 
 /* ---------- drawing ---------- */
+let lastKey = "";
 const msgHtml = (m) => `<div class="msg">${m.q ? `<div class="youw"><span class="you">${esc(m.q)}</span></div>` : ""}${m.r.map((r) => `<div class="rep ${r.cls}"><div class="tag">${esc(r.tag)}</div>${r.tx ? `<div class="tx">${esc(r.tx)}</div>` : ""}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</div>`).join("")}</div>`;
 const storyOf = (vis) => vis.story + (vis.storyIf || []).filter(([id, v]) => (S.ok || []).includes(id + "@" + v)).map(([, , t]) => " " + t).join("");
 function draw() {
@@ -736,8 +749,12 @@ function draw() {
   // The latest request and its replies stay in view just above the box; an automatic "stuck" notice gives way to what went wrong.
   const lastQ = [...S.log].reverse().find((m) => m.q), last = S.mcq && lastQ ? lastQ : S.log[S.log.length - 1], lt = $("latest");
   if (S.done) lt.hidden = true;
-  else if (S.v > 0 && S.log.length <= (S.from || 0)) { lt.hidden = false; lt.innerHTML = `<div class="msg"><div class="rep r-sys"><div class="tag">${esc(vis.title)} has started</div><div class="tx">The story is at the top of the page. Start with what you would ask, check or order.</div></div></div>`; }
-  else if (last) { lt.hidden = false; lt.innerHTML = msgHtml(last); lt.scrollTop = 0; } else lt.hidden = true;
+  else if (S.v > 0 && S.log.length <= (S.from || 0)) { lt.hidden = false; lt.innerHTML = `<div class="lab"><i></i>New visit</div><div class="msg"><div class="rep r-sys"><div class="tag">${esc(vis.title)} has started</div><div class="tx">The story is at the top of the page. Start with what you would ask, check or order.</div></div></div>`; }
+  else if (last) { lt.hidden = false; lt.innerHTML = `<div class="lab"><i></i>${S.mcq && lastQ ? "Your last request" : "New reply"}</div>` + msgHtml(last); lt.scrollTop = 0; } else lt.hidden = true;
+  // Flash the box whenever something new arrives, so a new reply never looks like the old one.
+  const key = S.log.length + ":" + S.v + ":" + (S.from || 0);
+  if (!lt.hidden && key !== lastKey) { lt.classList.remove("fresh"); void lt.offsetWidth; lt.classList.add("fresh"); }
+  lastKey = key;
   $("stat").textContent = `${S.tests.length} tests · ₹${S.cost.toLocaleString("en-IN")} · ${S.hints} hints · ${S.helps} helps`;
   const m = S.mcq, box = $("help");
   if (m && !S.done) {
